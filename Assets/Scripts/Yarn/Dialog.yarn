@@ -1,11 +1,32 @@
 ﻿title: loadPhase
 ---
 <<declare $minigame_won = false>>
+<<declare $dicenum=0>>
 ===
 title: Viviana_Bully_Start
 ---
-Viviana : Whats up with you?? 
-Viviana : Dork lookin ahh
+// Viviana : Whats up with you?? 
+// Viviana : Dork lookin ahh
+// Inside an if statement:
+<<set $dicenum = dice(5)>>
+<<if $dicenum ==1>>
+    You rolled {$dicenum}
+    <<start_minigame MinigameManager "marbles">>
+<<elseif $dicenum ==2 >>
+    You rolled {$dicenum}
+    <<start_minigame MinigameManager "counting">>
+<<elseif $dicenum ==3 >>
+    You rolled {$dicenum}
+    <<start_minigame MinigameManager "word">>
+    <<elseif $dicenum ==4 >>
+    You rolled {$dicenum}
+    <<start_minigame MinigameManager "arm">>
+    <<elseif $dicenum ==5 >>
+    You rolled {$dicenum}
+    <<start_minigame MinigameManager "sewing">>
+<<endif>>
+
+
 // You : ??
 // Viviana : What? 
 // You : Whats up with that pimple
@@ -27,24 +48,24 @@ Viviana : Dork lookin ahh
 // Viviana : What do you know??
 // Viviana : Speaking of marbles, if Grace wants you to be her little lapdog so bad and have you get it for her instead of herself
 // Viviana : How about playing this little game with me?
-<<start_minigame MinigameManager "sewing">>
-<<if $minigame_won>>
-    Viviana : One more time.
-    <<set_phase "end">>
-<<else>>
-    Viviana : One more timeee.
-<<endif>>
-<<start_minigame MinigameManager "sewing2">>
-<<if $minigame_won>>
-    Viviana : ...fine. You win. Here are the marbles
-    <<set_phase "end">>
-<<else>>
-    Viviana : Ha! Come back when you're better
-<<endif>>
-===
-title: Viviana_Bully_End
----
-Viviana : What are you still doing here? You got your marbles.
+// <<start_minigame MinigameManager "sewing">>
+// <<if $minigame_won>>
+//     Viviana : One more time.
+//     <<set_phase "end">>
+// <<else>>
+//     Viviana : One more timeee.
+// <<endif>>
+// <<start_minigame MinigameManager "sewing2">>
+// <<if $minigame_won>>
+//     Viviana : ...fine. You win. Here are the marbles
+//     <<set_phase "end">>
+// <<else>>
+//     Viviana : Ha! Come back when you're better
+// <<endif>>
+// ===
+// title: Viviana_Bully_End
+// ---
+// Viviana : What are you still doing here? You got your marbles.
 ===
 title: Grace_Victim_Start
 ---

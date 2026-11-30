@@ -150,4 +150,9 @@ public class MinigameManager : MonoBehaviour
         
     }
     
+    //randomize james part
+    //do a dice roll of 5 in yarn spinner 
+    //match that int to the string in minigames enum
+    //have that then pass through the command and turn on the right minigame
+
 }

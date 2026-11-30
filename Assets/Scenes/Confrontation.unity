@@ -291,7 +291,7 @@ MonoBehaviour:
     minigame: {fileID: 574711747}
     instructions: Click on all of the red sheeps!
     countdownPrompt: Red!
-    gameTime: 5
+    gameTime: 3.5
   - type: 1
     minigameCanvas: {fileID: 785085563}
     minigame: {fileID: 785085566}
@@ -315,19 +315,19 @@ MonoBehaviour:
     minigame: {fileID: 385432398}
     instructions: Click and drag to connect the stitches!
     countdownPrompt: Sew!
-    gameTime: 5
+    gameTime: 7
   - type: 5
     minigameCanvas: {fileID: 2032554137}
     minigame: {fileID: 2032554140}
     instructions: Drag the letters into the right slots to unscramble the word!
     countdownPrompt: Spell!
-    gameTime: 5
+    gameTime: 6
   - type: 6
     minigameCanvas: {fileID: 169060200}
     minigame: {fileID: 169060203}
     instructions: Click and drag to connect the stitches!
     countdownPrompt: Sew!
-    gameTime: 5
+    gameTime: 7
   minigameBGCanvas: {fileID: 766644435}
   timerBar: {fileID: 1324735062}
   instructionsText: {fileID: 885486621}
