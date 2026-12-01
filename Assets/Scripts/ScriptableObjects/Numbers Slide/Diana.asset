@@ -31,4 +31,10 @@ MonoBehaviour:
   - emotion: frustrated
     sprite: {fileID: 0}
     talkingSprite: {fileID: 0}
+  doneLines:
+  - "Don't tell anyone you helped me, nerd."
+  - "...Okay, numbers are kinda fun."
+  mustTalkToFirst: {fileID: 11400000, guid: 26a9d1d4a4e3e804687dd9d594f7f49f, type: 2}
+  notYetLines:
+  - "What are you looking at, nerd?"
   currentPhase: 0

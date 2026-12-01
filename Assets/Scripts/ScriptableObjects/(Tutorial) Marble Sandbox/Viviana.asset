@@ -29,4 +29,11 @@ MonoBehaviour:
   - emotion: surprised
     sprite: {fileID: -4264125004132305896, guid: ab8e062a3e426284a8f5e6842a1bfce4, type: 3}
     talkingSprite: {fileID: 0}
+  doneLines:
+  - "Don't touch my sword."
+  - "I'm practicing. Go away."
+  mustTalkToFirst: {fileID: 11400000, guid: 20c3aa69b28f3c2409abd268d23893f9, type: 2}
+  notYetLines:
+  - "What do you want? I'm busy."
+  - "Go away, new kid."
   currentPhase: 0

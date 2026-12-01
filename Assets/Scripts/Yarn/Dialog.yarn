@@ -142,6 +142,7 @@ Lola : Wow, it's so cool! Thank you
     Grace: He’s got some dumb guards around. I don’t know why they play with him. They’re mean too. 
     Grace: The only way to him is from them. Like Viviana. I’m sure she told him. She hates losing. 
     Lola: Ok got it! Thank you for the map!
+    <<unlock_map>>
 <<else>>
     Lola: I’m definitely going to need some power if I want to get my bunny back.
     Grace: Did you get your bunny stolen too?
@@ -160,6 +161,7 @@ Lola : Wow, it's so cool! Thank you
     Grace: He’s got some dumb guards around. I don’t know why they play with him. They’re mean too. 
     Grace: The only way to him is from them. Like Viviana. I’m sure she told him. She hates losing. 
     Lola: Ok got it! Thank you for the map!
+    <<unlock_map>>
 <<endif>>
 ===
 
@@ -592,7 +594,7 @@ title: Evan_Victim_Questions
     <<set $asked_evan_james to true>>
     Lola: Is James mean to everyone? He stole my bunny in school today.
     Evan: Yeah he’s the biggest jerk. Was your bunny a limited edition item too? My lunch box was.
-    Lola: It was from my mom. From before she was gone. (lola looks away sad)
+    Lola: It was from my mom. From before she was gone.
     Evan: Oh sorry. Then you have to get it back! Talk to Daniel, he’s mean but he will get you closer to James.
     <<if $asked_evan_daniel and $asked_evan_lunchbox and $asked_evan_james>>
         <<stop>>

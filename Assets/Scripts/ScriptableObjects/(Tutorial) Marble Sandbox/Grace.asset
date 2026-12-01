@@ -28,4 +28,7 @@ MonoBehaviour:
   - emotion: surprised
     sprite: {fileID: 21300000, guid: 89c1de2db9737c44991d1f3777dbf6b4, type: 3}
     talkingSprite: {fileID: 0}
+  doneLines:
+  - "Wowowow! My pixie dust is so shiny again!"
+  - "Good luck finding James!"
   currentPhase: 0

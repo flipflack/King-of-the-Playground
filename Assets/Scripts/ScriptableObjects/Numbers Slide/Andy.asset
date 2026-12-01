@@ -17,6 +17,8 @@ MonoBehaviour:
   endingNode: Andy_Victim_End
   npcSprite: {fileID: 21300000, guid: 4953ebc3c5753774f8a1e23b0c8800f7, type: 3}
   backgroundSprite: {fileID: -8700980328967972241, guid: 1d1b378873c915b4199dd5997cdc65d4, type: 3}
+  confrontationOffset: {x: 0, y: 0}
+  confrontationScale: 0.72
   startingEmotion: dazed
   emotionSprites:
   - emotion: dazed
@@ -31,4 +33,7 @@ MonoBehaviour:
   - emotion: frustrated
     sprite: {fileID: 0}
     talkingSprite: {fileID: 0}
+  doneLines:
+  - "Did you know some frogs can freeze and still be alive?"
+  - "Diana said hi to me today!"
   currentPhase: 0

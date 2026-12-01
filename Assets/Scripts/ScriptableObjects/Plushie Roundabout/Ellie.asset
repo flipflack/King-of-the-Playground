@@ -16,7 +16,7 @@ MonoBehaviour:
   startingNode: Ellie_Victim_Start
   endingNode: Ellie_Victim_End
   npcSprite: {fileID: 21300000, guid: 92dc55a35ae8f174f9c1fc4c890500ba, type: 3}
-  backgroundSprite: {fileID: 0}
+  backgroundSprite: {fileID: 8860599639000135104, guid: a7c3e9b2d4f64e1a9b8c7d6e5f4a3b21, type: 3}
   startingEmotion: laughing
   emotionSprites:
   - emotion: surprised
@@ -28,4 +28,7 @@ MonoBehaviour:
   - emotion: confused
     sprite: {fileID: 0}
     talkingSprite: {fileID: 0}
+  doneLines:
+  - "Me and Sammy are having a plushie tea party!"
+  - "Thanks for fixing them!"
   currentPhase: 0

@@ -31,4 +31,7 @@ MonoBehaviour:
   - emotion: happy
     sprite: {fileID: 0}
     talkingSprite: {fileID: 0}
+  doneLines:
+  - "I did the monkey bars super fast today."
+  - "Thanks, Lola."
   currentPhase: 0

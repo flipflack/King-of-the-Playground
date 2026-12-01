@@ -7,9 +7,26 @@ public class NPC : MonoBehaviour, IInteractable
 
 
     [SerializeField] private string sceneToLoad;
+    private SpeechBubble bubble;
+
     public void Interact()
     {
-        
+        // bully you haven't earned yet -> brush-off bubble, go talk to the kid first
+        if (npcData != null && npcData.mustTalkToFirst != null && npcData.notYetLines.Count > 0 &&
+            GameManager.Instance != null && !GameManager.Instance.HasTalkedTo(npcData.mustTalkToFirst))
+        {
+            ShowBubble(npcData.notYetLines);
+            return;
+        }
+
+        // story's finished -> just a little speech bubble, no conversation
+        if (npcData != null && npcData.doneLines.Count > 0 &&
+            GameManager.Instance != null && GameManager.Instance.IsDoneTalking(npcData))
+        {
+            ShowBubble(npcData.doneLines);
+            return;
+        }
+
         if (npcData != null && !string.IsNullOrEmpty(sceneToLoad))
         {
             Debug.Log($"interacted with {npcData.npcName}"); //specifies NPC to make ur life easier
@@ -24,9 +41,16 @@ public class NPC : MonoBehaviour, IInteractable
         }
     }
 
+    private void ShowBubble(System.Collections.Generic.List<string> lines)
+    {
+        if (bubble == null) bubble = GetComponent<SpeechBubble>();
+        if (bubble == null) bubble = gameObject.AddComponent<SpeechBubble>();
+        bubble.ShowNext(lines);
+    }
+
     public void OnNotTouchingPlayer()
     {
-     
+        if (bubble != null) bubble.Hide();
     }
 
     public void OnTouchingPlayer()

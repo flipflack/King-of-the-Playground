@@ -28,4 +28,10 @@ MonoBehaviour:
   - emotion: shocked
     sprite: {fileID: 0}
     talkingSprite: {fileID: 0}
+  doneLines:
+  - "What are you looking at?"
+  - "Evan's kinda fast... don't tell James."
+  mustTalkToFirst: {fileID: 11400000, guid: 192aa3992a6ee764bbf79319eb04ac1b, type: 2}
+  notYetLines:
+  - "Move. You're blocking my sun."
   currentPhase: 0

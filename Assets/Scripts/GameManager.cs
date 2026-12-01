@@ -18,6 +18,41 @@ public class GameManager : MonoBehaviour
     private bool returnFlipX;
     private InMemoryVariableStorage variableStorage;
 
+    // Playground areas in walking order. Walking off the left edge goes back one,
+    // walking off the right edge goes forward one.
+    public static readonly string[] SceneOrder =
+    {
+        "(Tutorial) PixieDust Sandbox",
+        "Words Swings",
+        "Numbers Slide",
+        "Wrestling Monkeybars",
+        "Plushie Roundabout",
+        "The Tower",
+    };
+    // The kid you help in each area (same order as SceneOrder). An area is finished once
+    // you've beaten its bully AND gone back to this kid (their ending dialogue played).
+    // Only then can you walk right into the next area. Walking left is always allowed.
+    private static readonly string[] AreaVictims = { "Grace", "Daisy", "Andy", "Evan", "Ellie", "" };
+    private readonly HashSet<string> finishedAreas = new HashSet<string>();
+    private string lastStartedNode;
+
+    // NPCs whose story is finished: pressing E on them shows a speech bubble instead.
+    private readonly HashSet<string> doneTalking = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+    // NPCs Lola has finished at least one conversation with
+    private readonly HashSet<string> talkedTo = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+
+    // Areas Lola has walked into at least once (the map greys out the rest).
+    private readonly HashSet<string> visitedAreas = new HashSet<string>();
+
+    [Tooltip("Testing only: lets you walk into every area without finishing them.")]
+    [SerializeField] private bool unlockAllAreas = false;
+
+    private int arrivingDirection;   // +1 = walked in from the left, -1 = from the right
+    private bool changingScene;
+
+    // Grace gives Lola the map (<<unlock_map>>). Until then the MAP button is hidden.
+    public bool MapUnlocked { get; private set; }
+
     // Each NPC's dialogue phase, kept here (not on the ScriptableObject) so it
     // survives scene changes. Unity can unload and reload a ScriptableObject
     // between scenes, and NPC_Data.OnEnable resets it back to "start" when that happens.
@@ -69,6 +104,17 @@ public class GameManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (Instance != this) return;   // ignore events meant for an old/duplicate GameManager
+        if (mode == LoadSceneMode.Additive) return;   // e.g. the Minigame scene loading on top of Confrontation
+
+        if (System.Array.IndexOf(SceneOrder, scene.name) >= 0) visitedAreas.Add(scene.name);
+
+        changingScene = false;
+        if (arrivingDirection != 0)
+        {
+            PlacePlayerAtEntrance(arrivingDirection);
+            arrivingDirection = 0;
+            return;
+        }
 
         if (hasReturnPosition && scene.name == ReturnScene && CurrentNPC == null)
         {
@@ -92,6 +138,7 @@ public class GameManager : MonoBehaviour
             SpriteRenderer sr = npcInScene.GetComponent<SpriteRenderer>(); // getting the NPC sprite
             if (sr != null) sr.sprite = CurrentNPC.npcSprite;
             npcInScene.transform.position += (Vector3)CurrentNPC.confrontationOffset;
+            npcInScene.transform.localScale *= CurrentNPC.confrontationScale;
         }
 
         // per-character blurred background
@@ -112,10 +159,28 @@ public class GameManager : MonoBehaviour
         if (CurrentNPC == null || runner == null) yield break;
 
         runner.onDialogueComplete.AddListener(OnDialogueComplete);
-        runner.StartDialogue(GetNodeFor(CurrentNPC));
+        lastStartedNode = GetNodeFor(CurrentNPC);
+        runner.StartDialogue(lastStartedNode);
     }
     private void OnDialogueComplete()
     {
+        if (CurrentNPC != null) talkedTo.Add(CurrentNPC.npcName);
+
+        // a conversation that ends with them in the "end" phase means their story is done
+        if (CurrentNPC != null && GetPhase(CurrentNPC) == NPC_Data.dialogPhase.end)
+            doneTalking.Add(CurrentNPC.npcName);
+
+        // finished the kid's ending dialogue -> that area is done
+        if (CurrentNPC != null && lastStartedNode == CurrentNPC.endingNode)
+        {
+            int area = System.Array.FindIndex(AreaVictims,
+                v => string.Equals(v, CurrentNPC.npcName, System.StringComparison.OrdinalIgnoreCase));
+            if (area >= 0)
+            {
+                finishedAreas.Add(SceneOrder[area]);
+                Debug.Log("Area finished: " + SceneOrder[area]);
+            }
+        }
         EndConversation();
     }
 
@@ -141,6 +206,103 @@ public class GameManager : MonoBehaviour
             Vector3 camPos = cam.transform.position;
             cam.transform.position = new Vector3(returnPosition.x, camPos.y, camPos.z);
         }
+    }
+
+    // Called by SceneExit. dir = +1 for the next area, -1 for the previous one.
+    public void GoToNeighborScene(int dir)
+    {
+        if (changingScene || CurrentNPC != null) return;
+
+        int index = System.Array.IndexOf(SceneOrder, SceneManager.GetActiveScene().name);
+        int next = index + dir;
+        if (index < 0 || next < 0 || next >= SceneOrder.Length) return;   // Sandbox has no left, Tower has no right
+        if (dir > 0 && !IsAreaFinished(SceneOrder[index]))
+        {
+            Debug.Log("Can't go right yet: help " + AreaVictims[index] + " first.");
+            return;
+        }
+
+        changingScene = true;
+        arrivingDirection = dir;
+        hasReturnPosition = false;
+        SceneManager.LoadScene(SceneOrder[next]);
+    }
+
+    // Puts Lola just inside the edge she walked in from (left edge if she was going right).
+    private void PlacePlayerAtEntrance(int dir)
+    {
+        PlayerMovement player = FindAnyObjectByType<PlayerMovement>();
+        if (player == null) return;
+
+        SceneExit.Side entranceSide = dir > 0 ? SceneExit.Side.Left : SceneExit.Side.Right;
+        Collider2D edge = null;
+        foreach (SceneExit exit in FindObjectsByType<SceneExit>(FindObjectsSortMode.None))
+        {
+            if (exit.ExitSide == entranceSide) { edge = exit.GetComponent<Collider2D>(); break; }
+        }
+        if (edge == null) return;
+
+        Collider2D playerCol = player.GetComponent<Collider2D>();
+        float halfWidth = playerCol != null ? playerCol.bounds.extents.x : 0.5f;
+        float gap = halfWidth + 0.75f;
+        float x = dir > 0 ? edge.bounds.max.x + gap : edge.bounds.min.x - gap;
+
+        Vector3 pos = player.transform.position;
+        pos.x = x;
+        player.transform.position = pos;
+        if (player.rb != null)
+        {
+            player.rb.position = pos;
+            player.rb.linearVelocity = Vector2.zero;
+        }
+        if (player.spriteRenderer != null) player.spriteRenderer.flipX = dir < 0;
+
+        Camera cam = Camera.main;
+        if (cam != null)
+        {
+            Vector3 camPos = cam.transform.position;
+            cam.transform.position = new Vector3(x, camPos.y, camPos.z);
+        }
+    }
+
+    // Map travel: only to places Lola has already been to.
+    public void TravelTo(string sceneName)
+    {
+        if (changingScene || CurrentNPC != null) return;
+        if (!HasVisited(sceneName) || SceneManager.GetActiveScene().name == sceneName) return;
+
+        changingScene = true;
+        arrivingDirection = 0;
+        hasReturnPosition = false;
+        SceneManager.LoadScene(sceneName);
+    }
+
+    public bool HasTalkedTo(NPC_Data npc)
+    {
+        return npc != null && talkedTo.Contains(npc.npcName);
+    }
+
+    public bool IsDoneTalking(NPC_Data npc)
+    {
+        return npc != null && doneTalking.Contains(npc.npcName);
+    }
+
+    public bool HasVisited(string sceneName)
+    {
+        return visitedAreas.Contains(sceneName) || SceneManager.GetActiveScene().name == sceneName;
+    }
+
+    public bool IsAreaFinished(string sceneName)
+    {
+        return unlockAllAreas || finishedAreas.Contains(sceneName);
+    }
+
+    // Yarn: <<unlock_map>>
+    [YarnCommand("unlock_map")]
+    public static void UnlockMap()
+    {
+        if (Instance == null) return;
+        Instance.MapUnlocked = true;
     }
 
     public NPC_Data.dialogPhase GetPhase(NPC_Data npc)

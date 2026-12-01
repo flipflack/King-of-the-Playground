@@ -31,4 +31,10 @@ MonoBehaviour:
   - emotion: avoidant
     sprite: {fileID: 0}
     talkingSprite: {fileID: 0}
+  doneLines:
+  - "Uhhhhhhhhh... I'm still a good writer."
+  - "Don't tell Daisy I said hi."
+  mustTalkToFirst: {fileID: 11400000, guid: 31bc5d994f704b04db5b083d23568a23, type: 2}
+  notYetLines:
+  - "Uhhhhhhhhh... I'm writing. Go away."
   currentPhase: 0

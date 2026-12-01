@@ -386,6 +386,7 @@ GameObject:
   - component: {fileID: 117304078}
   - component: {fileID: 117304080}
   - component: {fileID: 117304079}
+  - component: {fileID: 1017304077}
   m_Layer: 0
   m_Name: Grass_Collider_L
   m_TagString: Untagged
@@ -727,6 +728,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07f8f24739a9b1245ad80261794865f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  bubbleFont: {fileID: 11400000, guid: 1bdb58eb0ec622d4ea280bff8578c11f, type: 2}
 --- !u!4 &360822970
 Transform:
   m_ObjectHideFlags: 0
@@ -2764,6 +2766,7 @@ GameObject:
   - component: {fileID: 1249231066}
   - component: {fileID: 1249231068}
   - component: {fileID: 1249231067}
+  - component: {fileID: 349231065}
   m_Layer: 0
   m_Name: Grass_Collider_R
   m_TagString: Untagged
@@ -4309,6 +4312,32 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 100
   m_TargetDisplay: 0
+--- !u!114 &1017304077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 117304077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c2e4b9a1d3f4e6a8b0c5d7e9f1a2b3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneExit
+  side: 0
+--- !u!114 &349231065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1249231065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c2e4b9a1d3f4e6a8b0c5d7e9f1a2b3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneExit
+  side: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -28,4 +28,7 @@ MonoBehaviour:
   - emotion: annoyed
     sprite: {fileID: 0}
     talkingSprite: {fileID: 0}
+  doneLines:
+  - "That was splendid!"
+  - "Kevin is being less mean now. It's very distinguished."
   currentPhase: 0
