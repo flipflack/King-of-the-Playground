@@ -10,14 +10,13 @@ public class NPC_Data : ScriptableObject
 
     public Sprite npcSprite;
 
-    [Tooltip("Blurred background shown behind this character in the Confrontation scene. Leave empty to keep the camera's plain color.")]
     public Sprite backgroundSprite;
-
-    [Tooltip("Nudges this character's position in the Confrontation scene (x = left/right, y = up/down).")]
+  
     public Vector2 confrontationOffset;
 
-    [Header("Faces (used with #emotion:name in Yarn)")]
-    [Tooltip("The face this character starts each conversation with. Leave empty to use NPC Sprite.")]
+    public float confrontationScale = 1f;
+
+  
     public string startingEmotion;
     public List<EmotionSprite> emotionSprites = new List<EmotionSprite>();
 
@@ -25,6 +24,13 @@ public class NPC_Data : ScriptableObject
     {
         return EmotionSprite.Find(emotionSprites, emotion, talking, npcSprite);
     }
+
+  
+    [TextArea] public List<string> doneLines = new List<string>();
+
+    public NPC_Data mustTalkToFirst;
+  
+    [TextArea] public List<string> notYetLines = new List<string>();
 
     public enum dialogPhase { start, game, end }
     public dialogPhase currentPhase;

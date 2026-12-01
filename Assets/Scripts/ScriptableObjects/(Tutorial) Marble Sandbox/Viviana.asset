@@ -18,6 +18,7 @@ MonoBehaviour:
   npcSprite: {fileID: 8349810824885765125, guid: 9b7751b822d230442b62c36758eca575, type: 3}
   backgroundSprite: {fileID: 8860599639000135104, guid: cdd1388181e5ee44fb6930d7d51b2ffe, type: 3}
   confrontationOffset: {x: -0.8, y: 0}
+  confrontationScale: 1
   startingEmotion: neutral
   emotionSprites:
   - emotion: neutral
@@ -30,10 +31,13 @@ MonoBehaviour:
     sprite: {fileID: -4264125004132305896, guid: ab8e062a3e426284a8f5e6842a1bfce4, type: 3}
     talkingSprite: {fileID: 0}
   doneLines:
-  - "Don't touch my sword."
-  - "I'm practicing. Go away."
+  - Don't touch my sword.
+  - I'm practicing. Go away.
+  - Give her the pixie dust back or something
   mustTalkToFirst: {fileID: 11400000, guid: 20c3aa69b28f3c2409abd268d23893f9, type: 2}
   notYetLines:
-  - "What do you want? I'm busy."
-  - "Go away, new kid."
+  - What do you want? I'm busy.
+  - Go away
+  - Uhh.. what are you looking at??
+  - Weird..
   currentPhase: 0
