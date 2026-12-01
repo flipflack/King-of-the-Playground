@@ -168,7 +168,7 @@ Lola : Wow, it's so cool! Thank you
 title: Daisy_Victim_Start
 ---
 Lola : Oh hello! Is that Harry Potter?
-Daisy : Yes I love this book. Hermione is my favourite! She’s smart like me.
+Daisy : Yes I love this book. Hermione is my favorite! She’s smart like me.
 Lola : I watched the movie. I liked that they had magic. 
 Lola: Have you read the Magic Tree House books, those are my favorite.
 Daisy : Oh My Gosh, I love that series, it's splendid! 
@@ -176,7 +176,6 @@ Daisy : You would love the Harry Potter books then! Trust me they’re so much b
 Lola : I tried but I don’t think I’m that good at reading yet. 
 Daisy: Why don’t you sit next to me and we can read it together!
 Daisy: Just tell me if there’s words you don’t know. 
-(Lola sits down next to Daisy)
 *You sit next Daisy, you notice a boy on the swing would keep staring towards your area, but you notice its not directly to you, but rather to Daisy*
 Lola: Um I think that boy is staring at us.
 Daisy : Don’t mind him.. 
@@ -397,7 +396,8 @@ Kevin: James was right, be nice gets you nowhere.
 
 title: Andy_Victim_Start
 ---
-*Andy sits on the ground, the grass surrounding him, his gaze seemingly stares off into space. You notice him holding a lollipop stick, the plastic still stuck to the candy, and a frog book is open in front of him*
+*Andy sits on the ground, the grass surrounding him, his gaze seemingly stares off into space. 
+You notice him holding a lollipop stick, the plastic still stuck to the candy, and a frog book is open in front of him*
 Lola : Hi, what are you reading?
 Andy : I’m reading about frogs! They’re so cool! Did you know there’s poisonous ones? I wish I was poisonous!
 Lola: Why do you want to be poisonous?
@@ -800,7 +800,7 @@ Sammy : Woah it’s fixed.
 Lola : Yeah it was easy just in, out and across!
 Sammy : Um.. Can you help me sew the arm back too?
 <<set $minigame_won to false>>
-<<start_minigame MinigameManager "sewing">>
+<<start_minigame MinigameManager "sewing2">>
 <<jump Sammy_Bully_End>>
 ===
 

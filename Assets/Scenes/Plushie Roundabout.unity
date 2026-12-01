@@ -1010,6 +1010,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MapController
   MapCanvasMini: {fileID: 1252603947}
   open: 0
+  mapToggleButton: {fileID: 0}
+  unexploredColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
 --- !u!114 &492040917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2095,6 +2097,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &993204361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 93204361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c2e4b9a1d3f4e6a8b0c5d7e9f1a2b3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneExit
+  side: 1
 --- !u!1 &1010112006
 GameObject:
   m_ObjectHideFlags: 0
@@ -2278,7 +2293,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07f8f24739a9b1245ad80261794865f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  bubbleFont: {fileID: 11400000, guid: 1bdb58eb0ec622d4ea280bff8578c11f, type: 2}
+  unlockAllAreas: 0
 --- !u!4 &1063472744
 Transform:
   m_ObjectHideFlags: 0
@@ -2994,8 +3009,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -20, y: -20}
-  m_SizeDelta: {x: 200, y: 150}
+  m_AnchoredPosition: {x: -37.200928, y: -13.099976}
+  m_SizeDelta: {x: 159.2212, y: 176.4483}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &1218081289
 MonoBehaviour:
@@ -3073,7 +3088,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1d8c09b7fabb55e4fa8169a794321bd4, type: 3}
+  m_Sprite: {fileID: -1104938260738534510, guid: fd236faff82556645bbf90ec7803c7d1, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4866,6 +4881,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2019284193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119284193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c2e4b9a1d3f4e6a8b0c5d7e9f1a2b3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneExit
+  side: 0
 --- !u!1 &2121548769
 GameObject:
   m_ObjectHideFlags: 0
@@ -5003,32 +5031,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2121548769}
   m_CullTransparentMesh: 1
---- !u!114 &2019284193
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1119284193}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c2e4b9a1d3f4e6a8b0c5d7e9f1a2b3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneExit
-  side: 0
---- !u!114 &993204361
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 93204361}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c2e4b9a1d3f4e6a8b0c5d7e9f1a2b3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneExit
-  side: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
