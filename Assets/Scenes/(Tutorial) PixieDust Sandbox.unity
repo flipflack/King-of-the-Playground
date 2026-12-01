@@ -1759,6 +1759,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MapController
   MapCanvasMini: {fileID: 1760567584}
   open: 0
+  mapToggleButton: {fileID: 0}
+  unexploredColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
 --- !u!114 &859627816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2943,6 +2945,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1174700019}
   m_CullTransparentMesh: 1
+--- !u!114 &1364566610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464566610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c2e4b9a1d3f4e6a8b0c5d7e9f1a2b3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneExit
+  side: 1
 --- !u!1 &1456415809
 GameObject:
   m_ObjectHideFlags: 0
@@ -3106,7 +3121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07f8f24739a9b1245ad80261794865f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  bubbleFont: {fileID: 11400000, guid: 1bdb58eb0ec622d4ea280bff8578c11f, type: 2}
+  unlockAllAreas: 0
 --- !u!4 &1464730353
 Transform:
   m_ObjectHideFlags: 0
@@ -3134,7 +3149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 610c541718d694070a21327d1ae62e75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: YarnSpinner.Unity::Yarn.Unity.InMemoryVariableStorage
-  showDebug: 0
+  showDebug: 1
   debugTextView: {fileID: 0}
 --- !u!1 &1729651705
 GameObject:
@@ -3378,9 +3393,9 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 50
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8349810824885765125, guid: 9b7751b822d230442b62c36758eca575, type: 3}
+  m_Sprite: {fileID: -2116931316594672921, guid: b1bd76f19c4cdc04297362e61e743c55, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 1
+  m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1, y: 2}
@@ -3398,7 +3413,7 @@ Transform:
   m_GameObject: {fileID: 1821847583}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12, y: 0.19, z: 0}
+  m_LocalPosition: {x: 15.25, y: -0.59, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3863,7 +3878,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.1, y: -0.59, z: 0}
-  m_LocalScale: {x: 0.28489015, y: 0.28489015, z: 0.28489015}
+  m_LocalScale: {x: 0.31511697, y: 0.31511697, z: 0.31511697}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1002871268}
@@ -4089,7 +4104,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 5, y: 5}
+  m_Size: {x: 3, y: 3}
   m_Direction: 0
 --- !u!50 &1943946663
 Rigidbody2D:
@@ -4167,9 +4182,9 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 50
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 093e2fbc8a84b81449b3255503bde886, type: 3}
+  m_Sprite: {fileID: -4804537258537758718, guid: b68454db1ba9f1645a7b3ea5aa8f5131, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 1
+  m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1, y: 2}
@@ -4187,7 +4202,7 @@ Transform:
   m_GameObject: {fileID: 1943946660}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.754, y: 0.043, z: 0}
+  m_LocalPosition: {x: -2.63, y: -2.66, z: 0}
   m_LocalScale: {x: 0.89835626, y: 0.89835626, z: 0.89835626}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4405,19 +4420,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2134863498}
   m_CullTransparentMesh: 1
---- !u!114 &1364566610
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 464566610}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c2e4b9a1d3f4e6a8b0c5d7e9f1a2b3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneExit
-  side: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
