@@ -19,6 +19,14 @@ public class NPC : MonoBehaviour, IInteractable
             return;
         }
 
+        // already heard their intro, bully not beaten yet -> little bubble instead of the whole intro again
+        if (npcData != null && npcData.waitingLines.Count > 0 && GameManager.Instance != null &&
+            GameManager.Instance.HasTalkedTo(npcData) && GameManager.Instance.GetPhase(npcData) == NPC_Data.dialogPhase.start)
+        {
+            ShowBubble(npcData.waitingLines);
+            return;
+        }
+
         // story's finished -> just a little speech bubble, no conversation
         if (npcData != null && npcData.doneLines.Count > 0 &&
             GameManager.Instance != null && GameManager.Instance.IsDoneTalking(npcData))

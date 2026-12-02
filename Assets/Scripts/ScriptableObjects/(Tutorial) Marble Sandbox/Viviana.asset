@@ -18,7 +18,8 @@ MonoBehaviour:
   npcSprite: {fileID: 8349810824885765125, guid: 9b7751b822d230442b62c36758eca575, type: 3}
   backgroundSprite: {fileID: 8860599639000135104, guid: cdd1388181e5ee44fb6930d7d51b2ffe, type: 3}
   confrontationOffset: {x: -0.8, y: 0}
-  confrontationScale: 1
+  confrontationScale: 1.06
+  facesRight: 0
   startingEmotion: neutral
   emotionSprites:
   - emotion: neutral

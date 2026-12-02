@@ -29,10 +29,10 @@ public class GameManager : MonoBehaviour
         "Plushie Roundabout",
         "The Tower",
     };
-    // The kid you help in each area (same order as SceneOrder). An area is finished once
-    // you've beaten its bully AND gone back to this kid (their ending dialogue played).
-    // Only then can you walk right into the next area. Walking left is always allowed.
-    private static readonly string[] AreaVictims = { "Grace", "Daisy", "Andy", "Evan", "Ellie", "" };
+    // Who finishes each area (same order as SceneOrder): once their story is done you can
+    // walk right into the next area. Walking left is always allowed.
+    // Slide uses Diana, so going back to Andy after the fight is optional.
+    private static readonly string[] AreaFinishers = { "Grace", "Daisy", "Diana", "Evan", "Ellie", "" };
     private readonly HashSet<string> finishedAreas = new HashSet<string>();
     private string lastStartedNode;
 
@@ -136,9 +136,14 @@ public class GameManager : MonoBehaviour
         if (npcInScene != null && CurrentNPC.npcSprite != null)
         {
             SpriteRenderer sr = npcInScene.GetComponent<SpriteRenderer>(); // getting the NPC sprite
-            if (sr != null) sr.sprite = CurrentNPC.npcSprite;
+            if (sr != null)
+            {
+                sr.sprite = CurrentNPC.npcSprite;
+                sr.flipX = CurrentNPC.facesRight;   // face Lola
+            }
             npcInScene.transform.position += (Vector3)CurrentNPC.confrontationOffset;
             npcInScene.transform.localScale *= CurrentNPC.confrontationScale;
+            StandOnSameGround(sr);
         }
 
         // per-character blurred background
@@ -153,6 +158,17 @@ public class GameManager : MonoBehaviour
 
         StartCoroutine(StartDialogueRoutine(runner));
     }
+    // moves a character up/down so their feet line up with Lola's (so heights compare properly)
+    public static void StandOnSameGround(SpriteRenderer sr)
+    {
+        GameObject lola = GameObject.Find("Lola");
+        if (sr == null || lola == null) return;
+        SpriteRenderer lolaSr = lola.GetComponent<SpriteRenderer>();
+        if (lolaSr == null) return;
+        float dy = lolaSr.bounds.min.y - sr.bounds.min.y;
+        sr.transform.position += Vector3.up * dy;
+    }
+
     private IEnumerator StartDialogueRoutine(DialogueRunner runner)
     {
         yield return null;   // wait one frame so the DialogueRunner finishes setting itself up
@@ -170,10 +186,10 @@ public class GameManager : MonoBehaviour
         if (CurrentNPC != null && GetPhase(CurrentNPC) == NPC_Data.dialogPhase.end)
             doneTalking.Add(CurrentNPC.npcName);
 
-        // finished the kid's ending dialogue -> that area is done
-        if (CurrentNPC != null && lastStartedNode == CurrentNPC.endingNode)
+        // the area's finisher is done -> that area is done
+        if (CurrentNPC != null && doneTalking.Contains(CurrentNPC.npcName))
         {
-            int area = System.Array.FindIndex(AreaVictims,
+            int area = System.Array.FindIndex(AreaFinishers,
                 v => string.Equals(v, CurrentNPC.npcName, System.StringComparison.OrdinalIgnoreCase));
             if (area >= 0)
             {
@@ -218,7 +234,7 @@ public class GameManager : MonoBehaviour
         if (index < 0 || next < 0 || next >= SceneOrder.Length) return;   // Sandbox has no left, Tower has no right
         if (dir > 0 && !IsAreaFinished(SceneOrder[index]))
         {
-            Debug.Log("Can't go right yet: help " + AreaVictims[index] + " first.");
+            Debug.Log("Can't go right yet: finish " + AreaFinishers[index] + "'s story first.");
             return;
         }
 

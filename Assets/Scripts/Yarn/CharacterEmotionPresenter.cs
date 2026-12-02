@@ -134,6 +134,9 @@ public class CharacterEmotionPresenter : DialoguePresenterBase
         if (extraRenderer == null) return;
         if (!extraBaseSaved) { extraBaseScale = extraRenderer.transform.localScale; extraBaseSaved = true; }
         extraRenderer.transform.localScale = extraBaseScale * extra.confrontationScale;
+        extraRenderer.sprite = extra.GetEmotionSprite(extraEmotion, false);
+        extraRenderer.flipX = !extra.facesRight;   // stands left of the main NPC, so looks right at them
+        GameManager.StandOnSameGround(extraRenderer);
         extraRenderer.enabled = true;
     }
 

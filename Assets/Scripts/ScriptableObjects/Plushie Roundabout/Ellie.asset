@@ -17,6 +17,9 @@ MonoBehaviour:
   endingNode: Ellie_Victim_End
   npcSprite: {fileID: 21300000, guid: 92dc55a35ae8f174f9c1fc4c890500ba, type: 3}
   backgroundSprite: {fileID: 8860599639000135104, guid: a7c3e9b2d4f64e1a9b8c7d6e5f4a3b21, type: 3}
+  confrontationOffset: {x: 0, y: 0}
+  confrontationScale: 0.911
+  facesRight: 1
   startingEmotion: laughing
   emotionSprites:
   - emotion: surprised
@@ -31,4 +34,7 @@ MonoBehaviour:
   doneLines:
   - "Me and Sammy are having a plushie tea party!"
   - "Thanks for fixing them!"
+  waitingLines:
+  - "Lady Sprinkles is still mad at Mouse Knight!"
+  - "*hums a familiar tune*"
   currentPhase: 0

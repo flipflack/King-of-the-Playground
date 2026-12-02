@@ -16,6 +16,9 @@ public class NPC_Data : ScriptableObject
 
     public float confrontationScale = 1f;
 
+    // tick if their art looks to the right (they get flipped so they face Lola)
+    public bool facesRight;
+
   
     public string startingEmotion;
     public List<EmotionSprite> emotionSprites = new List<EmotionSprite>();
@@ -31,6 +34,9 @@ public class NPC_Data : ScriptableObject
     public NPC_Data mustTalkToFirst;
   
     [TextArea] public List<string> notYetLines = new List<string>();
+
+    // said in a bubble if you talk to them again before their bully is beaten (leave empty to replay their start node)
+    [TextArea] public List<string> waitingLines = new List<string>();
 
     public enum dialogPhase { start, game, end }
     public dialogPhase currentPhase;

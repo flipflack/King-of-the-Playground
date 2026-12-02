@@ -17,6 +17,9 @@ MonoBehaviour:
   endingNode: Evan_Victim_End
   npcSprite: {fileID: 21300000, guid: 0808fa158d214cc41964cf80f3910ee0, type: 3}
   backgroundSprite: {fileID: 8712440520200568073, guid: bfdd9f99e623d524a93362abca2c0f86, type: 3}
+  confrontationOffset: {x: 0, y: 0}
+  confrontationScale: 0.905
+  facesRight: 0
   startingEmotion: pain
   emotionSprites:
   - emotion: pain
