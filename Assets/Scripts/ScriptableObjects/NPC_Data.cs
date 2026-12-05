@@ -19,8 +19,19 @@ public class NPC_Data : ScriptableObject
     // tick if their art looks to the right (they get flipped so they face Lola)
     public bool facesRight;
 
+    // overworld sprite after you've talked to them once (e.g. Evan sitting up)
+    public Sprite talkedSprite;
+    // overworld sprite once their story is done
+    public Sprite afterSprite;
+    // hide them in the overworld once this character's story is done (Kevin hides when Daisy is done)
+    public NPC_Data hideWhenDone;
+    // only do the after sprite / hiding if this yarn variable is true, e.g. $kevin_won (empty = always)
+    public string afterOnlyIf;
+
   
     public string startingEmotion;
+    // face for their ending node (empty = use startingEmotion)
+    public string endingEmotion;
     public List<EmotionSprite> emotionSprites = new List<EmotionSprite>();
 
     public Sprite GetEmotionSprite(string emotion, bool talking)

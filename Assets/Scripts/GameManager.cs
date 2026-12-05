@@ -31,8 +31,8 @@ public class GameManager : MonoBehaviour
     };
     // Who finishes each area (same order as SceneOrder): once their story is done you can
     // walk right into the next area. Walking left is always allowed.
-    // Slide uses Diana, so going back to Andy after the fight is optional.
-    private static readonly string[] AreaFinishers = { "Grace", "Daisy", "Diana", "Evan", "Ellie", "" };
+    // Slide uses Diana and Roundabout uses Sammy, so going back to Andy / Ellie after the fight is optional.
+    private static readonly string[] AreaFinishers = { "Grace", "Daisy", "Diana", "Evan", "Sammy", "" };
     private readonly HashSet<string> finishedAreas = new HashSet<string>();
     private string lastStartedNode;
 
@@ -144,6 +144,7 @@ public class GameManager : MonoBehaviour
             npcInScene.transform.position += (Vector3)CurrentNPC.confrontationOffset;
             npcInScene.transform.localScale *= CurrentNPC.confrontationScale;
             StandOnSameGround(sr);
+            npcInScene.transform.position += Vector3.up * CurrentNPC.confrontationOffset.y;   // nudge up/down after lining up feet
         }
 
         // per-character blurred background
@@ -285,12 +286,20 @@ public class GameManager : MonoBehaviour
     public void TravelTo(string sceneName)
     {
         if (changingScene || CurrentNPC != null) return;
-        if (!HasVisited(sceneName) || SceneManager.GetActiveScene().name == sceneName) return;
+        if (!IsAreaOpen(sceneName) || SceneManager.GetActiveScene().name == sceneName) return;
 
         changingScene = true;
         arrivingDirection = 0;
         hasReturnPosition = false;
         SceneManager.LoadScene(sceneName);
+    }
+
+    // reads a true/false yarn variable like $kevin_won (empty = true)
+    public bool YarnBool(string variable)
+    {
+        if (string.IsNullOrEmpty(variable)) return true;
+        if (!variable.StartsWith("$")) variable = "$" + variable;
+        return variableStorage != null && variableStorage.TryGetValue(variable, out bool value) && value;
     }
 
     public bool HasTalkedTo(NPC_Data npc)
@@ -306,6 +315,15 @@ public class GameManager : MonoBehaviour
     public bool HasVisited(string sceneName)
     {
         return visitedAreas.Contains(sceneName) || SceneManager.GetActiveScene().name == sceneName;
+    }
+
+    // an area shows on the map (and you can travel there) once the area before it is finished
+    public bool IsAreaOpen(string sceneName)
+    {
+        int index = System.Array.IndexOf(SceneOrder, sceneName);
+        if (index < 0) return false;
+        if (index == 0 || HasVisited(sceneName)) return true;
+        return IsAreaFinished(SceneOrder[index - 1]);
     }
 
     public bool IsAreaFinished(string sceneName)

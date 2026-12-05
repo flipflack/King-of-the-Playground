@@ -124,7 +124,7 @@ title: Grace_Victim_Questions
 title: Grace_Victim_End
 ---
 Grace : Wait, is that..
-Lola : Yup! I got your pixie dust back!
+Lola : Yup! I got your pixie dust back! #npc:neutral
 Grace : Wowowow! Oh my gosh
 Grace : How did you do that?
 Lola : I played a game with Viviana.
@@ -399,23 +399,23 @@ title: Andy_Victim_Start
 *Andy sits on the ground, the grass surrounding him, his gaze seemingly stares off into space. 
 You notice him holding a lollipop stick, the plastic still stuck to the candy, and a frog book is open in front of him*
 Lola : Hi, what are you reading?
-Andy : I’m reading about frogs! They’re so cool! Did you know there’s poisonous ones? I wish I was poisonous!
+Andy : I’m reading about frogs! They’re so cool! Did you know there’s poisonous ones? I wish I was poisonous! #emotion:excited
 Lola: Why do you want to be poisonous?
-Andy: So that I could make Diana finally shut up.
+Andy: So that I could make Diana finally shut up. #emotion:annoyed
 Andy : She's really loud, I don’t like it. Her screams hurt my ears and I’m not even near her.
 Andy : She’s always playing with the other kids. It’s not fair.
 Lola: Why’s that not fair? Don’t you play with other kids?
 Andy: I try playing with her. But she just screams “Nerrrrrrrrd!”
 Lola: Well are you a nerd? 
-Andy : I saw her trying to do math, I went behind her and and told her the answers. But that doesn’t make me a nerd!
+Andy : I saw her trying to do math, I went behind her and and told her the answers. But that doesn’t make me a nerd! #emotion:neutral
 Lola : Is she good at math?
-Andy : No, that's why I was trying to help her. But now she just calls me a nerd and it’s so annoying.
+Andy : No, that's why I was trying to help her. But now she just calls me a nerd and it’s so annoying. #emotion:annoyed
 -> Lola :  I don’t think you should have done that
     Andy : Fudge. Really? Dang it, why did I do that?
     Lola : It's ok.. she was probably just upset that you called her dumb. 
     Andy: What! I didn’t say that to her.
     Lola: Well yeah you told her the answer. That’s basically calling her dumb.
-Andy : Can you talk to Diana with me? I wasn’t trying to say she was dumb.
+Andy : Can you talk to Diana with me? I wasn’t trying to say she was dumb. #emotion:neutral
 Andy : But I don’t think she’ll listen to me and I don’t want to hear her say nerd again.
 Lola: I’ll go with you. But let me talk to her first.
 ===
@@ -431,13 +431,13 @@ title: Andy_Victim_End
 
 title: Andy_Victim_End_Won
 ---
-Andy: Thank you for helping me talk to her. 
+Andy: Thank you for helping me talk to her. #emotion:happy
 Andy: I thought she was so mean but turns out she’s pretty nice. 
 ===
 
 title: Andy_Victim_End_Lost
 ---
-Andy: Thanks for trying to help…
+Andy: Thanks for trying to help… #emotion:neutral
 Andy: Hopefully she won’t hate me more now.
 ===
 
@@ -454,12 +454,12 @@ Lola: I’m Lola! And I like your hair too.
     Lola: You know he could help you be smart. I can help you too!
     Diana: No Andy doesn’t like me. He runs away every time I talk to him.
     Lola: It’s probably cause you call him a nerd.
-    Andy: Um hi Diana…
+    Andy: Um hi Diana… #emotion:neutral
     Diana: Hi nerrrrrd. Oh shoot um… Not nerd? 
-    Andy: Don’t call me that I don’t like it. 
+    Andy: Don’t call me that I don’t like it. #emotion:annoyed
     Diana: Is nerd bad? Don’t you want to be smart? I don’t get it.
-    Andy: When you say it, it’s mean! Stop!
-    Andy: If I help you will you just stop calling me that. 
+    Andy: When you say it, it’s mean! Stop! #emotion:annoyed
+    Andy: If I help you will you just stop calling me that. #emotion:neutral
     Lola: Yeah we can help you! But you have to promise to stop calling Andy a nerd. 
     Diana: Ok fine make me smart. Help me with this question. 
     <<set $minigame_won to false>>
@@ -470,12 +470,12 @@ Lola: I’m Lola! And I like your hair too.
     Diana: I like Andy. Wait not like, like-like him. He’s just a nerd. I wish I was a nerd. 
     Lola: Wait, you wish you were a nerd?
     Diana: Yeah I’m not good at math. I want to be smart like him cause he’s a nerrrrrd.
-    Andy: Um hi Diana…
+    Andy: Um hi Diana… #emotion:neutral
     Diana: Hi nerrrrrrrrd!
     Lola: Stop calling him that! He doesn’t like it. 
     Diana: Is nerd bad? Don’t you want to be smart? I don’t get it.
-    Andy: When you say it, it’s mean! Stop!
-    Andy: If I help you will you just stop calling me that. 
+    Andy: When you say it, it’s mean! Stop! #emotion:annoyed
+    Andy: If I help you will you just stop calling me that. #emotion:neutral
     Lola: Yeah we can help you! But you have to promise to stop calling Andy a nerd. 
     Diana: Ok fine make me smart. Help me with this question. 
     <<set $minigame_won to false>>
@@ -496,7 +496,7 @@ title: Diana_Bully_Midpoint_Won
 ---
 Diana : Woahhhhhh
 Diana : So that's how you do it
-Andy: Yeah! Easy right.
+Andy: Yeah! Easy right. #emotion:excited
 Diana: Does this make me a nerd now?
 Diana: Another one! Another one! I want to be even smarter.
 <<set $minigame_won to false>>
@@ -509,7 +509,7 @@ title: Diana_Bully_Midpoint_Lost
 Diana: Ughhhh!! This is too hard I’m never going to be smart like you
 Diana: It’s pointless I’ll never be a nerd. 
 Lola: It’s ok! Come on, let's try one more time. 
-Andy: Yeah don’t give up! 
+Andy: Yeah don’t give up! #emotion:excited
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "counting">>
 <<jump Diana_Bully_End>>
@@ -538,9 +538,9 @@ Lola : Where did you even learn the word nerd anyways?
 Diana: My brother Evan and his friend James say it allllll the time!
 Diana: They’re always playing on the Xbox and always yelling nerrrrrds.
 Diana: I asked my mom what it meant and she said it was someone who’s really smart. 
-Andy: Well she’s right but it’s also mean to say.
+Andy: Well she’s right but it’s also mean to say. #emotion:neutral
 Diana: Ohhhh I’m sorry Andy I didn’t know. I’ll stop calling you that. But promise to keep helping me with math!
-Andy: If you keep your promise then yeah!
+Andy: If you keep your promise then yeah! #emotion:happy
 Diana: I should tell Evan and James too! Nerds are good not bad.
 ===
 
@@ -631,33 +631,33 @@ Evan: Thanks for trying I guess.
 title: Daniel_Bully_Start
 ---
 Daniel: You’re that new kid right? I heard you talked to my sister. 
-Daniel: What do you want? To tell me to play nice? Lammme. Maybe I’ll call you Lamey. 
+Daniel: What do you want? To tell me to play nice? Lammme. Maybe I’ll call you Lamey. #emotion:taunt
 Lola: My name is Lola not Lamey. 
-Daniel: Ok Lamey what do you want? 
+Daniel: Ok Lamey what do you want? #emotion:taunt
 <<jump Daniel_Bully_Questions>>
 ===
 
 title: Daniel_Bully_Questions
 ---
 -> Lola : Take me to James
-    Daniel: Why can you cry like a baby for your stuffie?
+    Daniel: Why can you cry like a baby for your stuffie? #emotion:taunt
     Lola: Shut up! I’m not a baby. 
-    Daniel: That’s what a baby would say. Cry baby haha. 
+    Daniel: That’s what a baby would say. Cry baby haha. #emotion:taunt
     Daniel: Even if I take you to him you’d just cry your way home. 
     Lola: Not true! You’re a cry baby!
-    Daniel: Me? HA! Yeah right I bet I could beat you in an arm wrestle right now and you’d cry. 
+    Daniel: Me? HA! Yeah right I bet I could beat you in an arm wrestle right now and you’d cry. #emotion:annoyed
     Lola: Bring it! And if you lose you have to give me back Evan’s lunch box.
-    Daniel: Deal!
+    Daniel: Deal! #emotion:taunt
     <<set $minigame_won to false>>
     <<start_minigame MinigameManager "arm">>
 -> Lola : Give me back Evan’s lunch box
-    Daniel: Evan? You mean Wheezie? HA! Did he send you up here cause he couldn’t climb up himself.
+    Daniel: Evan? You mean Wheezie? HA! Did he send you up here cause he couldn’t climb up himself. #emotion:taunt
     Lola: You pushed him! 
-    Daniel: No I didn’t. He pushed himself, it’s Wheezie.
+    Daniel: No I didn’t. He pushed himself, it’s Wheezie. #emotion:annoyed
     Lola: Well you have to give it back!
-    Daniel: Says who? Wanna bet?
+    Daniel: Says who? Wanna bet? #emotion:taunt
     Lola: If I beat you in an arm wrestle then you have to give his lunch box back.
-    Daniel: Oh you’re on, heck yeah. You’re going down cry baby. 
+    Daniel: Oh you’re on, heck yeah. You’re going down cry baby. #emotion:taunt
     <<set $minigame_won to false>>
     <<start_minigame MinigameManager "arm">>
 <<jump Daniel_Bully_Midpoint>>
@@ -674,11 +674,11 @@ title: Daniel_Bully_Midpoint
 
 title: Daniel_Bully_Midpoint_Won
 ---
-Daniel : What?! 
+Daniel : What?! #emotion:angry
 Daniel: How the heck did you beat me! 
-Daniel: Hold on, best of two! You got lucky.
+Daniel: Hold on, best of two! You got lucky. #emotion:annoyed
 Lola : You’re breathing really hard, just say you lost to a girl.
-Daniel : NO I DIDN’T! It’s out of two!
+Daniel : NO I DIDN’T! It’s out of two! #emotion:angry
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "arm">>
 <<jump Daniel_Bully_End>>
@@ -686,7 +686,7 @@ Daniel : NO I DIDN’T! It’s out of two!
 
 title: Daniel_Bully_Midpoint_Lost
 ---
-Daniel: HA! You’re even wimpier than Wheezie is. Wimp and Wheeze hahaha.
+Daniel: HA! You’re even wimpier than Wheezie is. Wimp and Wheeze hahaha. #emotion:taunt
 Lola: Shut up! You barely even won. 
 Daniel: Oh yeah? Let’s go again, it’s fun seeing how wimpy you are.
 <<set $minigame_won to false>>
@@ -711,18 +711,18 @@ title: Daniel_Bully_End
 
 title: Daniel_Bully_End_Won
 ---
-*Daniel looks at the table, defeated*
+*Daniel looks at the table, defeated* #npc:annoyed
 Daniel : Huh..
 Daniel : I lost? To a girl?
 Lola : Yeah you did, now give me the lunch box. 
 Daniel: Ugh whatever take it. I’m telling James. New girl’s another lamer.
 Lola: Yeah tell him you lost to me too! At that he should watch out.
-Daniel: SHUT UP! You couldn’t beat him if you tried. You barely beat me.
+Daniel: SHUT UP! You couldn’t beat him if you tried. You barely beat me. #emotion:angry
 ===
 
 title: Daniel_Bully_End_Lost
 ---
-Daniel: HAha! I knew you couldn’t beat me. Go on and cry with Wheezy. Loser. Bleh. (he sticks his tongue out like james did in beginning)
+Daniel: HAha! I knew you couldn’t beat me. Go on and cry with Wheezy. Loser. Bleh. (he sticks his tongue out like james did in beginning) #emotion:taunt
 ===
 
 title: Ellie_Victim_Start

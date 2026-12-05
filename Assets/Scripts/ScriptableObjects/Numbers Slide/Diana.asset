@@ -15,24 +15,36 @@ MonoBehaviour:
   npcName: Diana
   startingNode: Diana_Bully_Start
   endingNode: Diana_Bully_End
-  npcSprite: {fileID: 21300000, guid: 8b374504fe5c970458a4566cd3bd950b, type: 3}
+  npcSprite: {fileID: -7478968818209197784, guid: 1c62223e5770d0644b58011bd56ef072, type: 3}
   backgroundSprite: {fileID: -8700980328967972241, guid: 1d1b378873c915b4199dd5997cdc65d4, type: 3}
   confrontationOffset: {x: 0, y: 0}
-  confrontationScale: 0.79
+  confrontationScale: 0.247
   facesRight: 0
-  startingEmotion: nerd
+  afterSprite: {fileID: -5500536045056733915, guid: fc2dd8a87c3b1324eb38ec36e8cb75a8, type: 3}
+  hideWhenDone: {fileID: 0}
+  afterOnlyIf: $diana_won
+  startingEmotion: neutral
   emotionSprites:
-  - emotion: nerd
-    sprite: {fileID: 0}
+  - emotion: neutral
+    sprite: {fileID: -7478968818209197784, guid: 1c62223e5770d0644b58011bd56ef072, type: 3}
+    talkingSprite: {fileID: 1531476298410979480, guid: 7b2a6c19b41d3d649a61d7af2b327590, type: 3}
+  - emotion: cheeky
+    sprite: {fileID: 2325526898551559128, guid: 26b4d4cac4ab7ca468011a85c63aec90, type: 3}
     talkingSprite: {fileID: 0}
   - emotion: confused
-    sprite: {fileID: 0}
+    sprite: {fileID: 1518020834180998844, guid: 3c9c927e432de1849bc6146f6f1c29b8, type: 3}
     talkingSprite: {fileID: 0}
-  - emotion: gasp
-    sprite: {fileID: 0}
+  - emotion: upset
+    sprite: {fileID: 5782871499143938051, guid: cceb087e134b6bd4584ea0d835404183, type: 3}
+    talkingSprite: {fileID: 0}
+  - emotion: nerd
+    sprite: {fileID: 2325526898551559128, guid: 26b4d4cac4ab7ca468011a85c63aec90, type: 3}
     talkingSprite: {fileID: 0}
   - emotion: frustrated
-    sprite: {fileID: 0}
+    sprite: {fileID: 5782871499143938051, guid: cceb087e134b6bd4584ea0d835404183, type: 3}
+    talkingSprite: {fileID: 0}
+  - emotion: gasp
+    sprite: {fileID: 1518020834180998844, guid: 3c9c927e432de1849bc6146f6f1c29b8, type: 3}
     talkingSprite: {fileID: 0}
   doneLines:
   - "Don't tell anyone you helped me, nerd."

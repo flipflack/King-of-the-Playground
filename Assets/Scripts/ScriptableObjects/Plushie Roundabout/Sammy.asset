@@ -15,24 +15,28 @@ MonoBehaviour:
   npcName: Sammy
   startingNode: Sammy_Bully_Start
   endingNode: Sammy_Bully_End
-  npcSprite: {fileID: 21300000, guid: 68e9996da758a594ba9c33ae7b78cdf1, type: 3}
+  npcSprite: {fileID: 2164942163738783418, guid: d85769207f09c3d418996f0136b155c2, type: 3}
   backgroundSprite: {fileID: 8860599639000135104, guid: a7c3e9b2d4f64e1a9b8c7d6e5f4a3b21, type: 3}
   confrontationOffset: {x: 0, y: 0}
-  confrontationScale: 0.732
+  confrontationScale: 0.247
   facesRight: 0
+  talkedSprite: {fileID: 0}
+  afterSprite: {fileID: 4476983180172476507, guid: 76c33f1267314cb4192f3de1e3f4a01e, type: 3}
+  hideWhenDone: {fileID: 0}
+  afterOnlyIf: $sammy_won
   startingEmotion: confused
   emotionSprites:
   - emotion: confused
-    sprite: {fileID: 0}
+    sprite: {fileID: 2164942163738783418, guid: d85769207f09c3d418996f0136b155c2, type: 3}
     talkingSprite: {fileID: 0}
   - emotion: guilty
-    sprite: {fileID: 0}
+    sprite: {fileID: 2164942163738783418, guid: d85769207f09c3d418996f0136b155c2, type: 3}
     talkingSprite: {fileID: 0}
   - emotion: sad
-    sprite: {fileID: 0}
+    sprite: {fileID: 2164942163738783418, guid: d85769207f09c3d418996f0136b155c2, type: 3}
     talkingSprite: {fileID: 0}
   - emotion: happy
-    sprite: {fileID: 0}
+    sprite: {fileID: 2164942163738783418, guid: d85769207f09c3d418996f0136b155c2, type: 3}
     talkingSprite: {fileID: 0}
   doneLines:
   - "My plushie's all better now."

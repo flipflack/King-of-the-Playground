@@ -8,16 +8,19 @@ public class PlayerMovement : MonoBehaviour
     public float moveSpeed = 5f;
     public SpriteRenderer spriteRenderer;
 
+    public bool canMove = true;   // turned off while the map is open
+
     private Vector2 movementInput;
 
     // Update is called once per frame
     void Update()
     {
-        rb.linearVelocity = movementInput.normalized * moveSpeed;
+        rb.linearVelocity = canMove ? movementInput.normalized * moveSpeed : Vector2.zero;
     }
     public void Move(InputAction.CallbackContext context)
     {
         movementInput = context.ReadValue<Vector2>();
+        if (!canMove) return;
 
         if (movementInput.x <0)
         {

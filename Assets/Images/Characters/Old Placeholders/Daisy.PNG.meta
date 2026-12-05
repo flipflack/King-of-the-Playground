@@ -1,13 +1,19 @@
 fileFormatVersion: 2
-guid: 9f65f24fdd7e1d841926560afb3e5e85
+guid: 316d25416a2a07445a8fc79ec49bac15
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1576504083625665039
-    second: Daisy_0
+      213: 8211628435803740865
+    second: daisy_0
   - first:
-      213: -1433527860787534286
-    second: Daisy_1
+      213: -372788069631717913
+    second: daisy_1
+  - first:
+      213: -4759493329320855603
+    second: daisy_2
+  - first:
+      213: 7735874679144863536
+    second: daisy_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,12 +55,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 350
+  spritePixelsToUnits: 402
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -125,69 +131,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: iOS
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: VisionOS
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: tvOS
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Daisy_0
+      name: daisy_0
       rect:
         serializedVersion: 2
-        x: 272
-        y: 174
-        width: 554
-        height: 1053
+        x: 88
+        y: 1335
+        width: 48
+        height: 45
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -196,20 +150,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1fd1a8c73e12f1ae0800000000000000
-      internalID: -1576504083625665039
+      spriteID: 1ca14972e8095f170800000000000000
+      internalID: 8211628435803740865
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Daisy_1
+      name: daisy_1
       rect:
         serializedVersion: 2
-        x: 611
-        y: 1220
-        width: 6
-        height: 9
+        x: 140
+        y: 1370
+        width: 33
+        height: 10
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -218,8 +172,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 236222a71061b1ce0800000000000000
-      internalID: -1433527860787534286
+      spriteID: 7ed091dc93793daf0800000000000000
+      internalID: -372788069631717913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: daisy_2
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 42
+        width: 499
+        height: 1311
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc73dfaa802e2fdb0800000000000000
+      internalID: -4759493329320855603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: daisy_3
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 1340
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0375e55c8095b5b60800000000000000
+      internalID: 7735874679144863536
       vertices: []
       indices: 
       edges: []
@@ -228,7 +226,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -238,8 +236,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Daisy_0: -1576504083625665039
-      Daisy_1: -1433527860787534286
+      daisy_0: 8211628435803740865
+      daisy_1: -372788069631717913
+      daisy_2: -4759493329320855603
+      daisy_3: 7735874679144863536
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

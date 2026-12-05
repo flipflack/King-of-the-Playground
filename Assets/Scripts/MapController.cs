@@ -2,8 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-// Walk off the left/right edge to change areas. The map can jump back to places
-// you've already been to (unexplored ones are greyed out).
+// Walk off the left/right edge to change areas. The map can jump to any unlocked place
+// (locked ones are greyed out).
 // The MAP button stays hidden until Grace gives Lola the map (<<unlock_map>> in Yarn).
 public class MapController : MonoBehaviour
 {
@@ -54,13 +54,16 @@ public class MapController : MonoBehaviour
 
     public void ToggleMap()
     {
-        //need to stop player movement later
         open = !open;
         MapCanvasMini.SetActive(open);
+
+        // Lola can't walk while the map is open
+        PlayerMovement player = FindAnyObjectByType<PlayerMovement>();
+        if (player != null) player.canMove = !open;
         if (open) RefreshExplored();
     }
 
-    // grey out the icons of places Lola hasn't been to yet
+    // grey out the icons of places that aren't unlocked yet
     public void RefreshExplored()
     {
         if (MapCanvasMini == null) return;
@@ -69,7 +72,7 @@ public class MapController : MonoBehaviour
             Transform icon = MapCanvasMini.transform.Find(Places[i, 0]);
             if (icon == null) continue;
 
-            bool visited = GameManager.Instance != null && GameManager.Instance.HasVisited(Places[i, 1]);
+            bool visited = GameManager.Instance != null && GameManager.Instance.IsAreaOpen(Places[i, 1]);
             Image img = icon.GetComponent<Image>();
             if (img != null) img.color = visited ? Color.white : unexploredColor;
             foreach (TMP_Text label in icon.GetComponentsInChildren<TMP_Text>(true))
@@ -80,7 +83,7 @@ public class MapController : MonoBehaviour
         }
     }
 
-    // Map icons: travel back to a place you've already been. Greyed out ones do nothing.
+    // Map icons: travel to an unlocked place. Greyed out ones do nothing.
     public void Slide() { TravelTo("Numbers Slide"); }
     public void MonkeyBar() { TravelTo("Wrestling Monkeybars"); }
     public void Swings() { TravelTo("Words Swings"); }
@@ -90,7 +93,7 @@ public class MapController : MonoBehaviour
 
     private void TravelTo(string sceneName)
     {
-        if (GameManager.Instance == null || !GameManager.Instance.HasVisited(sceneName)) return;
+        if (GameManager.Instance == null || !GameManager.Instance.IsAreaOpen(sceneName)) return;
         GameManager.Instance.TravelTo(sceneName);
     }
 }

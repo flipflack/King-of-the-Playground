@@ -15,22 +15,38 @@ MonoBehaviour:
   npcName: Daniel
   startingNode: Daniel_Bully_Start
   endingNode: Daniel_Bully_End
-  npcSprite: {fileID: 21300000, guid: 2f4c51e503eb6b24d9d30842095cfd30, type: 3}
+  npcSprite: {fileID: 7044135991845802920, guid: 462dd64c6ebc78a4c9293e3f607283b7, type: 3}
   backgroundSprite: {fileID: 8712440520200568073, guid: bfdd9f99e623d524a93362abca2c0f86, type: 3}
   confrontationOffset: {x: 0, y: 0}
-  confrontationScale: 0.838
+  confrontationScale: 0.247
   facesRight: 1
-  startingEmotion: smug
+  talkedSprite: {fileID: 0}
+  afterSprite: {fileID: -6835294669218838865, guid: 5b8b82fb87d86934ba871fc6e397d69a, type: 3}
+  hideWhenDone: {fileID: 0}
+  afterOnlyIf: $daniel_won
+  startingEmotion: neutral
   emotionSprites:
-  - emotion: egotistical
-    sprite: {fileID: 0}
-    talkingSprite: {fileID: 0}
+  - emotion: neutral
+    sprite: {fileID: 7044135991845802920, guid: 462dd64c6ebc78a4c9293e3f607283b7, type: 3}
+    talkingSprite: {fileID: 5465744590370483634, guid: aeab9bb0afe57bd4596535bf73710ee9, type: 3}
+  - emotion: angry
+    sprite: {fileID: 8043306686613839747, guid: 3d6e38b681651d3419d4cb44151187a4, type: 3}
+    talkingSprite: {fileID: 3787171127388603495, guid: f996a3e4db63aa54cb8d58ab21567860, type: 3}
+  - emotion: annoyed
+    sprite: {fileID: 8043306686613839747, guid: 3d6e38b681651d3419d4cb44151187a4, type: 3}
+    talkingSprite: {fileID: 3787171127388603495, guid: f996a3e4db63aa54cb8d58ab21567860, type: 3}
+  - emotion: taunt
+    sprite: {fileID: 7044135991845802920, guid: 462dd64c6ebc78a4c9293e3f607283b7, type: 3}
+    talkingSprite: {fileID: 232536780407969252, guid: dd47bcc85ec8e7e4bbd8e1466ed0502a, type: 3}
   - emotion: smug
-    sprite: {fileID: 0}
-    talkingSprite: {fileID: 0}
+    sprite: {fileID: 7044135991845802920, guid: 462dd64c6ebc78a4c9293e3f607283b7, type: 3}
+    talkingSprite: {fileID: 232536780407969252, guid: dd47bcc85ec8e7e4bbd8e1466ed0502a, type: 3}
+  - emotion: egotistical
+    sprite: {fileID: 7044135991845802920, guid: 462dd64c6ebc78a4c9293e3f607283b7, type: 3}
+    talkingSprite: {fileID: 232536780407969252, guid: dd47bcc85ec8e7e4bbd8e1466ed0502a, type: 3}
   - emotion: shocked
-    sprite: {fileID: 0}
-    talkingSprite: {fileID: 0}
+    sprite: {fileID: 8043306686613839747, guid: 3d6e38b681651d3419d4cb44151187a4, type: 3}
+    talkingSprite: {fileID: 3787171127388603495, guid: f996a3e4db63aa54cb8d58ab21567860, type: 3}
   doneLines:
   - "What are you looking at?"
   - "Evan's kinda fast... don't tell James."

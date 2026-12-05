@@ -15,21 +15,21 @@ MonoBehaviour:
   npcName: Ellie
   startingNode: Ellie_Victim_Start
   endingNode: Ellie_Victim_End
-  npcSprite: {fileID: 21300000, guid: 92dc55a35ae8f174f9c1fc4c890500ba, type: 3}
+  npcSprite: {fileID: -6881935424565889850, guid: 19fe5b4cbbaf68f4ebc1753f2e95f55c, type: 3}
   backgroundSprite: {fileID: 8860599639000135104, guid: a7c3e9b2d4f64e1a9b8c7d6e5f4a3b21, type: 3}
   confrontationOffset: {x: 0, y: 0}
-  confrontationScale: 0.911
+  confrontationScale: 0.247
   facesRight: 1
   startingEmotion: laughing
   emotionSprites:
   - emotion: surprised
-    sprite: {fileID: 0}
+    sprite: {fileID: -6881935424565889850, guid: 19fe5b4cbbaf68f4ebc1753f2e95f55c, type: 3}
     talkingSprite: {fileID: 0}
   - emotion: laughing
-    sprite: {fileID: 0}
+    sprite: {fileID: -6881935424565889850, guid: 19fe5b4cbbaf68f4ebc1753f2e95f55c, type: 3}
     talkingSprite: {fileID: 0}
   - emotion: confused
-    sprite: {fileID: 0}
+    sprite: {fileID: -6881935424565889850, guid: 19fe5b4cbbaf68f4ebc1753f2e95f55c, type: 3}
     talkingSprite: {fileID: 0}
   doneLines:
   - "Me and Sammy are having a plushie tea party!"

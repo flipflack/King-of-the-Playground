@@ -15,26 +15,33 @@ MonoBehaviour:
   npcName: Evan
   startingNode: Evan_Victim_Start
   endingNode: Evan_Victim_End
-  npcSprite: {fileID: 21300000, guid: 0808fa158d214cc41964cf80f3910ee0, type: 3}
+  npcSprite: {fileID: -3460323606291361141, guid: f74530c334d65f94d9b4c6fef9b0b610, type: 3}
   backgroundSprite: {fileID: 8712440520200568073, guid: bfdd9f99e623d524a93362abca2c0f86, type: 3}
   confrontationOffset: {x: 0, y: 0}
-  confrontationScale: 0.905
+  confrontationScale: 0.247
   facesRight: 0
+  talkedSprite: {fileID: -2907379138726482331, guid: d23ae54040a2f5a44aa4483cd952f6b5, type: 3}
+  afterSprite: {fileID: 8588358162597697044, guid: 5867dc5c76dd7384184225ada91f9dbc, type: 3}
+  hideWhenDone: {fileID: 0}
+  afterOnlyIf: $daniel_won
   startingEmotion: pain
   emotionSprites:
   - emotion: pain
-    sprite: {fileID: 0}
+    sprite: {fileID: -3460323606291361141, guid: f74530c334d65f94d9b4c6fef9b0b610, type: 3}
     talkingSprite: {fileID: 0}
   - emotion: neutral
-    sprite: {fileID: 0}
+    sprite: {fileID: -3460323606291361141, guid: f74530c334d65f94d9b4c6fef9b0b610, type: 3}
     talkingSprite: {fileID: 0}
   - emotion: surprised
-    sprite: {fileID: 0}
+    sprite: {fileID: -3460323606291361141, guid: f74530c334d65f94d9b4c6fef9b0b610, type: 3}
     talkingSprite: {fileID: 0}
   - emotion: happy
-    sprite: {fileID: 0}
+    sprite: {fileID: -3460323606291361141, guid: f74530c334d65f94d9b4c6fef9b0b610, type: 3}
     talkingSprite: {fileID: 0}
   doneLines:
   - "I did the monkey bars super fast today."
   - "Thanks, Lola."
+  waitingLines:
+  - "Owwww... my knee still hurts."
+  - "Daniel still has my lunch box..."
   currentPhase: 0

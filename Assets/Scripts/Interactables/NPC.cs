@@ -9,6 +9,36 @@ public class NPC : MonoBehaviour, IInteractable
     [SerializeField] private string sceneToLoad;
     private SpeechBubble bubble;
 
+    private void Start()
+    {
+        UpdateOverworldLook();
+    }
+
+    // swaps to the "after" sprite, or hides them, once their story is done
+    private void UpdateOverworldLook()
+    {
+        GameManager gm = GameManager.Instance;
+        if (npcData == null || gm == null || gm.CurrentNPC != null) return;   // CurrentNPC is set while in the Confrontation scene
+        bool condition = gm.YarnBool(npcData.afterOnlyIf);
+
+        if (condition && npcData.hideWhenDone != null && gm.IsDoneTalking(npcData.hideWhenDone))
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
+        Sprite newSprite = null;
+        if (npcData.talkedSprite != null && gm.HasTalkedTo(npcData)) newSprite = npcData.talkedSprite;
+        if (condition && npcData.afterSprite != null && gm.IsDoneTalking(npcData)) newSprite = npcData.afterSprite;
+
+        if (newSprite != null)
+        {
+            SpriteRenderer sr = GetComponent<SpriteRenderer>();
+            sr.sprite = newSprite;
+            sr.flipX = false;   // show it the way it is in the png
+        }
+    }
+
     public void Interact()
     {
         // bully you haven't earned yet -> brush-off bubble, go talk to the kid first

@@ -20,6 +20,9 @@ MonoBehaviour:
   confrontationOffset: {x: -0.8, y: 0}
   confrontationScale: 1.06
   facesRight: 0
+  afterSprite: {fileID: 3334686158371029689, guid: a2c067c2796816e4baa84ecb6f4196c7, type: 3}
+  hideWhenDone: {fileID: 0}
+  afterOnlyIf: 
   startingEmotion: neutral
   emotionSprites:
   - emotion: neutral
