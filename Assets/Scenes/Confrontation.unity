@@ -129,7 +129,6 @@ GameObject:
   m_Component:
   - component: {fileID: 80240558}
   - component: {fileID: 80240557}
-  - component: {fileID: 80240559}
   m_Layer: 0
   m_Name: MinigameManager
   m_TagString: Untagged
@@ -2098,6 +2097,8 @@ MonoBehaviour:
     talkingSprite: {fileID: 0}
   dimListener: 1
   listenerColor: {r: 0.65, g: 0.65, b: 0.65, a: 1}
+  flapInterval: 0.12
+  lettersPerSecond: 40
 --- !u!114 &1654022991
 MonoBehaviour:
   m_ObjectHideFlags: 0

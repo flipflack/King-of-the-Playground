@@ -46,7 +46,9 @@ title: Viviana_Bully_Questions
     Viviana : You have to grab before I do? Obviously.
 Viviana: Play it with me right now! I know you’re not faster.
 <<set $minigame_won to false>>
-<<start_minigame MinigameManager "marbles">>
+<<boss_phase_1 MinigameManager>>
+Viviana : wtf
+<<boss_phase_2 MinigameManager>>
 <<jump Viviana_Bully_MidPoint>>
 ===
 
@@ -81,10 +83,9 @@ Viviana : Just take the dumb marbles I don’t want them anyways.
 title: Grace_Victim_Start
 ---
 Grace : sniffle
--> Lola : Um… Are you okay? 
-    Grace : sniffle… sniffle
-    Grace : no
-    *She looks up at you*
+Lola : Um… Are you okay? 
+Grace : sniffle… sniffle
+Grace : no
 Lola: What happened? Are you crying? 
 Grace: *mumbles* it’s um mu uh
 Lola: What? 

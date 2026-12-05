@@ -20,6 +20,15 @@ public class MinigameLoader : MonoBehaviour
     [SerializeField] private SpriteRenderer[] hideSpritesDuringMinigame;
     private readonly List<SpriteRenderer> wasShowing = new List<SpriteRenderer>();
 
+    private readonly string[] bossMinigames =
+    {
+        "marbles",
+        "counting",
+        "word",
+        "arm",
+        "word2"
+    };
+
     [YarnCommand("start_minigame")]
     public IEnumerator StartMinigame(string gameName)
     {
@@ -52,6 +61,73 @@ public class MinigameLoader : MonoBehaviour
         SetDialogueVisible(true);
     }
 
+    [YarnCommand("boss_phase_1")]
+    public IEnumerator BossPhase1()
+    {
+        yield return RunBossPhase();
+    }
+
+    [YarnCommand("boss_phase_2")]
+    public IEnumerator BossPhase2()
+    {
+        yield return RunBossPhase();
+    }
+
+    private IEnumerator RunBossPhase()
+    {
+        SetDialogueVisible(false);
+
+        Scene scene = SceneManager.GetSceneByName(minigameScene);
+
+        if (!scene.isLoaded)
+        {
+            yield return SceneManager.LoadSceneAsync(
+                minigameScene,
+                LoadSceneMode.Additive
+            );
+
+            scene = SceneManager.GetSceneByName(minigameScene);
+        }
+
+        MinigameManager manager = FindMinigameManager(scene);
+
+        if (manager == null)
+        {
+            Debug.LogError("No MinigameManager found.");
+        }
+        else
+        {
+            //random 4 mgs
+            for (int i = 0; i < 4; i++)
+            {
+                string selectedGame = bossMinigames[Random.Range(0, bossMinigames.Length)];
+
+                Debug.Log("Boss Battle Minigame " + (i + 1) + ": " + selectedGame);
+
+                //Wait for mg to finish before starting the next
+                yield return manager.Play(selectedGame,FindAnyObjectByType<DialogueRunner>());
+            }
+        }
+
+        yield return SceneManager.UnloadSceneAsync(scene);
+
+        SetDialogueVisible(true);
+    }
+
+    private MinigameManager FindMinigameManager(Scene scene)
+    {
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            MinigameManager manager = root.GetComponentInChildren<MinigameManager>(true);
+
+            if (manager != null)
+                return manager;
+        }
+
+        return null;
+    }
+
+
     private void SetDialogueVisible(bool visible)
     {
         if (hideDuringMinigame == null || hideDuringMinigame.Length == 0)
@@ -70,7 +146,7 @@ public class MinigameLoader : MonoBehaviour
             hideSpritesDuringMinigame = found.ToArray();
         }
 
-        // only bring back the ones that were showing before the minigame
+        //only bring back the ones that were showing before the minigame
         if (!visible) wasShowing.Clear();
         foreach (SpriteRenderer sr in hideSpritesDuringMinigame)
         {

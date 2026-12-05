@@ -267,7 +267,7 @@ GameObject:
   - component: {fileID: 80240558}
   - component: {fileID: 80240557}
   m_Layer: 0
-  m_Name: Minigame Controller
+  m_Name: MinigameController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
