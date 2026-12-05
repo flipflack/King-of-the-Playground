@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 80240558}
   - component: {fileID: 80240557}
+  - component: {fileID: 80240559}
   m_Layer: 0
   m_Name: MinigameManager
   m_TagString: Untagged
