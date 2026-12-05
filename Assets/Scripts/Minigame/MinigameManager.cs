@@ -49,7 +49,7 @@ public class MinigameManager : MonoBehaviour
 
         yield return RunMinigame(selectedType);
     }
-    private IEnumerator RunMinigame(MinigameType selectedType)
+    public IEnumerator RunMinigame(MinigameType selectedType)
     {
         //finds matching minigame settings
         bool found = false; 
