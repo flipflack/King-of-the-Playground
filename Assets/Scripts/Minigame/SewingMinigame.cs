@@ -177,7 +177,7 @@ public class SewingMinigame : MonoBehaviour
     {
         tempThread = Instantiate(threadPrefab, threadContainer);
         tempThread.raycastTarget = false;
-        tempThread.color = threadColor;
+        //tempThread.color = threadColor;
         tempThread.gameObject.SetActive(false);
     }
     private Image CreateThreadSegment(Vector2 start, Vector2 end)
@@ -185,7 +185,7 @@ public class SewingMinigame : MonoBehaviour
         Image thread = Instantiate(threadPrefab, threadContainer);
         thread.gameObject.SetActive(true);
         thread.raycastTarget = false;
-        thread.color = threadColor;
+        //thread.color = threadColor;
 
         SetThreadTransform(thread.rectTransform, start, end);
         Debug.Log("Created thread segment from " + start + " to " + end);

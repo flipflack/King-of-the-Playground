@@ -84,6 +84,7 @@ title: Grace_Victim_Start
 ---
 Grace : sniffle
 Lola : Um… Are you okay? 
+<<start_minigame MinigameManager "sewing2">>
 Grace : sniffle… sniffle
 Grace : no
 Lola: What happened? Are you crying? 
