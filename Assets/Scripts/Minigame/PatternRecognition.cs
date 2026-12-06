@@ -57,7 +57,7 @@ public class PatternRecognition : MonoBehaviour
                 Button button = shuffledButtons[i];
                 button.GetComponentInChildren<TextMeshProUGUI>().text = ((i + 1) * incNum).ToString();
                 button.interactable = true;
-                button.image.color = new Color32(177, 220, 233, 255);
+                //button.image.color = new Color32(177, 220, 233, 255);
             }
     }
 
