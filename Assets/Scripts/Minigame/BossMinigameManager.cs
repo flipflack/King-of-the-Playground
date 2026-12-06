@@ -41,9 +41,5 @@ public class BossMinigameManager : MonoBehaviour
         }
     }
 
-    [YarnCommand ("boss_phase")]
-    public IEnumerator BossPhaseCmd()
-    {
-        yield return RunBossPhase();
-    }
+    
 }

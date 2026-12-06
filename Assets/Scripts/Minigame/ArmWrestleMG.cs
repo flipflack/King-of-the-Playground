@@ -23,6 +23,7 @@ public class ArmWrestleMG : MonoBehaviour
     private bool gameActive = false;
     private Minigame minigame;
     public bool playedGame1 = false;
+    private bool bossMode = false;
     private void Awake()
     {
         minigame = GetComponent<Minigame>();
@@ -34,22 +35,30 @@ public class ArmWrestleMG : MonoBehaviour
         gameActive = false;
 
         wrestleMatch = 0;
+        bossMode = BossDifficulty.IsBossPhase;
         //playerPower = playerOG1;
         bullyPower = 2.6f;
         arm.transform.rotation = Quaternion.identity;
+        if (bossMode)
+        {
+            bullyPower = 3.4f;
+            playerPower = playedGame1 ? 0.75f : 1f;
+        }
+        else
+        {
+            bullyPower = 2.6f;
+            playerPower = playedGame1 ? playerOG2 : 1.5f;
+        }
     }
     //called after countdown
     public void StartArmWrestleGame()
     {
         gameActive = true;
-        if (playedGame1)
-        {
-            playerPower = playerOG2;
-            Debug.Log("NewPower " + playerPower);
-        }
     }
     public void Update()
     {
+        if (!gameActive || minigame.IsFinished)
+            return;
         wrestleMatch -= bullyPower * Time.deltaTime;
         //Debug.Log(wrestleMatch);
         if(Keyboard.current.spaceKey.wasPressedThisFrame)
@@ -72,17 +81,17 @@ public class ArmWrestleMG : MonoBehaviour
         //}
         if (wrestleMatch <= -20)
         {
-            bullyPower = 3.2f;
+            bullyPower = bossMode ? 4.2f : 3.2f;
             //Debug.Log("Changed Bully to: " + bullyPower);
         }
         if (wrestleMatch >= -10)
         {
-            bullyPower = 2.6f;
+            bullyPower = bossMode ? 3.4f : 2.6f;
             //Debug.Log("Changed Bully to: " + bullyPower);
         }
         if (wrestleMatch >= 25)
         {
-            playerPower = 2f;
+            playerPower = bossMode ? 1.3f : 2f;
             //Debug.Log("Changed Player to: " + playerPower);
         }
         //if (wrestleMatch <= 22)
@@ -101,12 +110,14 @@ public class ArmWrestleMG : MonoBehaviour
         {
             playedGame1 = true;
             Debug.Log("lose");
+            gameActive = false;
             minigame.Complete(false);
         }
         if (wrestleMatch >= 35)
         {
             playedGame1 = true;
             Debug.Log("win");
+            gameActive = false;
             minigame.Complete(true);
         }
     }

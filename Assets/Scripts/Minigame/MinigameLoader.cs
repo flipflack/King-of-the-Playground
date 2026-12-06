@@ -20,9 +20,26 @@ public class MinigameLoader : MonoBehaviour
     [SerializeField] private SpriteRenderer[] hideSpritesDuringMinigame;
     private readonly List<SpriteRenderer> wasShowing = new List<SpriteRenderer>();
 
+    private readonly string[] bossMinigames =
+    {
+        "marbles",
+        "counting",
+        "word",
+        "arm",
+    };
+    private readonly string[] wordScrambleVersions =
+    {
+        "word3",
+        "word4",
+        "word5",
+        "word6"
+    };
+    private int nextWordScrambleVersion = 0;
+
     [YarnCommand("start_minigame")]
     public IEnumerator StartMinigame(string gameName)
     {
+        BossDifficulty.IsBossPhase = false;
         SetDialogueVisible(false);
 
         Scene scene = SceneManager.GetSceneByName(minigameScene);
@@ -45,12 +62,106 @@ public class MinigameLoader : MonoBehaviour
         }
         else
         {
-            yield return manager.Play(gameName, FindAnyObjectByType<DialogueRunner>());
+            string actualGameName = GetActualMinigameName(gameName);
+
+            yield return manager.Play(actualGameName,FindAnyObjectByType<DialogueRunner>());
         }
 
         yield return SceneManager.UnloadSceneAsync(scene);
         SetDialogueVisible(true);
     }
+
+    [YarnCommand("boss_phase_1")]
+    public IEnumerator BossPhase1()
+    {
+        yield return RunBossPhase();
+    }
+
+    [YarnCommand("boss_phase_2")]
+    public IEnumerator BossPhase2()
+    {
+        yield return RunBossPhase();
+    }
+    private string GetActualMinigameName(string gameName)
+    {
+        //Only reroute requests for the regular Word Scramble
+        if (gameName.ToLower() != "word")
+            return gameName;
+
+        //Pick the next unused version
+        string selectedVersion =
+            wordScrambleVersions[nextWordScrambleVersion];
+
+        Debug.Log("Selected Word Scramble version: " + selectedVersion);
+
+        //Move to the next version
+        nextWordScrambleVersion++;
+
+        //After all four have been used, start over
+        if (nextWordScrambleVersion >= wordScrambleVersions.Length)
+        {
+            nextWordScrambleVersion = 0;
+        }
+
+        return selectedVersion;
+    }
+    private IEnumerator RunBossPhase()
+    {
+        BossDifficulty.IsBossPhase = true;
+        SetDialogueVisible(false);
+
+        Scene scene = SceneManager.GetSceneByName(minigameScene);
+
+        if (!scene.isLoaded)
+        {
+            yield return SceneManager.LoadSceneAsync(
+                minigameScene,
+                LoadSceneMode.Additive
+            );
+
+            scene = SceneManager.GetSceneByName(minigameScene);
+        }
+
+        MinigameManager manager = FindMinigameManager(scene);
+
+        if (manager == null)
+        {
+            Debug.LogError("No MinigameManager found.");
+        }
+        else
+        {
+            //random 4 mgs
+            for (int i = 0; i < 4; i++)
+            {
+                string selectedGame = bossMinigames[Random.Range(0, bossMinigames.Length)];
+
+                Debug.Log("Boss Battle Minigame " + (i + 1) + ": " + selectedGame);
+
+                //Wait for mg to finish before starting the next
+                string actualGameName = GetActualMinigameName(selectedGame);
+
+                yield return manager.Play(actualGameName,FindAnyObjectByType<DialogueRunner>());
+            }
+        }
+
+        yield return SceneManager.UnloadSceneAsync(scene);
+        BossDifficulty.IsBossPhase = false;
+        SetDialogueVisible(true);
+    }
+
+    private MinigameManager FindMinigameManager(Scene scene)
+    {
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            MinigameManager manager = root.GetComponentInChildren<MinigameManager>(true);
+
+            if (manager != null)
+                return manager;
+        }
+
+        return null;
+    }
+
 
     private void SetDialogueVisible(bool visible)
     {
@@ -70,7 +181,7 @@ public class MinigameLoader : MonoBehaviour
             hideSpritesDuringMinigame = found.ToArray();
         }
 
-        // only bring back the ones that were showing before the minigame
+        //only bring back the ones that were showing before the minigame
         if (!visible) wasShowing.Clear();
         foreach (SpriteRenderer sr in hideSpritesDuringMinigame)
         {

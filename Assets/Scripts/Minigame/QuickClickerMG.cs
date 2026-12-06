@@ -67,15 +67,29 @@ public class QuickClickerMG : MonoBehaviour
    
     private IEnumerator SpawnProg()
     {
-        //instructionsText.text = ("Click all of the red sheep!");
-        //Debug.Log("working");
-        //Debug.Log(redSheepList);
-        wspawnCount = Random.Range(8, 10);
-        rspawnCount = Random.Range(2, 4);
-        if(playedGame1)
+        if (BossDifficulty.IsBossPhase)
         {
-            wspawnCount = Random.Range(10,14);
-            rspawnCount = Random.Range(4,6);
+            //Boss difficulty: lots more sheep
+            wspawnCount = Random.Range(15, 20);
+            rspawnCount = Random.Range(6, 10);
+
+            spawnInterval = 0.015f;
+
+            Debug.Log("Boss Sheep Round!");
+        }
+        else
+        {
+            //Normal difficulty
+            wspawnCount = Random.Range(8, 10);
+            rspawnCount = Random.Range(3, 4);
+
+            if (playedGame1)
+            {
+                wspawnCount = Random.Range(10, 14);
+                rspawnCount = Random.Range(4, 6);
+            }
+
+            spawnInterval = 0.02f;
         }
 
         while (currentCount < wspawnCount + rspawnCount)

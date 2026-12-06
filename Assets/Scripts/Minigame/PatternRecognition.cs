@@ -37,17 +37,22 @@ public class PatternRecognition : MonoBehaviour
 
         shuffledButtons = buttons.OrderBy(x => Random.value).ToList();
 
-        if(!playedGame1)
+        if (BossDifficulty.IsBossPhase)
         {
-         incNum = Random.Range(1, 3);
-            Debug.Log("incNum1:"+ incNum);
+            incNum = Random.Range(4, 7);
+            Debug.Log("Boss counting increment: " + incNum);
+        }
+        else if (!playedGame1)
+        {
+            incNum = Random.Range(1, 3);
+            Debug.Log("incNum1: " + incNum);
         }
         else
         {
-          incNum = Random.Range(3, 5);
-            Debug.Log("incNum2:" + incNum);
+            incNum = Random.Range(3, 5);
+            Debug.Log("incNum2: " + incNum);
         }
-            for (int i = 0; i < shuffledButtons.Count; i++)
+        for (int i = 0; i < shuffledButtons.Count; i++)
             {
                 Button button = shuffledButtons[i];
                 button.GetComponentInChildren<TextMeshProUGUI>().text = ((i + 1) * incNum).ToString();
