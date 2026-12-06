@@ -26,8 +26,15 @@ public class MinigameLoader : MonoBehaviour
         "counting",
         "word",
         "arm",
-        "word2"
     };
+    private readonly string[] wordScrambleVersions =
+    {
+        "word3",
+        "word4",
+        "word5",
+        "word6"
+    };
+    private int nextWordScrambleVersion = 0;
 
     [YarnCommand("start_minigame")]
     public IEnumerator StartMinigame(string gameName)
@@ -54,7 +61,9 @@ public class MinigameLoader : MonoBehaviour
         }
         else
         {
-            yield return manager.Play(gameName, FindAnyObjectByType<DialogueRunner>());
+            string actualGameName = GetActualMinigameName(gameName);
+
+            yield return manager.Play(actualGameName,FindAnyObjectByType<DialogueRunner>());
         }
 
         yield return SceneManager.UnloadSceneAsync(scene);
@@ -72,7 +81,29 @@ public class MinigameLoader : MonoBehaviour
     {
         yield return RunBossPhase();
     }
+    private string GetActualMinigameName(string gameName)
+    {
+        //Only reroute requests for the regular Word Scramble
+        if (gameName.ToLower() != "word")
+            return gameName;
 
+        //Pick the next unused version
+        string selectedVersion =
+            wordScrambleVersions[nextWordScrambleVersion];
+
+        Debug.Log("Selected Word Scramble version: " + selectedVersion);
+
+        //Move to the next version
+        nextWordScrambleVersion++;
+
+        //After all four have been used, start over
+        if (nextWordScrambleVersion >= wordScrambleVersions.Length)
+        {
+            nextWordScrambleVersion = 0;
+        }
+
+        return selectedVersion;
+    }
     private IEnumerator RunBossPhase()
     {
         SetDialogueVisible(false);
@@ -105,7 +136,9 @@ public class MinigameLoader : MonoBehaviour
                 Debug.Log("Boss Battle Minigame " + (i + 1) + ": " + selectedGame);
 
                 //Wait for mg to finish before starting the next
-                yield return manager.Play(selectedGame,FindAnyObjectByType<DialogueRunner>());
+                string actualGameName = GetActualMinigameName(selectedGame);
+
+                yield return manager.Play(actualGameName,FindAnyObjectByType<DialogueRunner>());
             }
         }
 
