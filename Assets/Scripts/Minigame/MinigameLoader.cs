@@ -39,6 +39,7 @@ public class MinigameLoader : MonoBehaviour
     [YarnCommand("start_minigame")]
     public IEnumerator StartMinigame(string gameName)
     {
+        BossDifficulty.IsBossPhase = false;
         SetDialogueVisible(false);
 
         Scene scene = SceneManager.GetSceneByName(minigameScene);
@@ -106,6 +107,7 @@ public class MinigameLoader : MonoBehaviour
     }
     private IEnumerator RunBossPhase()
     {
+        BossDifficulty.IsBossPhase = true;
         SetDialogueVisible(false);
 
         Scene scene = SceneManager.GetSceneByName(minigameScene);
@@ -143,7 +145,7 @@ public class MinigameLoader : MonoBehaviour
         }
 
         yield return SceneManager.UnloadSceneAsync(scene);
-
+        BossDifficulty.IsBossPhase = false;
         SetDialogueVisible(true);
     }
 
