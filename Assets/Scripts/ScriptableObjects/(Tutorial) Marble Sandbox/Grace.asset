@@ -37,10 +37,10 @@ MonoBehaviour:
     talkingSprite: {fileID: 342738346856885730, guid: 7194dc36f8cd843498eaa1e300ed4e35, type: 3}
   - emotion: happy
     sprite: {fileID: 342738346856885730, guid: 7194dc36f8cd843498eaa1e300ed4e35, type: 3}
-    talkingSprite: {fileID: 0}
+    talkingSprite: {fileID: 342738346856885730, guid: 7194dc36f8cd843498eaa1e300ed4e35, type: 3}
   - emotion: surprised
     sprite: {fileID: 342738346856885730, guid: 7194dc36f8cd843498eaa1e300ed4e35, type: 3}
-    talkingSprite: {fileID: 0}
+    talkingSprite: {fileID: 342738346856885730, guid: 7194dc36f8cd843498eaa1e300ed4e35, type: 3}
   doneLines:
   - Wowowow! My pixie dust is so shiny again!
   - Good luck finding James!

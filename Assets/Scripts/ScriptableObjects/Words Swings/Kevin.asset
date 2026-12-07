@@ -19,7 +19,7 @@ MonoBehaviour:
   backgroundSprite: {fileID: -3301578399947588404, guid: d4c02a291417156418ab71b40f8cf802, type: 3}
   confrontationOffset: {x: 0, y: 0}
   confrontationScale: 0.247
-  facesRight: 1
+  facesRight: 0
   afterSprite: {fileID: 0}
   hideWhenDone: {fileID: 11400000, guid: 31bc5d994f704b04db5b083d23568a23, type: 2}
   afterOnlyIf: $kevin_won

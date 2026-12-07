@@ -19,7 +19,7 @@ MonoBehaviour:
   backgroundSprite: {fileID: 8712440520200568073, guid: bfdd9f99e623d524a93362abca2c0f86, type: 3}
   confrontationOffset: {x: 0, y: 0}
   confrontationScale: 0.247
-  facesRight: 1
+  facesRight: 0
   talkedSprite: {fileID: -2907379138726482331, guid: d23ae54040a2f5a44aa4483cd952f6b5, type: 3}
   afterSprite: {fileID: 8588358162597697044, guid: 5867dc5c76dd7384184225ada91f9dbc, type: 3}
   hideWhenDone: {fileID: 0}

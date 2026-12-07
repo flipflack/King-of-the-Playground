@@ -660,6 +660,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c83d95d5a74780489ce591c312f62b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  walkingSound: {fileID: 8300000, guid: d2acb7edd3edbd249ba95c6dda1b80b3, type: 3}
   rb: {fileID: 270780353}
   moveSpeed: 5
   spriteRenderer: {fileID: 270780354}
@@ -1302,6 +1303,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1181ee3507501c47a84be38dcb36c6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapController
+  openMapSound: {fileID: 8300000, guid: 8e43a114933d769439238542db60b453, type: 3}
   MapCanvasMini: {fileID: 746491776}
   open: 0
   mapToggleButton: {fileID: 0}

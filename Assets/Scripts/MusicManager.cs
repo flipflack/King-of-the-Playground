@@ -32,7 +32,8 @@ public class MusicManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name == "StartingScreen" || ComicCutscene.Playing) { if (music != null) music.Stop(); }   // no music on the title or during comics
+        if (ComicCutscene.Playing) { if (music != null) music.Stop(); }   // comics start their own music
+        else if (scene.name == "StartingScreen") PlaySong("Title Music");
         else if (scene.name == "Confrontation") PlaySong(James() ? "James Encounter" : "Regular Quest");
         else if (scene.name == "Minigame") PlaySong(James() ? "James Minigame" : "Normal Minigame Music");
         else PlaySong("Walking Around the Field");
@@ -67,6 +68,7 @@ public class MusicManager : MonoBehaviour
 
         music.clip = song;
         music.volume = songName.StartsWith("James") || songName.StartsWith("Cutscene") ? 0.35f : 0.7f;   // these are mixed louder
+        if (songName == "Title Music") music.volume = 0.15f;   // mixed a lot louder than the rest
         music.Play();
     }
 }

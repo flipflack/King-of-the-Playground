@@ -23,6 +23,7 @@
 <<declare $james_start_won = false>>
 <<declare $james_midpoint_won = false>>
 <<declare $james_end_won = false>>
+<<declare $james_wins = 0>>
 ===
 
 title: Prologue_Cutscene
@@ -33,12 +34,13 @@ title: Prologue_Cutscene
 Dad: LoLo! It’s time for school, we’ve got to go.
 Dad: Oh honey, what’s wrong? Are you scared for your first day?
 Lola: …what if I don’t like it here. Why did we have to move.
-Dad: I know, honey. I’m sorry. But you’ll make new memories. I’m sure the kids here will love you.
+Dad: I know, honey. I’m sorry. But you’ll make new memories.
+Dad: I’m sure the kids here will love you.
 Lola: I wish you could come with me.
 <<show_panel "cutscene_prologue1_1">>
-Dad: Hmm… How about you take Mr. Moon? That way mom can be with you.
+Dad: Hmm… How about you take Mr. Moon? 
+Dad: That way mom can be with you.
 <<show_panel "cutscene_prologue1_3">>
-*Lola smiles and cuddles Mr. Moon*
 Dad: Alright little lady, come on. Let’s get you to school.
 <<fade_out>>
 <<jump Prologue_Cutscene_2>>
@@ -48,7 +50,7 @@ title: Prologue_Cutscene_2
 ---
 // Comic cutscene 2 (pictures in Assets/Images/comic/cutscene 2). Plays right after Prologue_Cutscene.
 <<clear_panels>>
-<<play_music "Cutscene 2">>
+<<play_music "Cutscene 2 - Track 5">>
 <<show_panel "cutscene_prologue2_0">>
 <<fade_in>>
 ??? : Is that a plushie in your bag?
@@ -66,13 +68,9 @@ Lola : I said give it back!
 
 title: Viviana_Bully_Start
 ---
-*Viviana stands beside the sandbox, cardboard sword in hand, cardboard helmet on head. She fiddles with the sand with her sword.*
-*Viviana notices you walking towards her. She points the sword towards you.*
-
-Viviana : Who are you!
-
+Viviana : Who are you! #emotion:angry
 Lola : Oh um I'm Lola.
-Viviana : Lola? Never heard of you.
+Viviana : Lola? Never heard of you. #emotion:neutral
 Viviana : I’m Viviana. Everyone knows me.
 <<jump Viviana_Bully_Questions>>
 ===
@@ -80,18 +78,17 @@ Viviana : I’m Viviana. Everyone knows me.
 title: Viviana_Bully_Questions
 ---
 -> Lola : Why do you have a sword?
-    Viviana : Can’t you tell?
+    Viviana : Can’t you tell? #emotion:neutral
     Viviana : I’m a knight!
     Viviana : I’m the fastest so I get the sword.
-    *She starts to poke the air rapidly*
     Viviana : Hah! See that? That's why I’m a knight and you’re not!
 -> Lola : I bet I’m faster than you.
-    Viviana : Hah! As if.
-    Lola: Yeah I am!
-    Viviana : No you’re not! I bet you’re not even faster than me in Drop Grab!
-    Lola : What’s Drop Grab?
-    Viviana : You have to grab before I do? Obviously.
-Viviana: Play it with me right now! I know you’re not faster.
+    Viviana : Hah! As if. #emotion:neutral
+    Lola: Yeah I am! #emotion:angry
+    Viviana : No you’re not! I bet you’re not even faster than me in Drop Grab! #emotion:angry
+    Lola : What’s Drop Grab? #emotion:neutral
+    Viviana : You have to grab before I do? Obviously. #emotion:neutral
+Viviana: Play it with me right now! I know you’re not faster. #emotion:neutral
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "marbles">>
 <<jump Viviana_Bully_MidPoint>>
@@ -100,16 +97,16 @@ Viviana: Play it with me right now! I know you’re not faster.
 title: Viviana_Bully_MidPoint
 ---
 <<if $minigame_won>>
-    Viviana : No no no! Again!
-    Lola  : But I won.
-    Viviana : No that's not fair!! Again!
+    Viviana : No no no! Again! #emotion:angry
+    Lola  : But I won. #emotion:neutral
+    Viviana : No that's not fair!! Again! #emotion:angry
     Lola  : Fine. But you have to give me the pixie dust if I win.
-    Viviana : Ugh you’re so annoying! Fine, but you’re not gonna win!
+    Viviana : Ugh you’re so annoying! Fine, but you’re not gonna win! #emotion:angry
     <<set $minigame_won to false>>
     <<start_minigame MinigameManager "marbles">>
     <<set_phase "end">>
 <<else>>
-    Viviana : Ha! I knew I was faster!
+    Viviana : Ha! I knew I was faster! #emotion:neutral
     Viviana : Let’s play again! You’re so bad.
     <<set $minigame_won to false>>
     <<start_minigame MinigameManager "marbles">>
@@ -122,90 +119,89 @@ title: Viviana_Bully_End
 <<set $viviana_won to $minigame_won>>
 <<set_phase "end">>
 <<set_phase_for "Grace" "end">>
-Viviana : Ugh, fine. You’re not fun.
+Viviana : Ugh, fine. You’re not fun. #emotion:angry
 Viviana : Just take the dumb marbles. I don’t want them anyways.
 ===
 
 title: Grace_Victim_Start
 ---
-Grace : sniffle
+Grace : sniffle #emotion:sad
 Lola : Um… Are you okay?
 Grace : sniffle… sniffle
 Grace : no
-*She looks up at you*
 Lola: What happened? Are you crying?
-Grace: *mumbles* it’s um mu uh
+Grace: it’s um mu uh
 Lola: What?
 Grace : My pixie dust…
 Lola : Woah, are you a fairy? I love fairies!
 Lola : Silvermist is my favorite! Who’s yours?
-Grace : I like Fawn. She has all the animals.
+Grace : I like Fawn. She has all the animals. #emotion:neutral
 Lola : Yeah she’s so cool too! Well, maybe I can help you find your pixie dust. What does it look like?
 Grace : My pixie dust is in a Tinkerbell bag. They’re glass and yellow. Some of them are super special too, they're the blue ones.
-Grace : But I didn’t lose them. Viviana has them.
+Grace : But I didn’t lose them. Viviana has them. #emotion:upset
 Grace : She keeps saying they got lost.
 Grace : And she can’t do anything because they disappeared.
 Grace : But I keep seeing her playing with them! She just keeps hiding them from me.
-Lola : What! That’s so mean.
+Lola : What! That’s so mean. #emotion:angry
 <<jump Grace_Victim_Questions>>
 ===
 
 title: Grace_Victim_Questions
 ---
 -> Lola : A boy took my bunny today too...
-    Grace : Who was it?
-    Lola : I don’t know him. He had a red beanie and a stupid skull hoodie.
-    Grace : Oh hmm… I think that’s James.
-    Grace : He takes stuff all the time!! Everyone knows him.
-    Grace : He calls himself King of the playground.
-    Lola : Do you know where he is?
-    Grace : He’s always in that big tower. I can draw a map for you.
+    Grace : Who was it? #emotion:neutral
+    Lola : I don’t know him. He had a red beanie and a stupid skull hoodie. #emotion:angry
+    Grace : Oh hmm… I think that’s James. #emotion:neutral
+    Grace : He takes stuff all the time!! Everyone knows him. #emotion:upset
+    Grace : He calls himself King of the playground. #emotion:neutral
+    Lola : Do you know where he is? #emotion:neutral
+    Grace : He’s always in that big tower. I can draw a map for you. #emotion:neutral
     Grace : Just come back and I’ll give it to you.
     Lola: I can go get your pixie dust! We can trade.
     <<set $knows_james_name to true>>
 -> Lola : Maybe I can pretend to play with her and steal them back for you!
-    Grace : Woah you can do that?
-    Lola : For a fellow fairy! I will find Viviana and get your pixie dust.
-    Grace: Wowowow thank you! I think she’s in the sandbox.
+    Grace : Woah you can do that? #emotion:surprised
+    Lola : For a fellow fairy! I will find Viviana and get your pixie dust. #emotion:neutral
+    Grace: Wowowow thank you! I think she’s in the sandbox. #emotion:happy
 ===
 
 title: Grace_Victim_End
 ---
-Grace : Wait, is that…
+Grace : Wait, is that… #emotion:surprised
 Lola : Yup! I got your pixie dust back! #npc:neutral
-Grace : Wowowow! Oh my gosh!
-Grace : How did you do that?
+Grace : Wowowow! Oh my gosh! #emotion:happy
+Grace : How did you do that? #emotion:surprised
 Lola : I played a game with Viviana.
-Grace : You won? Viviana hates losing.
-Grace : Wowowow! Let’s be fairy friends?
+Grace : You won? Viviana hates losing. #emotion:surprised
+Grace : Wowowow! Let’s be fairy friends? #emotion:happy
 Grace : Here! You can keep this one!
 Lola : Really?
 Grace : Yeah! It's a powerful blue pixie dust!
 Lola : Wow, it's so cool! Thank you!
 <<if $knows_james_name>>
-    Grace: Oh here’s your map! I drew the other parts of the park too.
-    Grace: Some kids here might help you get to James.
+    Grace: Oh here’s your map! I drew the other parts of the park too. #emotion:happy
+    Grace: Some kids here might help you get to James. #emotion:neutral
     Grace: It’s hard to get to his Tower if you don’t get his attention first.
-    Grace: He’s got some dumb guards around. I don’t know why they play with him. They’re mean too.
+    Grace: He’s got some dumb guards around. I don’t know why they play with him. They’re mean too. #emotion:upset
     Grace: The only way to him is through his guards. Like Viviana. I’m sure she will tell him soon. She hates losing.
     Lola: Ok got it! Thank you for the map!
     <<unlock_map>>
 <<else>>
     Lola: I’m definitely going to need some power if I want to get my bunny back.
-    Grace: Did you get your bunny stolen too?
-    Lola: Yeah ,at school. Some stupid boy took him.
-    Grace : Who was it?
-    Lola : I don’t know. He had a red beanie and a stupid skull hoodie.
+    Grace: Did you get your bunny stolen too? #emotion:surprised
+    Lola: Yeah ,at school. Some stupid boy took him. #emotion:angry
+    Grace : Who was it? #emotion:neutral
+    Lola : I don’t know. He had a red beanie and a stupid skull hoodie. #emotion:angry
     Grace : I think that’s James.
-    Grace : He takes stuff all the time!! Everyone knows him.
-    Grace : He calls himself King of the playground.
-    Lola : Do you know where he is?
-    Grace : He’s always in that big tower. I can draw a map for you.
+    Grace : He takes stuff all the time!! Everyone knows him. #emotion:upset
+    Grace : He calls himself King of the playground. #emotion:neutral
+    Lola : Do you know where he is? #emotion:neutral
+    Grace : He’s always in that big tower. I can draw a map for you. #emotion:neutral
     *hands you map*
-    Grace: I drew the other parts of the park too.
-    Grace: Some kids here might help you get to James.
+    Grace: I drew the other parts of the park too. #emotion:happy
+    Grace: Some kids here might help you get to James. #emotion:neutral
     Grace: It’s hard to get to his Tower if you don’t get his attention first.
-    Grace: He’s got some dumb guards around. I don’t know why they play with him. They’re mean too.
+    Grace: He’s got some dumb guards around. I don’t know why they play with him. They’re mean too. #emotion:upset
     Grace: The only way to him is from them. Like Viviana. I’m sure she told him. She hates losing.
     Lola: Ok got it! Thank you for the map!
     <<unlock_map>>
@@ -214,7 +210,6 @@ Lola : Wow, it's so cool! Thank you!
 
 title: Daisy_Victim_Start
 ---
-*Daisy sits on the ground. A thick big book with a recognizable cover lays open on her lap.*
 Lola : Oh hello! Is that Harry Potter?
 Daisy : Yes! I love this book. Hermione is my favourite! She’s smart like me. #emotion:happy
 Lola : I watched the movie. I liked that they had magic.
@@ -224,7 +219,6 @@ Daisy : You would love the Harry Potter books then! Trust me they’re so much b
 Lola : I tried but I don’t think I’m that good at reading yet.
 Daisy: Why don’t you sit next to me and we can read it together! #emotion:smiling
 Daisy: Just tell me if there’s words you don’t know. #emotion:neutral
-(Lola sits down next to Daisy)
 Lola: Um. I think that boy is staring at us.
 Daisy : Don’t mind him… #emotion:annoyed
 Lola : Why? Who is that?
@@ -233,7 +227,7 @@ Daisy : He’s always glancing at me in class. #emotion:annoyed
 Daisy : I don’t understand him, really, and he never says anything nice to me either! #emotion:annoyed
 Lola : Oh… What does he say to you?
 Daisy : He says I'm terrible at writing! Mrs. Hampton literally tells me I’m the best writer in the class, like is he making stuff up? I don’t get it! #emotion:annoyed
-Lola : He's just mean, don’t listen to him.
+Lola : He's just mean, don’t listen to him. #emotion:angry
 Daisy : Ugh, it annoys me so much… #emotion:disgust
 <<jump Daisy_Victim_Questions>>
 ===
@@ -244,14 +238,14 @@ title: Daisy_Victim_Questions
     <<set $asked_daisy_book to true>>
     Daisy : When Hermione saves Harry and Ron from the Devil’s Snare! #emotion:happy
     Daisy : They would’ve been so dead if it weren’t for her smart thinking. #emotion:happy
-    Lola : Yeah I remember watching that part, it was satisfying.
+    Lola : Yeah I remember watching that part, it was satisfying. #emotion:neutral
     Daisy : Right! She’s always helping get out of trouble. #emotion:smiling
     <<jump Daisy_Victim_Questions>>
 -> Lola : Do you want me to talk to Kevin?
     Daisy : Sure? I mean if you want, yeah. #emotion:neutral
     Daisy : I want to know why he's treating me this way… #emotion:annoyed
     Daisy : But I don’t know if I could ask. #emotion:neutral
-    Lola : Okay. I'll ask.
+    Lola : Okay. I'll ask. #emotion:neutral
     Daisy : Thanks, Lola! #emotion:happy
 ===
 
@@ -266,12 +260,9 @@ title: Daisy_Victim_End
 
 title: Daisy_Victim_End_Won
 ---
-*You and Kevin walk towards Lola, she looks up from reading her book*
 Lola : Hey Daisy. Kevin has something for you.
-*Daisy glances at you, then glances at Kevin*
 Kevin : Uh… hey… #emotion:embarrassed
 Daisy : Hi.. Kevin…? #emotion:neutral
-*He holds out his paper and hands it towards Daisy, his face flushed red.*
 Daisy : “You are splendid!” #emotion:happy
 Daisy : Aw! Thank you Kevin! #emotion:happy
 Kevin : Sorry for being mean to you. #emotion:sorry
@@ -282,7 +273,6 @@ Daisy : Do you want to read Harry Potter with me? #emotion:happy
 Kevin : Oh.. I think it's okay, too many big words. #emotion:avoidant
 Daisy : That's ok! I can read it to you. #emotion:smiling
 Kevin : Okay.. #emotion:embarrassed
-*Kevin sits next to Daisy. Daisy reads aloud towards Kevin*
 ===
 
 title: Daisy_Victim_End_Lost
@@ -294,9 +284,8 @@ Daisy: Haha yeah right. Kevin? Ew. #emotion:disgust
 
 title: Kevin_Bully_Start
 ---
-*Kevin notices you approaching him by the swing. He scrambles to open his book, and stares at it as you come his way.*
 Kevin : *Ahem* #emotion:avoidant
-Lola: Hey what are you doing? Why are you staring at Daisy?
+Lola: Hey what are you doing? Why are you staring at Daisy? #emotion:angry
 Kevin : What? No I’m not! I’m just sitting. #emotion:shocked
 Kevin : She's right in front of me anyway. I have nothing else to do. #emotion:avoidant
 Lola : But like why are you looking at her?
@@ -307,7 +296,7 @@ Lola : You can move, you know..
 Kevin : Umm.. #emotion:embarrassed
 Kevin : …mm. #emotion:embarrassed
 Kevin : Did Daisy say anything about me? You guys were talking about me right? #emotion:neutral
-Lola : Kevin… I don’t know….
+Lola : Kevin… I don’t know…. #emotion:neutral
 Kevin : How do you know my name? It was Daisy who told you right? I knew she was talking about me. #emotion:shocked
 Lola : Yeah she told me your name. I’m Lola.
 Kevin : Oh. Okay. #emotion:neutral
@@ -441,7 +430,6 @@ Kevin: James was right, be nice gets you nowhere. #emotion:avoidant
 
 title: Andy_Victim_Start
 ---
-*Andy sits on the ground, the grass surrounding him, his gaze seemingly stares off into space. You notice him holding a lollipop stick, the plastic still stuck to the candy, and a frog book is open in front of him*
 Lola : Hi, what are you reading?
 Andy : I’m reading about frogs! They’re so cool! Did you know there’s poisonous ones? I wish I was poisonous! #emotion:excited
 Lola: Why do you want to be poisonous?
@@ -489,41 +477,41 @@ Andy: Hopefully she won’t hate me more now.
 title: Diana_Bully_Start
 ---
 <<set $talked_to_diana to true>>
-Diana : Hi! I like your hair. Do you want to play with me?
+Diana : Hi! I like your hair. Do you want to play with me? #emotion:neutral
 Lola : Hi! Sure, I’ll play with you.
 Diana: What’s your name? I’m Diana! Let’s go play on the slide.
 Lola: I’m Lola! And I like your hair too.
 -> Lola : Do you know Andy?
-    Diana: Yeah I know him. He’s a nerrrrrd.
+    Diana: Yeah I know him. He’s a nerrrrrd. #emotion:cheeky
     Lola: Why’d you call him a nerd?
-    Diana: Cause he is one. He’s so smart. I wish I was that smart.
+    Diana: Cause he is one. He’s so smart. I wish I was that smart. #emotion:neutral
     Lola: You know, he could help you study. I could help you too!
-    Diana: Andy doesn’t like me. He runs away every time I talk to him.
-    Lola: It’s probably cause you call him a nerd.
+    Diana: Andy doesn’t like me. He runs away every time I talk to him. #emotion:upset
+    Lola: It’s probably cause you call him a nerd. #emotion:angry
     Andy: Um hi Diana… #emotion:neutral
-    Diana: Hi nerrrrrd.
+    Diana: Hi nerrrrrd. #emotion:cheeky
     Andy: Don’t call me that. I don’t like it. #emotion:annoyed
-    Diana: Is nerd bad? Don’t you like being smart? I don’t get it.
+    Diana: Is nerd bad? Don’t you like being smart? I don’t get it. #emotion:confused
     Andy: When you say it, it’s mean! Stop! #emotion:annoyed
     Andy: If I help you will you stop calling me that. #emotion:neutral
-    Lola: Yeah, we can help you! But you have to promise to stop calling Andy a nerd.
-    Diana: Ok, fine. Make me smart. Help me with this question.
+    Lola: Yeah, we can help you! But you have to promise to stop calling Andy a nerd. #emotion:neutral
+    Diana: Ok, fine. Make me smart. Help me with this question. #emotion:neutral
     <<set $minigame_won to false>>
     <<start_minigame MinigameManager "counting">>
 -> Lola : I heard you call Andy a nerd.
-    Diana: Well yeah, he is one. He’s always reading and knows all the answers.
+    Diana: Well yeah, he is one. He’s always reading and knows all the answers. #emotion:cheeky
     Lola: Do you not like Andy?
-    Diana: I like Andy. Wait not like, like-like him. He’s just a nerd. I wish I was a nerd.
+    Diana: I like Andy. Wait not like, like-like him. He’s just a nerd. I wish I was a nerd. #emotion:gasp
     Lola: Wait, you wish you were a nerd?
-    Diana: Yeah, I’m not good at math. I want to be smart like him cause he’s a nerrrrrd.
+    Diana: Yeah, I’m not good at math. I want to be smart like him cause he’s a nerrrrrd. #emotion:upset
     Andy: Um hi Diana… #emotion:neutral
-    Diana: Hi nerrrrrrrrd!
-    Lola: Stop calling him that! He doesn’t like it.
-    Diana: Is nerd bad? Don’t you want to be smart? I don’t get it.
+    Diana: Hi nerrrrrrrrd! #emotion:cheeky
+    Lola: Stop calling him that! He doesn’t like it. #emotion:angry
+    Diana: Is nerd bad? Don’t you want to be smart? I don’t get it. #emotion:confused
     Andy: When you say it, it’s mean! Stop! #emotion:annoyed
     Andy: If I help you will you stop calling me that. #emotion:neutral
-    Lola: Yeah, we can help you! But you have to promise to stop calling Andy a nerd.
-    Diana: Ok fine. Make me smart. Help me with this question.
+    Lola: Yeah, we can help you! But you have to promise to stop calling Andy a nerd. #emotion:neutral
+    Diana: Ok fine. Make me smart. Help me with this question. #emotion:neutral
     <<set $minigame_won to false>>
     <<start_minigame MinigameManager "counting">>
 <<jump Diana_Bully_Midpoint>>
@@ -540,11 +528,11 @@ title: Diana_Bully_Midpoint
 
 title: Diana_Bully_Midpoint_Won
 ---
-Diana : Woahhhhhh!
-Diana : So that's how you do it?
+Diana : Woahhhhhh! #emotion:gasp
+Diana : So that's how you do it? #emotion:confused
 Andy: Yeah! Easy, right? #emotion:excited
-Diana: Does this make me a nerd now?
-Diana: Another one! Another one! I want to be even smarter.
+Diana: Does this make me a nerd now? #emotion:confused
+Diana: Another one! Another one! I want to be even smarter. #emotion:cheeky
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "counting">>
 <<jump Diana_Bully_End>>
@@ -552,8 +540,8 @@ Diana: Another one! Another one! I want to be even smarter.
 
 title: Diana_Bully_Midpoint_Lost
 ---
-Diana: Ughhhh!! This is too hard. I’m never going to be smart like you.
-Diana: It’s pointless!! I’ll never be a nerd.
+Diana: Ughhhh!! This is too hard. I’m never going to be smart like you. #emotion:frustrated
+Diana: It’s pointless!! I’ll never be a nerd. #emotion:upset
 Lola: It’s ok! Come on, let's try one more time.
 Andy: Yeah, don’t give up! #emotion:excited
 <<set $minigame_won to false>>
@@ -578,27 +566,26 @@ title: Diana_Bully_End
 
 title: Diana_Bully_End_Won
 ---
-Diana: Yes! Yes! Yes! I get it now! I get it!
-Diana: Wow you guys are so smart. Thank you!
+Diana: Yes! Yes! Yes! I get it now! I get it! #emotion:cheeky
+Diana: Wow you guys are so smart. Thank you! #emotion:neutral
 Lola : Where did you even learn the word nerd anyways?
 Diana: My brother Evan and his friend James say it allllll the time!
 Diana: They’re always playing on the Xbox and always yelling nerrrrrds.
 Diana: I asked my mom what it meant and she said it was someone who’s really smart.
 Andy: Well… she’s right but it’s also mean to say. #emotion:neutral
-Diana: Ohhhh. I’m sorry, Andy. I didn’t know. I’ll stop calling you that. But promise to keep helping me with math!
+Diana: Ohhhh. I’m sorry, Andy. I didn’t know. I’ll stop calling you that. But promise to keep helping me with math! #emotion:upset
 Andy: If you keep your promise then yeah! #emotion:happy
-Diana: I should tell Evan and James too! Nerds are good, not bad.
+Diana: I should tell Evan and James too! Nerds are good, not bad. #emotion:cheeky
 ===
 
 title: Diana_Bully_End_Lost
 ---
-Diana: I don’t get it!!!! I can’t do it!
-Diana: Just leave me alone. I’ll never be smart.
+Diana: I don’t get it!!!! I can’t do it! #emotion:frustrated
+Diana: Just leave me alone. I’ll never be smart. #emotion:upset
 ===
 
 title: Evan_Victim_Start
 ---
-*Evan is face first on the ground as if he was just pushed off the jungle gym*
 Lola : Are you okay?
 Evan: owwww #emotion:hurt
 Lola: Did you just fall off the top of that?
@@ -677,15 +664,14 @@ Evan: Thanks for trying. #emotion:neutral
 
 title: Daniel_Bully_Start
 ---
-*Daniel is sitting at the top of the jungle gym with the lunch box in his lap*
 <<if $talked_to_diana>>
     Daniel: You’re that new kid right? I heard you talked to my sister.
     Daniel: What do you want? To tell me to play nice? Lammme. Maybe I’ll call you Lamey. #emotion:taunt
-    Lola: My name is Lola, not Lamey.
+    Lola: My name is Lola, not Lamey. #emotion:angry
     Daniel: Ok, Lamey. What do you want? #emotion:taunt
 <<else>>
     Daniel : You’re that new kid right? The one with the bunny stuffie.
-    Lola: Mr. Moon! Where is James? Where did he take him?
+    Lola: Mr. Moon! Where is James? Where did he take him? #emotion:angry
     Daniel: Mr. Moon?? You are even babier than he said you were.
 <<endif>>
 <<jump Daniel_Bully_Questions>>
@@ -695,7 +681,7 @@ title: Daniel_Bully_Questions
 ---
 -> Lola : Take me to James!
     Daniel: Why? Can you cry like a baby for your stuffie? #emotion:taunt
-    Lola: Shut up! I’m not a baby.
+    Lola: Shut up! I’m not a baby. #emotion:angry
     Daniel: That’s what a baby would say. Crybaby! #emotion:taunt
     Daniel: Even if I take you to him you’d just cry your way home.
     Lola: Not true! You’re a crybaby!
@@ -706,7 +692,7 @@ title: Daniel_Bully_Questions
     <<start_minigame MinigameManager "arm">>
 -> Lola : Give me back Evan’s lunch box
     Daniel: Evan? You mean Wheezie? HA! Did he send you up here cause he couldn’t climb up himself? #emotion:taunt
-    Lola: You pushed him!
+    Lola: You pushed him! #emotion:angry
     Daniel: No I didn’t. He pushed himself. It’s Wheezie. #emotion:annoyed
     Lola: Well, you have to give his lunch box back!
     Daniel: Says who? Wanna bet? #emotion:taunt
@@ -731,7 +717,7 @@ title: Daniel_Bully_Midpoint_Won
 Daniel : What?! #emotion:angry
 Daniel: How the heck did you beat me!?
 Daniel: Hold on, best of two! You got lucky. #emotion:annoyed
-Lola : You’re breathing really hard. Just say you lost to a girl.
+Lola : You’re breathing really hard. Just say you lost to a girl. #emotion:neutral
 Daniel : I DIDN’T! It’s out of two! #emotion:angry
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "arm">>
@@ -741,7 +727,7 @@ Daniel : I DIDN’T! It’s out of two! #emotion:angry
 title: Daniel_Bully_Midpoint_Lost
 ---
 Daniel: HA! You’re even wimpier than Wheezie is. Wimpy and Wheezie hahaha. #emotion:taunt
-Lola: Shut up! You barely won.
+Lola: Shut up! You barely won. #emotion:angry
 Daniel: Oh yeah? Let’s go again, it’s fun seeing how wimpy you are.
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "arm">>
@@ -765,10 +751,9 @@ title: Daniel_Bully_End
 
 title: Daniel_Bully_End_Won
 ---
-*Daniel looks at the table, defeated* #npc:annoyed
-Daniel : Huh..
+Daniel : Huh.. #npc:annoyed
 Daniel : I lost? To a girl?
-Lola : Yeah you did, now give me the lunch box.
+Lola : Yeah you did, now give me the lunch box. #emotion:neutral
 Daniel: Ugh. Whatever. Take it. I’m telling James. New girl’s another lamer.
 Lola: Yeah, tell him you lost to me too! At that he should watch out.
 Daniel: SHUT UP! You couldn’t beat him if you tried. You barely beat me. #emotion:angry
@@ -781,7 +766,6 @@ Daniel: HAha! I knew you couldn’t beat me. Go on and cry with Wheezie. Loser. 
 
 title: Ellie_Victim_Start
 ---
-*Plushies sit on the roundabout, teapots sit in front, Ellie pushes the roundabout and hums a familiar tune*
 Lola : Is that a tea party?
 Ellie : Oh my gosh, hello! Wanna join my tea party? #emotion:happy
 Ellie : Do you have a plushie with you? #emotion:happy
@@ -800,13 +784,11 @@ Lady Sprinkles: Princess Bear stop looking at my knight! He’s cute but he’s 
 Princess Bear: That’s too bad! Because me and the knight are in love!
 Mouse Knight: It’s true! I’m sorry my queen!
 Lady Sprinkles: How dare you betray me! You are not my loyal knight anymore! Leave, both of you!
-*Mouse Knight and Princess Bear are thrown off of the roundabout*
 Ellie: Hahaha! That was so silly. You’re more fun to play with than Sammy. #emotion:happy
 Lola: Who’s Sammy?
 Ellie: I don’t know, some girl. I gave her my tiger plushie. That one was old and didn’t fit my tea party anyways. #emotion:neutral
 Ellie: She seemed upset or something, I don’t know. But she was running the tea party. #emotion:upset
 Ellie: You made it fun again. Mouse Knight would totally be in love with Princess Bear. #emotion:happy
-*Ellie goes back to playing in her tea party*
 ===
 
 title: Ellie_Victim_End
@@ -816,17 +798,13 @@ She’s in her own world. You can hear her voice the princesses in a very dramat
 
 title: Sammy_Bully_Start
 ---
-*You go up to Sammy, she's trying her best to use the kiddie needles to fix the tiger plushie, but fails with every attempt, you watch Sammy as she goes through the motions before approaching her*
 Lola : Hi! Do you want me to help you with that? My dad told me how to sew.
-*Sammy gives you a questionable confused look, then one that reveals a hint of guilt*
 Sammy : I need to fix this myself! I broke it! It’s almo- Ugh!! #emotion:sad
 Lola : I, The Mouse Knight!! Shall fix this plushie for you!
 Lola : Huzzah!~
-*Sammy gives you another questionable look*
 Lola : I, The Mouse Knight, have seen many plushies in need of help. It is my duty to fix these plushies!
 Sammy : Um… #emotion:neutral
 Sammy : I don’t think a Mouse Knight would say “Huzzah”... #emotion:neutral
-*A quiet chuckle leaves Sammy, but you see her face going back into guilt*
 Sammy : Ugh.. If I don’t fix this plushie James is going to be so mad. #emotion:sad
 Lola: James? Does he want your plushie too?
 Sammy: Oh um, forget I said anything. It’s nothing. #emotion:neutral
@@ -905,7 +883,7 @@ Lola: Because I fixed it you have to answer a question for me now.
     -> Ask why James steals things
         // James's Midpoint uses this (the "Is it because your family changed?" choice)
         <<set $sammy_told_james_family to true>>
-        Lola: He stole my plushie too! Does he take everyone’s things? Why? That’s so unfair.
+        Lola: He stole my plushie too! Does he take everyone’s things? Why? That’s so unfair. #emotion:angry
         Sammy: He didn’t always. I used to live next to him. #emotion:neutral
         Sammy: His siblings would take everything from him when we played together. He was the baby and got a lot of stuff from his parents. #emotion:neutral
         Sammy: But I think there’s a new baby now. He doesn’t get anything anymore. #emotion:sad
@@ -942,10 +920,9 @@ title: Bully_Interaction_Tower_Start
 ---
 // after this, Viviana, Daniel and Diana are gone from their old areas (NPC.cs reads this)
 <<set $met_tower_guards to true>>
-*You approach Viviana, Daniel, and Diana before the tower*
 <<if $daniel_won>>
     Daniel : Ugh you again. What do you want?
-    Lola : Let me in, Daniel. I know James is in there.
+    Lola : Let me in, Daniel. I know James is in there. #emotion:angry
     Daniel : Nope, no lame people allowed. That’s the rules.
     Lola : Then what are you doing here? Wimpy?
     Daniel : What did you call me?
@@ -962,13 +939,13 @@ title: Bully_Interaction_Tower_Start
     Daniel : SHUT UP! I’m not a wimp. I was using my left arm ok. She barely even won anyway.
     Lola : Are you guys done? Let me in already.
     Diana : Yeah you can go! James is waiting for you. He said to let you up.
-    Lola : He’s waiting for me?
+    Lola : He’s waiting for me? #emotion:neutral
     Diana: Well yeahhh. He’s the king. Duh he wants to see you.
-    Lola : Ok then. Time to get back Mr. Moon!
+    Lola : Ok then. Time to get back Mr. Moon! #emotion:angry
 <<else>>
     Daniel : Oh look who it is. What do you want, Lamey?
     Daniel : Here for a rematch?
-    Lola : I’m not here for you, I'm here for James.
+    Lola : I’m not here for you, I'm here for James. #emotion:angry
     Daniel : Nope, no lame people allowed. That’s the rules.
     Lola : Just let me in.
     Diana : Hi again! You can go in!
@@ -985,9 +962,9 @@ title: Bully_Interaction_Tower_Start
     Viviana: Yeah right! Everyone knows I’m the fastest! Rematch me.
     Lola : Are you guys done yet? Let me in already.
     Diana : Yeah you can go! James is waiting for you. He said to let you up.
-    Lola : He’s waiting for me?
+    Lola : He’s waiting for me? #emotion:neutral
     Diana: Well yeahhh. He’s the king. Duh he wants to see you.
-    Lola : Ok then. Time to get back Mr. Moon!
+    Lola : Ok then. Time to get back Mr. Moon! #emotion:angry
 <<endif>>
 ===
 
@@ -1024,7 +1001,7 @@ Lola : Hello? Hellooo?
 Lola : Woah this place is totally covered. Whose stuff is all this?
 Lola : Wait, that's the tiger plushie Sammy had. And are these Evan’s lunch boxes?
 James : Don’t touch that! It’s mine. #emotion:angry
-Lola : No this stuff doesn’t belong to you! You have to give it back!
+Lola : No this stuff doesn’t belong to you! You have to give it back! #emotion:angry
 James : Says who! What do you know? That’s not how this works. I took it, it’s mine. #emotion:scorn
 James : You can’t change that so stop trying to! You’re new, that's the only reason why they like you. #emotion:scorn
 James : They loved me and gave me everything. And then you came in and ruined everything again! #emotion:angry
@@ -1035,12 +1012,13 @@ James : They loved me and gave me everything. And then you came in and ruined ev
 -> Lola: Again? What do you mean again?
     James : Ugh what? You know what I meant! #emotion:frown
     James : You think just because you’re new means you can change everything. #emotion:scorn
-    Lola : That’s not what I think. I want my bunny back. I don’t care about your rules.
+    Lola : That’s not what I think. I want my bunny back. I don’t care about your rules. #emotion:angry
     James : I told you that’s not how it works! #emotion:angry
     Lola : What do you mean? These don’t belong to you. You can’t just take things.
     James : Shut up! Yes I can! That’s how it’s always been and it’s not going to change. So just stop!!! #emotion:yelling
-// TODO (phoebe): first James minigames go here, set $james_midpoint_won, then <<jump James_BullyKing_Final_Midpoint>>
-<<jump James_Test_Pick_Midpoint>>   // TEST ONLY: delete this line when the real minigames are in
+<<detour James_Minigames>>
+<<set $james_midpoint_won to $james_wins >= 3>>
+<<jump James_BullyKing_Final_Midpoint>>
 ===
 
 title: James_BullyKing_Final_Start_Lose
@@ -1049,7 +1027,7 @@ Lola : Hello? Hellooo?
 Lola : Woah this place is totally covered. Whose stuff is all this?
 Lola : Wait, that's the tiger plushie Sammy had. And are these Evan’s lunch boxes?
 James : Don’t touch that! It’s mine. #emotion:angry
-Lola : No this stuff doesn’t belong to you! You have to give it back!
+Lola : No this stuff doesn’t belong to you! You have to give it back! #emotion:angry
 James : Says who! What do you know? That’s not how this works. I took it, it’s mine. #emotion:scorn
 James : Obviously you don’t get that. I see what you’ve been trying to do. It’s clearly not going to work. #emotion:smug
 James : I’m the king. Everything is how it’s supposed to be. So stop trying to change how it works again. #emotion:smug
@@ -1061,15 +1039,16 @@ James : I’m the king. Everything is how it’s supposed to be. So stop trying 
 -> Lola: Again? What do you mean again?
     James : Ugh what? You know what I meant! #emotion:frown
     James : You think just because you’re new means you can try to change everything. #emotion:scorn
-    Lola : That’s not what I think. I want my bunny back. I don’t care about your rules.
+    Lola : That’s not what I think. I want my bunny back. I don’t care about your rules. #emotion:angry
     James : I told you that’s not how it works! #emotion:angry
     Lola : What do you mean? These don’t belong to you. You can’t just take things.
     Lola : I don’t understand why everyone is just going along with it. They’ve all just gotten used to it.
     Lola : You’re mean and a thief. You can’t do that, it's not fair.
     James : Shut up! What do you know about things being fair! #emotion:yelling
     James : That’s how it’s always been and it’s not going to change. So just stop!!! #emotion:yelling
-// TODO (phoebe): first James minigames go here, set $james_midpoint_won, then <<jump James_BullyKing_Final_Midpoint>>
-<<jump James_Test_Pick_Midpoint>>   // TEST ONLY: delete this line when the real minigames are in
+<<detour James_Minigames>>
+<<set $james_midpoint_won to $james_wins >= 3>>
+<<jump James_BullyKing_Final_Midpoint>>
 ===
 
 title: James_BullyKing_Final_Midpoint
@@ -1086,7 +1065,7 @@ title: James_BullyKing_Final_Midpoint_Win
 James : ARGHH #emotion:yelling
 James : WHAT IS WRONG WITH YOU? #emotion:yelling
 <<if $james_start_won>>
-    Lola : Just let it go James! Give me back my bunny plushie.
+    Lola : Just let it go James! Give me back my bunny plushie. #emotion:angry
     James : No no NO! You’re allowed to do this. #emotion:yelling
     Lola : Why are you so mad at me? I just need what’s mine.
     James : But you’re taking everything that’s mine! That's why! #emotion:angry
@@ -1094,16 +1073,16 @@ James : WHAT IS WRONG WITH YOU? #emotion:yelling
     James : You’re taking them away from me. They’re not listening to me because of YOU! #emotion:yelling
     -> Lola : Why do you need them to listen to you? <<if $sammy_told_james_family>>
         James : Because that’s how it’s supposed to be. #emotion:scorn
-        Lola : Why do you keep saying that? You can’t control everyone.
+        Lola : Why do you keep saying that? You can’t control everyone. #emotion:angry
         Lola : Things change. And they should change. What you’re doing isn’t fair.
         James : No! You stop saying that! Nothing is going to change. #emotion:angry
-        Lola : Are you scared? Is that why you’re being like this?
+        Lola : Are you scared? Is that why you’re being like this? #emotion:neutral
         James : What? Why would I be scared? #emotion:frown
         Lola : Is it because your family changed?
         James : Who told you that!! You don’t know anything, just shut up! #emotion:yelling
     -> Lola : What? Because of me? I didn’t tell them to stop.
         James : Then why are they leaving me? I don’t get it. #emotion:sad
-        Lola : Leaving you? They’re not going anywhere.
+        Lola : Leaving you? They’re not going anywhere. #emotion:neutral
         Lola : Are you scared of them not liking you or something?
         James : …that’s not what I meant. #emotion:sad
         Lola : Then what did you mean?
@@ -1111,16 +1090,16 @@ James : WHAT IS WRONG WITH YOU? #emotion:yelling
         James : You’re new and you’re nobody. Just let it go! #emotion:scorn
 <<else>>
     James : What the hell! Why are you doing this? Stop trying already! #emotion:yelling
-    Lola : Just let it go James! Give me back my bunny plushie.
+    Lola : Just let it go James! Give me back my bunny plushie. #emotion:angry
     James : No! No! You’re allowed to do this. That’s not how it works! #emotion:yelling
     James : Why are you being like this? #emotion:frown
     Lola : Why am I being like this? You’re the one who stole a bunch of stuff.
     Lola : I want what’s mine! Those kids won’t stand up to you but I will. I need my bunny back.
     James : I said no! You can’t just come in here and try to change everything. #emotion:angry
     -> Lola : Why do you keep saying that? Is it really that bad if things change?
-        Lola : Things change. And they should change. What you’re doing isn’t fair.
+        Lola : Things change. And they should change. What you’re doing isn’t fair. #emotion:angry
         James : No! Stop saying that! Nothing is going to change. #emotion:angry
-        Lola : Are you scared? Is that why you’re being like this?
+        Lola : Are you scared? Is that why you’re being like this? #emotion:neutral
         James : What? Why would I be scared? I don’t get scared. #emotion:frown
         Lola : I get it, change is scary. I was scared to be at a different school. I still am.
         James : Stop pretending like you understand me! You don’t get it! It’s not the same! #emotion:yelling
@@ -1129,14 +1108,15 @@ James : WHAT IS WRONG WITH YOU? #emotion:yelling
     -> Lola : I’m not trying to change anything. I just want my bunny.
         James : But if I give it back to you then they’re going to start taking their stuff back too. #emotion:sad
         James : Then I'm going to have nothing again. Just stop. Stop ruining everything. #emotion:sad
-        Lola : What do you mean again? I didn’t do anything to you. Did someone take your stuff?
+        Lola : What do you mean again? I didn’t do anything to you. Did someone take your stuff? #emotion:neutral
         James : No ugh! …that’s not what I meant. Just shut up already! #emotion:angry
         Lola : Then what did you mean?
         James : UGH just stop! Why would I tell you anything? #emotion:angry
         James : You’re new and you’re nobody. Just let it go! #emotion:scorn
 <<endif>>
-// TODO (phoebe): last James minigames go here, set $james_end_won, then <<jump James_BullyKing_Final_Ending>>
-<<jump James_Test_Pick_End>>   // TEST ONLY: delete this line when the real minigames are in
+<<detour James_Minigames>>
+<<set $james_end_won to $james_wins >= 3>>
+<<jump James_BullyKing_Final_Ending>>
 ===
 
 title: James_BullyKing_Final_Midpoint_Lose
@@ -1146,7 +1126,7 @@ James : YES! HA! See you can’t win. You can’t have anything. #emotion:smug
     James : All those “friends” and you still lost. #emotion:smug
     James : See? Being nice doesn’t win. #emotion:smug
     James : It doesn’t get you anything! #emotion:scorn
-    Lola : It got me here.
+    Lola : It got me here. #emotion:angry
     James : And here, you LOSE! #emotion:smug
     -> Lola : Is winning all you care about?
         James : It’s all ANYBODY cares about. #emotion:scorn
@@ -1160,21 +1140,22 @@ James : YES! HA! See you can’t win. You can’t have anything. #emotion:smug
         James : You’re just a dumb baby. Just let it go! #emotion:scorn
     -> Lola : Why are you doing this? You don’t have to be so mean.
         James : Yes I do. You wouldn’t get it. #emotion:scorn
-        Lola : But why though? No one likes you then.
+        Lola : But why though? No one likes you then. #emotion:angry
         James : You don’t know that. Everyone talks about me. I’m the king! Obviously. #emotion:smug
         Lola : So wait, are you mean to get attention? That’s dumb.
         James : You’re dumb! Shut up! You’re the baby with the bunny plushie. #emotion:angry
 <<else>>
-    Lola : Just let it go James! Give me back my bunny plushie.
+    Lola : Just let it go James! Give me back my bunny plushie. #emotion:angry
     James : Ha! Why would I do that? #emotion:smug
-    Lola : Because it's mine! This isn’t fair.
+    Lola : Because it's mine! This isn’t fair. #emotion:crying
     James : Sorry little baby. That’s how it works. #emotion:smug
     Lola : Please I need it back.
     James : Awww is the little baby going to cry. Maybe you should cry for mommy. #emotion:smug
     James : Wahhhh. Wahhhhh. #emotion:smug
 <<endif>>
-// TODO (phoebe): last James minigames go here, set $james_end_won, then <<jump James_BullyKing_Final_Ending>>
-<<jump James_Test_Pick_End>>   // TEST ONLY: delete this line when the real minigames are in
+<<detour James_Minigames>>
+<<set $james_end_won to $james_wins >= 3>>
+<<jump James_BullyKing_Final_Ending>>
 ===
 
 title: James_BullyKing_Final_Ending
@@ -1192,22 +1173,22 @@ title: James_BullyKing_Final_Ending
 title: James_BullyKing_Final_Ending_Win
 ---
 James : NO NO NO NO NO! #emotion:yelling
-Lola : You lost. Fair and square! Now give me back my bunny.
+Lola : You lost. Fair and square! Now give me back my bunny. #emotion:angry
 James : NO! It’s not fair. You can’t take everything from me. #emotion:yelling
 Lola : Just give me back the bunny! That’s all I want!
 James : No you can’t have it! I’m not letting go. #emotion:angry
 Lola : Let go of him!! Give it to me! You lost!
 James: I don’t care! You can’t have it!! #emotion:yelling
 *rrrrrrrrrrip*
-Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go?
+Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:crying
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing3">>
-Lola : There, all fixed.
+Lola : There, all fixed. #emotion:neutral
 James : Why do you even care so much? #emotion:frown
-Lola : My mom gave it to me. It’s all I have left of her. Don’t you have anything like that?
+Lola : My mom gave it to me. It’s all I have left of her. Don’t you have anything like that? #emotion:crying
 James : … #emotion:contemplating
 James : Not anymore. #emotion:sad
-Lola : But every kid has something special.
+Lola : But every kid has something special. #emotion:neutral
 James : Well I don’t okay. Not since the stupid baby came home. #emotion:frown
 Lola : Stupid baby?
 James : They only care about her now. It’s like I’m not even here. #emotion:sad
@@ -1222,9 +1203,9 @@ Lola : Like with Grace. I was nice to her and she gave me her special marble.
 Lola : Being mean isn’t the only way.
 James : I don’t know. Everything is changing again and I don’t like it. #emotion:sad
 Lola : I was scared of everything changing too.
-Lola : I don’t know anyone or anything here. I was so scared of no one liking me or caring about me. And then some dumb boy took my bunny.
+Lola : I don’t know anyone or anything here. I was so scared of no one liking me or caring about me. And then some dumb boy took my bunny. #emotion:crying
 James : Sorry… #emotion:sad
-Lola : But that also let me make a lot of friends. It was fun to play with them and help them.
+Lola : But that also let me make a lot of friends. It was fun to play with them and help them. #emotion:neutral
 James : I don’t think it will be the same for me. #emotion:sad
 Lola : You don’t know unless you try. You should start by giving everyone back their stuff.
 Lola : Then we can all play together tomorrow.
@@ -1238,12 +1219,12 @@ title: James_BullyKing_Final_Ending_Lose
 ---
 James : HAHA! YES I WIN! #emotion:smug
 James : Nobody beats the KING! #emotion:smug
-Lola : Hey, that’s not fair! Give him back!!
+Lola : Hey, that’s not fair! Give him back!! #emotion:angry
 James : No you can’t have it! I’m not letting go. #emotion:angry
 Lola : Let go of him!! Give it to me! I don’t care about your stupid games!
 James: I said that’s not how it works! You can’t have it!! You lost!! #emotion:yelling
 *rrrrrrrrrrip*
-Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go?
+Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:crying
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing4">>
 Lola : Mr. Moon…. I can’t fix him.
@@ -1262,7 +1243,7 @@ title: James_BullyKing_Final_Ending_Okay
     // (L)(L)(W)
     James : No.. No no no no #emotion:frown
     James : That doesn’t count! #emotion:yelling
-    Lola : What! Yes it does.
+    Lola : What! Yes it does. #emotion:angry
     Lola : Just give me back the bunny! That’s all I want!
     James : No you can’t have it! I’m not letting go. #emotion:angry
     Lola : Let go of him!! Give it to me! You lost!
@@ -1270,22 +1251,22 @@ title: James_BullyKing_Final_Ending_Okay
 <<else>>
     // (W)(W)(L)
     James : Ha! I’m still the King. #emotion:smug
-    Lola : You barely won! That’s not fair. Just give me back my bunny!
+    Lola : You barely won! That’s not fair. Just give me back my bunny! #emotion:angry
     James : No you can’t have it! I’m not letting go. #emotion:angry
     Lola : Let go of him!! Give it to me!
     James: That’s not how it works! You can’t have it!! #emotion:yelling
 <<endif>>
 *rrrrrrrrrrip*
-Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go?
+Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:crying
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing5">>
 <<if $minigame_won>>
-    Lola : There, all fixed.
+    Lola : There, all fixed. #emotion:neutral
     James : Why do you even care so much? #emotion:frown
-    Lola : My mom gave it to me. It’s all I have left of her. Don’t you have anything like that?
+    Lola : My mom gave it to me. It’s all I have left of her. Don’t you have anything like that? #emotion:crying
     James : … #emotion:contemplating
     James : Not anymore. #emotion:sad
-    Lola : But every kid has something special.
+    Lola : But every kid has something special. #emotion:neutral
     James : Well I don’t okay. Not since the stupid baby came home. #emotion:frown
     Lola : Stupid baby?
     James : They only care about her now. It’s like I’m not even here. #emotion:sad
@@ -1316,51 +1297,24 @@ Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go
 <<endif>>
 ===
 
-// ---------------- TEST ONLY: James playtest helpers ----------------
-// Lets you play James's scene on its own, without the rest of the game.
-// To use: set James's Starting Node (James.asset) to James_Test_Start.
-// When done: set it back to James_BullyKing_Final_Start and delete these nodes
-// and the two "TEST ONLY" jump lines above.
-
-title: James_Test_Start
+// 4 random James minigames in a row (hard mode). Counts how many Lola wins in $james_wins.
+title: James_Minigames
 ---
-TEST: How did Lola do against the 5 bullies?
--> Won 3 or more
-    <<set $viviana_won to true>>
-    <<set $kevin_won to true>>
-    <<set $diana_won to true>>
-    <<set $daniel_won to false>>
-    <<set $sammy_won to false>>
--> Won 2 or fewer
-    <<set $viviana_won to true>>
-    <<set $kevin_won to false>>
-    <<set $diana_won to false>>
-    <<set $daniel_won to false>>
-    <<set $sammy_won to false>>
-TEST: Did Sammy tell Lola about James's family?
--> Yes
-    <<set $sammy_told_james_family to true>>
--> No
-    <<set $sammy_told_james_family to false>>
-<<jump James_BullyKing_Final_Start>>
-===
-
-title: James_Test_Pick_Midpoint
----
-TEST: Did Lola win the first James minigames?
--> Yes
-    <<set $james_midpoint_won to true>>
--> No
-    <<set $james_midpoint_won to false>>
-<<jump James_BullyKing_Final_Midpoint>>
-===
-
-title: James_Test_Pick_End
----
-TEST: Did Lola win the last James minigames?
--> Yes
-    <<set $james_end_won to true>>
--> No
-    <<set $james_end_won to false>>
-<<jump James_BullyKing_Final_Ending>>
+<<set $james_wins to 0>>
+<<james_minigame MinigameManager>>
+<<if $minigame_won>>
+    <<set $james_wins to $james_wins + 1>>
+<<endif>>
+<<james_minigame MinigameManager>>
+<<if $minigame_won>>
+    <<set $james_wins to $james_wins + 1>>
+<<endif>>
+<<james_minigame MinigameManager>>
+<<if $minigame_won>>
+    <<set $james_wins to $james_wins + 1>>
+<<endif>>
+<<james_minigame MinigameManager>>
+<<if $minigame_won>>
+    <<set $james_wins to $james_wins + 1>>
+<<endif>>
 ===

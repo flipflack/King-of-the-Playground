@@ -30,22 +30,22 @@ MonoBehaviour:
     talkingSprite: {fileID: 1531476298410979480, guid: 7b2a6c19b41d3d649a61d7af2b327590, type: 3}
   - emotion: cheeky
     sprite: {fileID: 2325526898551559128, guid: 26b4d4cac4ab7ca468011a85c63aec90, type: 3}
-    talkingSprite: {fileID: 0}
+    talkingSprite: {fileID: 2325526898551559128, guid: 26b4d4cac4ab7ca468011a85c63aec90, type: 3}
   - emotion: confused
-    sprite: {fileID: 1518020834180998844, guid: 3c9c927e432de1849bc6146f6f1c29b8, type: 3}
-    talkingSprite: {fileID: 0}
+    sprite: {fileID: -7478968818209197784, guid: 1c62223e5770d0644b58011bd56ef072, type: 3}
+    talkingSprite: {fileID: 1518020834180998844, guid: 3c9c927e432de1849bc6146f6f1c29b8, type: 3}
   - emotion: upset
     sprite: {fileID: 5782871499143938051, guid: cceb087e134b6bd4584ea0d835404183, type: 3}
-    talkingSprite: {fileID: 0}
+    talkingSprite: {fileID: 5782871499143938051, guid: cceb087e134b6bd4584ea0d835404183, type: 3}
   - emotion: nerd
     sprite: {fileID: 2325526898551559128, guid: 26b4d4cac4ab7ca468011a85c63aec90, type: 3}
-    talkingSprite: {fileID: 0}
+    talkingSprite: {fileID: 2325526898551559128, guid: 26b4d4cac4ab7ca468011a85c63aec90, type: 3}
   - emotion: frustrated
     sprite: {fileID: 5782871499143938051, guid: cceb087e134b6bd4584ea0d835404183, type: 3}
-    talkingSprite: {fileID: 0}
+    talkingSprite: {fileID: 5782871499143938051, guid: cceb087e134b6bd4584ea0d835404183, type: 3}
   - emotion: gasp
-    sprite: {fileID: 1518020834180998844, guid: 3c9c927e432de1849bc6146f6f1c29b8, type: 3}
-    talkingSprite: {fileID: 0}
+    sprite: {fileID: -7478968818209197784, guid: 1c62223e5770d0644b58011bd56ef072, type: 3}
+    talkingSprite: {fileID: 1518020834180998844, guid: 3c9c927e432de1849bc6146f6f1c29b8, type: 3}
   doneLines:
   - "Don't tell anyone you helped me, nerd."
   - "...Okay, numbers are kinda fun."

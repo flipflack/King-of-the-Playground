@@ -98,14 +98,14 @@ public class GameManager : MonoBehaviour
             returnPosition = player.transform.position;
             returnFlipX = player.spriteRenderer != null && player.spriteRenderer.flipX;
         }
-        SceneManager.LoadScene(sceneToLoad);
+        ScreenFade.LoadScene(sceneToLoad);   // fades to black first
     }
 
     public void EndConversation()
     {
         CurrentNPC = null;
         if (!string.IsNullOrEmpty(ReturnScene))
-            SceneManager.LoadScene(ReturnScene);
+            ScreenFade.LoadScene(ReturnScene);   // fades to black first
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)

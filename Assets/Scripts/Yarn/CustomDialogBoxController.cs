@@ -79,6 +79,13 @@ public class CharacterBoxThemePresenter : DialoguePresenterBase
         return YarnTask.CompletedTask;
     }
 
+    // comics use their own dialog box (ComicCutscene calls this)
+    public void UseBoxBackground(Sprite box)
+    {
+        defaultStyle.boxBackground = box;
+        boxBackgroundImage.sprite = box;
+    }
+
     private void ShowSpeaker(string speaker)
     {
         bool isNarrator = string.IsNullOrWhiteSpace(speaker);

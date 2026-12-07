@@ -2091,10 +2091,16 @@ MonoBehaviour:
     talkingSprite: {fileID: 4931143046217468600, guid: e157b3771b312c0438efb5ff42c31670, type: 3}
   - emotion: happy
     sprite: {fileID: 4931143046217468600, guid: ead3df5eedaa0714eb37f8524c72fac8, type: 3}
-    talkingSprite: {fileID: 0}
+    talkingSprite: {fileID: 4931143046217468600, guid: ead3df5eedaa0714eb37f8524c72fac8, type: 3}
   - emotion: upset
     sprite: {fileID: -8816714531474495063, guid: e28d973961d22f442a8997fc0561f400, type: 3}
-    talkingSprite: {fileID: 0}
+    talkingSprite: {fileID: -8816714531474495063, guid: e28d973961d22f442a8997fc0561f400, type: 3}
+  - emotion: crying
+    sprite: {fileID: 2231975345489546528, guid: ca407accc62b5bf4ab45b7cae48acc6d, type: 3}
+    talkingSprite: {fileID: -8577656166026509192, guid: a2e541ff536b7fd45a772289c8997bad, type: 3}
+  - emotion: angry
+    sprite: {fileID: -1713032522744117342, guid: 5a90726d815bf334d93a6a8fd0c9fd14, type: 3}
+    talkingSprite: {fileID: -4776784981901291430, guid: 65907e2ec50e15044a54588b895cf242, type: 3}
   dimListener: 1
   listenerColor: {r: 0.65, g: 0.65, b: 0.65, a: 1}
   flapInterval: 0.12
@@ -4258,6 +4264,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComicCutscene
   backgroundColor: {r: 0.75, g: 0.88, b: 1, a: 1}
+  comicDialogBox: {fileID: 21300000, guid: d60b290be9d64480b5516baf05f4938a, type: 3}
   panels:
   - {fileID: 21300000, guid: 0d06484e82d24ad28be2df92c4ca4c0c, type: 3}
   - {fileID: 21300000, guid: a6dceb08a9d247c49981cf6de65f3374, type: 3}

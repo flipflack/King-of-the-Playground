@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: James
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Data
   npcName: James
-  startingNode: James_Test_Start
+  startingNode: James_BullyKing_Final_Start
   endingNode:
   npcSprite: {fileID: 21300000, guid: 964831aa83434d5b822a48877048c861, type: 3}
   backgroundSprite: {fileID: 21300000, guid: e84295ad51d74a75b5c14353a1f8f9b2, type: 3}

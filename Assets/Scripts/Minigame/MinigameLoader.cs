@@ -39,7 +39,19 @@ public class MinigameLoader : MonoBehaviour
     [YarnCommand("start_minigame")]
     public IEnumerator StartMinigame(string gameName)
     {
-        BossDifficulty.IsBossPhase = false;
+        yield return PlayOne(gameName, false);
+    }
+
+    // <<james_minigame MinigameManager>> plays one random minigame on hard (boss) mode
+    [YarnCommand("james_minigame")]
+    public IEnumerator JamesMinigame()
+    {
+        yield return PlayOne(bossMinigames[Random.Range(0, bossMinigames.Length)], true);
+    }
+
+    private IEnumerator PlayOne(string gameName, bool hard)
+    {
+        BossDifficulty.IsBossPhase = hard;
         SetDialogueVisible(false);
 
         Scene scene = SceneManager.GetSceneByName(minigameScene);
@@ -68,6 +80,7 @@ public class MinigameLoader : MonoBehaviour
         }
 
         yield return SceneManager.UnloadSceneAsync(scene);
+        BossDifficulty.IsBossPhase = false;
         SetDialogueVisible(true);
     }
 

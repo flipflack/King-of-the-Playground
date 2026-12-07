@@ -19,7 +19,7 @@ MonoBehaviour:
   backgroundSprite: {fileID: -8700980328967972241, guid: 1d1b378873c915b4199dd5997cdc65d4, type: 3}
   confrontationOffset: {x: 0, y: -1}
   confrontationScale: 0.247
-  facesRight: 0
+  facesRight: 1
   startingEmotion: dazed
   emotionSprites:
   - emotion: neutral
@@ -36,10 +36,10 @@ MonoBehaviour:
     talkingSprite: {fileID: 3544185719176037865, guid: 2eae527d12699504798a08e3456807ec, type: 3}
   - emotion: annoyed
     sprite: {fileID: -7638896255455866859, guid: 3ec0ab1b3c5baca4d9dbd90bb47b09f0, type: 3}
-    talkingSprite: {fileID: -7638896255455866859, guid: 3ec0ab1b3c5baca4d9dbd90bb47b09f0, type: 3}
+    talkingSprite: {fileID: 4295835200938345366, guid: 5dc31ccc97c9e5949936ead6c781a46d, type: 3}
   - emotion: frustrated
     sprite: {fileID: -7638896255455866859, guid: 3ec0ab1b3c5baca4d9dbd90bb47b09f0, type: 3}
-    talkingSprite: {fileID: -7638896255455866859, guid: 3ec0ab1b3c5baca4d9dbd90bb47b09f0, type: 3}
+    talkingSprite: {fileID: 4295835200938345366, guid: 5dc31ccc97c9e5949936ead6c781a46d, type: 3}
   doneLines:
   - "Did you know some frogs can freeze and still be alive?"
   - "Diana said hi to me today!"

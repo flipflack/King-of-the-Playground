@@ -8,18 +8,34 @@ public class PlayerMovement : MonoBehaviour
     public SpriteRenderer spriteRenderer;
     public Animator animator;
 
-    public bool canMove = true;   // turned off while the map is open
+    public bool canMove = true;
+
+    public AudioClip walkingSound;
+    [Range(0f, 1f)] public float walkingVolume = 0.8f;
+    private AudioSource footsteps;
 
     private Vector2 movementInput;
 
-    // Update is called once per frame
+    void Start()
+    {
+        footsteps = gameObject.AddComponent<AudioSource>();
+        footsteps.clip = walkingSound;
+        footsteps.volume = walkingVolume;
+        footsteps.loop = true;
+        footsteps.Play();
+    }
+
     void Update()
     {
         rb.linearVelocity = canMove ? movementInput.normalized * moveSpeed : Vector2.zero;
+        bool walking = rb.linearVelocity.sqrMagnitude > 0.01f;
 
         if (animator == null) animator = GetComponent<Animator>();
-        if (animator != null) animator.SetBool("isWalking", rb.linearVelocity.sqrMagnitude > 0.01f);
+        if (animator != null) animator.SetBool("isWalking", walking);
+
+        footsteps.mute = !walking;
     }
+
     public void Move(InputAction.CallbackContext context)
     {
         movementInput = context.ReadValue<Vector2>();

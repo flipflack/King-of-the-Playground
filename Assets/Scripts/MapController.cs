@@ -10,6 +10,7 @@ public class MapController : MonoBehaviour
 {
     public GameObject MapCanvasMini;
     public bool open = false;
+    public AudioClip openMapSound;   // plays every time the map opens (Assets/Foley/Opening Map.mp3)
 
     [Tooltip("The MAP button. If left empty, it looks for a child named \"MapToggle\".")]
     public GameObject mapToggleButton;
@@ -60,6 +61,7 @@ public class MapController : MonoBehaviour
         PlayerMovement player = FindAnyObjectByType<PlayerMovement>();
         if (player != null) player.canMove = !open;
         if (open) RefreshExplored();
+        if (open && openMapSound != null) AudioSource.PlayClipAtPoint(openMapSound, Camera.main.transform.position);
     }
 
     // grey out the icons of places that aren't unlocked yet

@@ -129,12 +129,12 @@ TextureImporter:
       name: Lola Angry_0
       rect:
         serializedVersion: 2
-        x: 39
-        y: 27
-        width: 364
-        height: 930
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 14
+        y: 0
+        width: 405
+        height: 996
+      alignment: 9
+      pivot: {x: 0.5, y: 0.499}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
