@@ -108,7 +108,7 @@ public class MinigameManager : MonoBehaviour
         while (!currentMinigame.IsFinished && currentTime >0)
         {
             currentTime -= Time.deltaTime;
-            timerBar.value = Mathf.Max(0, currentTime);
+            if (timerBar != null) timerBar.value = Mathf.Max(0, currentTime);
 
             yield return null;
         }

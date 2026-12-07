@@ -91,7 +91,7 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
 
     public void OnDrop(PointerEventData eventData)
     {
-        throw new System.NotImplementedException();
+        // cards dropped onto another card do nothing (ItemSlot handles real drops)
     }
 
     public void PlaceInSlot(ItemSlot slot)
