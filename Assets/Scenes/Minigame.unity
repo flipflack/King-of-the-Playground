@@ -2193,7 +2193,6 @@ MonoBehaviour:
   - BRAT
   - FEAR
   - HURT
-  - LOST
   letterCards:
   - {fileID: 1975500342}
   - {fileID: 744124446}
@@ -17101,7 +17100,6 @@ MonoBehaviour:
   - BRAT
   - FEAR
   - HURT
-  - LOST
   letterCards:
   - {fileID: 324009551}
   - {fileID: 1964938941}
