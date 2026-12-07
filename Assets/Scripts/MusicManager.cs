@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Yarn.Unity;
 
 // Plays background music and changes the song when the scene changes.
 // It makes itself when the game starts, so it doesn't go in any scene.
@@ -11,41 +12,61 @@ public class MusicManager : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Create()
     {
-        GameObject musicObject = new GameObject("MusicManager");
-        DontDestroyOnLoad(musicObject);
-        musicObject.AddComponent<MusicManager>();
+        DontDestroyOnLoad(new GameObject("MusicManager", typeof(MusicManager)));
     }
 
     private void Awake()
     {
         music = gameObject.AddComponent<AudioSource>();
         music.loop = true;
-        music.volume = 0.7f;
-
         SceneManager.sceneLoaded += OnSceneLoaded;
         SceneManager.sceneUnloaded += OnSceneUnloaded;
     }
 
+    // stop listening when this goes away (an old one from a previous Play session can still get events)
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneUnloaded -= OnSceneUnloaded;
+    }
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name == "StartingScreen") music.Stop();
-        else if (scene.name == "Confrontation") PlaySong("Regular Quest");
-        else if (scene.name == "Minigame") PlaySong("Normal Minigame Music");
+        if (scene.name == "StartingScreen" || ComicCutscene.Playing) { if (music != null) music.Stop(); }   // no music on the title or during comics
+        else if (scene.name == "Confrontation") PlaySong(James() ? "James Encounter" : "Regular Quest");
+        else if (scene.name == "Minigame") PlaySong(James() ? "James Minigame" : "Normal Minigame Music");
         else PlaySong("Walking Around the Field");
     }
 
+    // minigame finished, back to the conversation
     private void OnSceneUnloaded(Scene scene)
     {
-        // minigame finished, back to the conversation
-        if (scene.name == "Minigame") PlaySong("Regular Quest");
+        if (scene.name == "Minigame") PlaySong(James() ? "James Encounter" : "Regular Quest");
+    }
+
+    // are we talking to James? (he gets his own songs)
+    private bool James()
+    {
+        GameManager gm = GameManager.Instance;
+        return gm != null && gm.CurrentNPC != null && gm.CurrentNPC.npcName == "James";
+    }
+
+    // Yarn: <<play_music "Cutscene 1">>  (any song in Resources/Music, used by the comics)
+    [YarnCommand("play_music")]
+    public static void PlayMusic(string songName)
+    {
+        FindAnyObjectByType<MusicManager>().PlaySong(songName);
     }
 
     private void PlaySong(string songName)
     {
+        if (music == null) return;   // AudioSource is gone (e.g. while Play mode is stopping)
+
         AudioClip song = Resources.Load<AudioClip>("Music/" + songName);
         if (music.clip == song && music.isPlaying) return;   // already playing it
 
         music.clip = song;
+        music.volume = songName.StartsWith("James") || songName.StartsWith("Cutscene") ? 0.35f : 0.7f;   // these are mixed louder
         music.Play();
     }
 }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using Yarn.Unity;
+using UnityEngine.SceneManagement;
 
 public class NPC : MonoBehaviour, IInteractable
 {
@@ -19,6 +20,14 @@ public class NPC : MonoBehaviour, IInteractable
     {
         GameManager gm = GameManager.Instance;
         if (npcData == null || gm == null || gm.CurrentNPC != null) return;   // CurrentNPC is set while in the Confrontation scene
+        // Viviana, Daniel and Diana move to The Tower once you meet them there ($met_tower_guards in Dialog.yarn)
+        bool isTowerGuard = npcData.npcName == "Viviana" || npcData.npcName == "Daniel" || npcData.npcName == "Diana";
+        if (isTowerGuard && gm.YarnBool("$met_tower_guards") && SceneManager.GetActiveScene().name != "The Tower")
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
         bool condition = gm.YarnBool(npcData.afterOnlyIf);
 
         if (condition && npcData.hideWhenDone != null && gm.IsDoneTalking(npcData.hideWhenDone))

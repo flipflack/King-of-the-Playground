@@ -18,6 +18,7 @@ public class SpeechBubble : MonoBehaviour
     private Vector3 fullSize;
     private List<string> currentLines;
     private int lineNumber;
+    private SpriteRenderer body;
 
     // shows the next line from the list (goes back to the first one at the end)
     public void ShowNext(List<string> lines)
@@ -74,11 +75,9 @@ public class SpeechBubble : MonoBehaviour
     private void LateUpdate()
     {
         // stay just above the character's head
-        if (bubble != null && bubble.activeSelf)
-        {
-            Bounds body = GetComponent<SpriteRenderer>().bounds;
-            bubble.transform.position = new Vector3(body.center.x, body.max.y + 0.05f, 0);
-        }
+        if (bubble == null || !bubble.activeSelf) return;
+        if (body == null) body = GetComponent<SpriteRenderer>();
+        bubble.transform.position = new Vector3(body.bounds.center.x, body.bounds.max.y + 0.05f, 0);
     }
 
     private void OnDestroy()

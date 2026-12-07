@@ -13,19 +13,46 @@ MonoBehaviour:
   m_Name: James
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Data
   npcName: James
-  startingNode: 
-  endingNode: 
-  npcSprite: {fileID: 0}
-  backgroundSprite: {fileID: 0}
+  startingNode: James_Test_Start
+  endingNode:
+  npcSprite: {fileID: 21300000, guid: 964831aa83434d5b822a48877048c861, type: 3}
+  backgroundSprite: {fileID: 21300000, guid: e84295ad51d74a75b5c14353a1f8f9b2, type: 3}
+  confrontationOffset: {x: 0, y: -0.5}
+  confrontationScale: 0.247
+  facesRight: 1
   startingEmotion: egotistical
   emotionSprites:
   - emotion: neutral
-    sprite: {fileID: 0}
-    talkingSprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: 964831aa83434d5b822a48877048c861, type: 3}
+    talkingSprite: {fileID: 21300000, guid: 254344790f2e487cadb004db1b2c07bc, type: 3}
+  - emotion: scorn
+    sprite: {fileID: 21300000, guid: 254344790f2e487cadb004db1b2c07bc, type: 3}
+    talkingSprite: {fileID: 21300000, guid: 254344790f2e487cadb004db1b2c07bc, type: 3}
+  - emotion: angry
+    sprite: {fileID: 21300000, guid: 32c6c35c176d4f82bc33b90bf2226f40, type: 3}
+    talkingSprite: {fileID: 21300000, guid: 06e833e9bf51447cb6e17c9c99552215, type: 3}
+  - emotion: yelling
+    sprite: {fileID: 21300000, guid: 32c6c35c176d4f82bc33b90bf2226f40, type: 3}
+    talkingSprite: {fileID: 21300000, guid: 06e833e9bf51447cb6e17c9c99552215, type: 3}
+  - emotion: smug
+    sprite: {fileID: 21300000, guid: bd92c01e0a084548afdb44ff669d2f83, type: 3}
+    talkingSprite: {fileID: 21300000, guid: bd92c01e0a084548afdb44ff669d2f83, type: 3}
   - emotion: egotistical
-    sprite: {fileID: 0}
-    talkingSprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: bd92c01e0a084548afdb44ff669d2f83, type: 3}
+    talkingSprite: {fileID: 21300000, guid: bd92c01e0a084548afdb44ff669d2f83, type: 3}
+  - emotion: contemplating
+    sprite: {fileID: 21300000, guid: 8b26c49a2eae460b8538340a72e6e207, type: 3}
+    talkingSprite: {fileID: 21300000, guid: 8b26c49a2eae460b8538340a72e6e207, type: 3}
+  - emotion: thinking
+    sprite: {fileID: 21300000, guid: 81164c0873b74d398f530aa7d6e72262, type: 3}
+    talkingSprite: {fileID: 21300000, guid: 8b26c49a2eae460b8538340a72e6e207, type: 3}
   - emotion: confused
-    sprite: {fileID: 0}
-    talkingSprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: 81164c0873b74d398f530aa7d6e72262, type: 3}
+    talkingSprite: {fileID: 21300000, guid: 8b26c49a2eae460b8538340a72e6e207, type: 3}
+  - emotion: frown
+    sprite: {fileID: 21300000, guid: 9f3aaf6ae7fb49b1b4a38946e4758e8f, type: 3}
+    talkingSprite: {fileID: 21300000, guid: 9f3aaf6ae7fb49b1b4a38946e4758e8f, type: 3}
+  - emotion: sad
+    sprite: {fileID: 21300000, guid: 473b8266f3624f1da5f2e987f8a5a727, type: 3}
+    talkingSprite: {fileID: 21300000, guid: 473b8266f3624f1da5f2e987f8a5a727, type: 3}
   currentPhase: 0

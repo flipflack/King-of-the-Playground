@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -8,7 +9,6 @@ using TMPro;
 public class MapController : MonoBehaviour
 {
     public GameObject MapCanvasMini;
-    //public Canvas MapCanvasMini;
     public bool open = false;
 
     [Tooltip("The MAP button. If left empty, it looks for a child named \"MapToggle\".")]
@@ -17,8 +17,7 @@ public class MapController : MonoBehaviour
     [Header("Unexplored places are greyed out")]
     public Color unexploredColor = new Color(0.35f, 0.35f, 0.35f, 1f);
 
-    private readonly System.Collections.Generic.Dictionary<TMP_Text, Color> labelColors =
-        new System.Collections.Generic.Dictionary<TMP_Text, Color>();
+    private readonly Dictionary<TMP_Text, Color> labelColors = new Dictionary<TMP_Text, Color>();   // each label's normal color
 
     // map icon name (child of MapImage) -> scene it stands for
     private static readonly string[,] Places =
@@ -93,7 +92,6 @@ public class MapController : MonoBehaviour
 
     private void TravelTo(string sceneName)
     {
-        if (GameManager.Instance == null || !GameManager.Instance.IsAreaOpen(sceneName)) return;
-        GameManager.Instance.TravelTo(sceneName);
+        if (GameManager.Instance != null) GameManager.Instance.TravelTo(sceneName);   // it checks the area is open
     }
 }

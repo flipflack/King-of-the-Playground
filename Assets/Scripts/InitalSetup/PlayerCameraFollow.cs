@@ -19,6 +19,12 @@ public class PlayerCameraFollow : MonoBehaviour
     private float minBoundX;
     private float maxBoundX;
 
+    // Turn on for scenes you can climb in (like The Tower): the camera also follows up and down,
+    // but never shows past the top or bottom of the background.
+    [SerializeField] private bool followY = false;
+    private float minBoundY;
+    private float maxBoundY;
+
     private Camera cam;
     private void Awake()
     {
@@ -33,6 +39,8 @@ public class PlayerCameraFollow : MonoBehaviour
             Bounds b = background.bounds;
             minBoundX = b.min.x;
             maxBoundX = b.max.x;
+            minBoundY = b.min.y;
+            maxBoundY = b.max.y;
         }
         else
         {
@@ -46,10 +54,18 @@ public class PlayerCameraFollow : MonoBehaviour
         if (!target) return;
 
         Vector3 targetDest = target.position + followOffset + cameraOffset;
-        targetDest.y = fixedY;
 
         float halfHeight = cam.orthographicSize;
         float halfWidth = halfHeight * cam.aspect;
+
+        if (followY && background != null)
+        {
+            targetDest.y = Mathf.Clamp(targetDest.y, minBoundY + halfHeight, maxBoundY - halfHeight);
+        }
+        else
+        {
+            targetDest.y = fixedY;
+        }
 
         float minX = minBoundX + halfWidth;
         float maxX = maxBoundX - halfWidth;

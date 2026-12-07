@@ -9,28 +9,28 @@ EditorBuildSettings:
     path: Assets/Scenes/StartingScreen.unity
     guid: 3d228837d73489d4492adb4b97d1bff9
   - enabled: 1
-    path: Assets/Scenes/(Tutorial) PixieDust Sandbox.unity
+    path: Assets/Scenes/Scenes/(Tutorial) PixieDust Sandbox.unity
     guid: 473784a9d1e4c434e9460b4e05f40751
   - enabled: 1
-    path: Assets/Scenes/Confrontation.unity
+    path: Assets/Scenes/Scenes/Confrontation.unity
     guid: 6901ebf3fa72dbe4d8b254aa857cee3c
   - enabled: 1
-    path: Assets/Scenes/Minigame.unity
+    path: Assets/Scenes/Scenes/Minigame.unity
     guid: 5e3c9a7b1f2d4b6c8a0e2f4d6b8c0a1e
   - enabled: 1
-    path: Assets/Scenes/Numbers Slide.unity
+    path: Assets/Scenes/Scenes/Numbers Slide.unity
     guid: 7b37a171631c240478ea2933097e46ba
   - enabled: 1
-    path: Assets/Scenes/Wrestling Monkeybars.unity
+    path: Assets/Scenes/Scenes/Wrestling Monkeybars.unity
     guid: ef426d12bc68a764385fde1103a30419
   - enabled: 1
-    path: Assets/Scenes/Words Swings.unity
+    path: Assets/Scenes/Scenes/Words Swings.unity
     guid: 5ca6acf1a23538d429fee1e78f248a4d
   - enabled: 1
-    path: Assets/Scenes/The Tower.unity
+    path: Assets/Scenes/Scenes/The Tower.unity
     guid: accb1faab6a870e469238a6b812d22c9
   - enabled: 1
-    path: Assets/Scenes/Plushie Roundabout.unity
+    path: Assets/Scenes/Scenes/Plushie Roundabout.unity
     guid: 953fec899f3e2bb4ba500aee25f8feab
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

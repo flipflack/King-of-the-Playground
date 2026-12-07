@@ -3,6 +3,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+// Pill bar at the top of the screen: one pill per finished area (win or lose picture).
+// It makes itself from Assets/Resources/ProgressBar/ProgressBarHUD.prefab (edit the layout there).
 public class ProgressBarHUD : MonoBehaviour
 {
     [Tooltip("The 5 pills, in map order: Sandbox, Swings, Slide, Monkeybars, Roundabout")]
@@ -35,14 +37,9 @@ public class ProgressBarHUD : MonoBehaviour
         if (game == null) return;
 
         // Only show the bar after Grace gives the map while walking around an area.
-        string scene = SceneManager.GetActiveScene().name;
-        bool inArea = System.Array.IndexOf(GameManager.SceneOrder, scene) >= 0;
+        bool inArea = System.Array.IndexOf(GameManager.SceneOrder, SceneManager.GetActiveScene().name) >= 0;
         canvas.enabled = inArea && game.MapUnlocked && game.CurrentNPC == null;
-
-        if (canvas.enabled)
-        {
-            ShowFinishedAreas(game);
-        }
+        if (canvas.enabled) ShowFinishedAreas(game);
     }
 
     // Turns on the pill of every area that is finished but has no pill yet.
@@ -50,12 +47,9 @@ public class ProgressBarHUD : MonoBehaviour
     {
         for (int i = 0; i < pills.Length; i++)
         {
-            bool finished = game.IsAreaFinished(GameManager.SceneOrder[i]);
-            if (!finished || pills[i].enabled) continue;
+            if (pills[i].enabled || !game.IsAreaFinished(GameManager.SceneOrder[i])) continue;
 
-            bool won = game.YarnBool(wonVariables[i]);
-
-            pills[i].sprite = won ? winSprite : loseSprite;
+            pills[i].sprite = game.YarnBool(wonVariables[i]) ? winSprite : loseSprite;
             pills[i].enabled = true;
             StartCoroutine(Pop(pills[i].transform));
         }

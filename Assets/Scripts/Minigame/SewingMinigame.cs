@@ -15,6 +15,7 @@ public class SewingMinigame : MonoBehaviour
     public Minigame minigame;
     public int completedStitches = 0;
     private bool isSewing = false;
+    public bool IsSewing => isSewing;   // CursorManager shows the needle while this is true
     public SewingStats currentPoint;
     private Image tempThread;
     private List<Image> completedThreads = new List<Image>();

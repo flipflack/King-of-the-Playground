@@ -4,7 +4,7 @@ using Yarn.Unity;
 using System.Collections;
 using System.Collections.Generic;
 
-//singleton script, persistent
+// Keeps the game's progress between scenes (only one exists). Starts each NPC conversation.
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
@@ -34,7 +34,6 @@ public class GameManager : MonoBehaviour
     // Slide uses Diana and Roundabout uses Sammy, so going back to Andy / Ellie after the fight is optional.
     private static readonly string[] AreaFinishers = { "Grace", "Daisy", "Diana", "Evan", "Sammy", "" };
     private readonly HashSet<string> finishedAreas = new HashSet<string>();
-    private string lastStartedNode;
 
     // NPCs whose story is finished: pressing E on them shows a speech bubble instead.
     private readonly HashSet<string> doneTalking = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
@@ -46,6 +45,9 @@ public class GameManager : MonoBehaviour
 
     [Tooltip("Testing only: lets you walk into every area without finishing them.")]
     [SerializeField] private bool unlockAllAreas = false;
+
+    [Tooltip("Testing only: shows the MAP button right away, without Grace giving you the map.")]
+    [SerializeField] private bool showMap = false;
 
     private int arrivingDirection;   // +1 = walked in from the left, -1 = from the right
     private bool changingScene;
@@ -63,7 +65,7 @@ public class GameManager : MonoBehaviour
     {
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);  
+            Destroy(gameObject);
             return;
         }
 
@@ -71,9 +73,13 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         variableStorage = GetComponent<InMemoryVariableStorage>();
+        // the GameManager in Confrontation has no storage of its own; it becomes the real one when
+        // the game starts with the comic cutscene (which plays in Confrontation), so give it one
+        if (variableStorage == null) variableStorage = gameObject.AddComponent<InMemoryVariableStorage>();
+        if (showMap) MapUnlocked = true;   // testing only
         SceneManager.sceneLoaded += OnSceneLoaded;
-
     }
+
     private void OnDestroy()
     {
         if (Instance == this)
@@ -101,6 +107,7 @@ public class GameManager : MonoBehaviour
         if (!string.IsNullOrEmpty(ReturnScene))
             SceneManager.LoadScene(ReturnScene);
     }
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (Instance != this) return;   // ignore events meant for an old/duplicate GameManager
@@ -130,21 +137,17 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        runner.VariableStorage = variableStorage;   // usepersistent storage 
+        runner.VariableStorage = variableStorage;   // use the storage that lasts between scenes
 
         NPC npcInScene = FindAnyObjectByType<NPC>();
         if (npcInScene != null && CurrentNPC.npcSprite != null)
         {
-            SpriteRenderer sr = npcInScene.GetComponent<SpriteRenderer>(); // getting the NPC sprite
-            if (sr != null)
-            {
-                sr.sprite = CurrentNPC.npcSprite;
-                sr.flipX = CurrentNPC.facesRight;   // face Lola
-            }
-            npcInScene.transform.position += (Vector3)CurrentNPC.confrontationOffset;
+            SpriteRenderer sr = npcInScene.GetComponent<SpriteRenderer>();
+            sr.sprite = CurrentNPC.npcSprite;
+            sr.flipX = CurrentNPC.facesRight;   // face Lola
             npcInScene.transform.localScale *= CurrentNPC.confrontationScale;
             StandOnSameGround(sr);
-            npcInScene.transform.position += Vector3.up * CurrentNPC.confrontationOffset.y;   // nudge up/down after lining up feet
+            npcInScene.transform.position += (Vector3)CurrentNPC.confrontationOffset;   // nudge after lining up feet
         }
 
         // per-character blurred background
@@ -159,6 +162,7 @@ public class GameManager : MonoBehaviour
 
         StartCoroutine(StartDialogueRoutine(runner));
     }
+
     // moves a character up/down so their feet line up with Lola's (so heights compare properly)
     public static void StandOnSameGround(SpriteRenderer sr)
     {
@@ -176,26 +180,24 @@ public class GameManager : MonoBehaviour
         if (CurrentNPC == null || runner == null) yield break;
 
         runner.onDialogueComplete.AddListener(OnDialogueComplete);
-        lastStartedNode = GetNodeFor(CurrentNPC);
-        runner.StartDialogue(lastStartedNode);
+        runner.StartDialogue(GetNodeFor(CurrentNPC));
     }
+
     private void OnDialogueComplete()
     {
-        if (CurrentNPC != null) talkedTo.Add(CurrentNPC.npcName);
-
-        // a conversation that ends with them in the "end" phase means their story is done
-        if (CurrentNPC != null && GetPhase(CurrentNPC) == NPC_Data.dialogPhase.end)
-            doneTalking.Add(CurrentNPC.npcName);
-
-        // the area's finisher is done -> that area is done
-        if (CurrentNPC != null && doneTalking.Contains(CurrentNPC.npcName))
+        if (CurrentNPC != null)
         {
-            int area = System.Array.FindIndex(AreaFinishers,
-                v => string.Equals(v, CurrentNPC.npcName, System.StringComparison.OrdinalIgnoreCase));
-            if (area >= 0)
+            talkedTo.Add(CurrentNPC.npcName);
+
+            // a conversation that ends with them in the "end" phase means their story is done
+            if (GetPhase(CurrentNPC) == NPC_Data.dialogPhase.end) doneTalking.Add(CurrentNPC.npcName);
+
+            // the area's finisher is done -> that area is done
+            if (doneTalking.Contains(CurrentNPC.npcName))
             {
-                finishedAreas.Add(SceneOrder[area]);
-                Debug.Log("Area finished: " + SceneOrder[area]);
+                int area = System.Array.FindIndex(AreaFinishers,
+                    v => string.Equals(v, CurrentNPC.npcName, System.StringComparison.OrdinalIgnoreCase));
+                if (area >= 0) finishedAreas.Add(SceneOrder[area]);
             }
         }
         EndConversation();
@@ -206,23 +208,23 @@ public class GameManager : MonoBehaviour
         hasReturnPosition = false;
 
         PlayerMovement player = FindAnyObjectByType<PlayerMovement>();
-        if (player == null) return;
+        if (player != null) MovePlayer(player, returnPosition, returnFlipX);
+    }
 
-        player.transform.position = returnPosition;
+    // puts Lola at pos, facing left if flipX, and snaps the camera straight to her
+    // (instead of sliding over from the spawn point)
+    private void MovePlayer(PlayerMovement player, Vector3 pos, bool flipX)
+    {
+        player.transform.position = pos;
         if (player.rb != null)
         {
-            player.rb.position = returnPosition;
+            player.rb.position = pos;
             player.rb.linearVelocity = Vector2.zero;
         }
-        if (player.spriteRenderer != null) player.spriteRenderer.flipX = returnFlipX;
+        if (player.spriteRenderer != null) player.spriteRenderer.flipX = flipX;
 
-        // snap the camera straight to her instead of sliding over from the spawn point
         Camera cam = Camera.main;
-        if (cam != null)
-        {
-            Vector3 camPos = cam.transform.position;
-            cam.transform.position = new Vector3(returnPosition.x, camPos.y, camPos.z);
-        }
+        if (cam != null) cam.transform.position = new Vector3(pos.x, cam.transform.position.y, cam.transform.position.z);
     }
 
     // Called by SceneExit. dir = +1 for the next area, -1 for the previous one.
@@ -233,16 +235,12 @@ public class GameManager : MonoBehaviour
         int index = System.Array.IndexOf(SceneOrder, SceneManager.GetActiveScene().name);
         int next = index + dir;
         if (index < 0 || next < 0 || next >= SceneOrder.Length) return;   // Sandbox has no left, Tower has no right
-        if (dir > 0 && !IsAreaFinished(SceneOrder[index]))
-        {
-            Debug.Log("Can't go right yet: finish " + AreaFinishers[index] + "'s story first.");
-            return;
-        }
+        if (dir > 0 && !IsAreaFinished(SceneOrder[index])) return;   // finish this area's story first
 
         changingScene = true;
         arrivingDirection = dir;
         hasReturnPosition = false;
-        SceneManager.LoadScene(SceneOrder[next]);
+        ScreenFade.LoadScene(SceneOrder[next]);   // fades to black first
     }
 
     // Puts Lola just inside the edge she walked in from (left edge if she was going right).
@@ -266,20 +264,7 @@ public class GameManager : MonoBehaviour
 
         Vector3 pos = player.transform.position;
         pos.x = x;
-        player.transform.position = pos;
-        if (player.rb != null)
-        {
-            player.rb.position = pos;
-            player.rb.linearVelocity = Vector2.zero;
-        }
-        if (player.spriteRenderer != null) player.spriteRenderer.flipX = dir < 0;
-
-        Camera cam = Camera.main;
-        if (cam != null)
-        {
-            Vector3 camPos = cam.transform.position;
-            cam.transform.position = new Vector3(x, camPos.y, camPos.z);
-        }
+        MovePlayer(player, pos, dir < 0);
     }
 
     // Map travel: only to places Lola has already been to.
@@ -291,7 +276,7 @@ public class GameManager : MonoBehaviour
         changingScene = true;
         arrivingDirection = 0;
         hasReturnPosition = false;
-        SceneManager.LoadScene(sceneName);
+        ScreenFade.LoadScene(sceneName);   // fades to black first
     }
 
     // reads a true/false yarn variable like $kevin_won (empty = true)
@@ -335,8 +320,7 @@ public class GameManager : MonoBehaviour
     [YarnCommand("unlock_map")]
     public static void UnlockMap()
     {
-        if (Instance == null) return;
-        Instance.MapUnlocked = true;
+        if (Instance != null) Instance.MapUnlocked = true;
     }
 
     public NPC_Data.dialogPhase GetPhase(NPC_Data npc)
@@ -348,7 +332,7 @@ public class GameManager : MonoBehaviour
     private string GetNodeFor(NPC_Data npc)
     {
         NPC_Data.dialogPhase phase = GetPhase(npc);
-        npc.currentPhase = phase;   // keep the Inspector in sync for debugging
+        npc.currentPhase = phase;   // shows the phase in the Inspector
         return phase == NPC_Data.dialogPhase.end && !string.IsNullOrEmpty(npc.endingNode)
             ? npc.endingNode
             : npc.startingNode;
@@ -363,7 +347,6 @@ public class GameManager : MonoBehaviour
             npcPhases[npcName] = parsed;
             if (CurrentNPC != null && string.Equals(CurrentNPC.npcName, npcName, System.StringComparison.OrdinalIgnoreCase))
                 CurrentNPC.currentPhase = parsed;
-            Debug.Log($"Phase for {npcName} set to {parsed}");
         }
         else
         {
@@ -383,7 +366,6 @@ public class GameManager : MonoBehaviour
     [YarnCommand("set_phase_for")]
     public static void SetPhaseFor(string npcName, string phase)
     {
-        if (Instance == null) return;
-        Instance.StorePhase(npcName, phase);
+        if (Instance != null) Instance.StorePhase(npcName, phase);
     }
 }
