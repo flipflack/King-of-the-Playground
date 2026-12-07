@@ -15,34 +15,22 @@ MonoBehaviour:
   npcName: Ellie
   startingNode: Ellie_Victim_Start
   endingNode: Ellie_Victim_End
-  npcSprite: {fileID: 21300000, guid: 0de044b9806d4ee99d1049b0c6cab971, type: 3}
+  npcSprite: {fileID: -6881935424565889850, guid: 19fe5b4cbbaf68f4ebc1753f2e95f55c, type: 3}
   backgroundSprite: {fileID: 8860599639000135104, guid: a7c3e9b2d4f64e1a9b8c7d6e5f4a3b21, type: 3}
   confrontationOffset: {x: 0, y: 0}
   confrontationScale: 0.247
   facesRight: 1
   startingEmotion: laughing
   emotionSprites:
-  - emotion: neutral
-    sprite: {fileID: 21300000, guid: 0de044b9806d4ee99d1049b0c6cab971, type: 3}
-    talkingSprite: {fileID: 21300000, guid: 2ffe771c699240a496caa16b3ae289b6, type: 3}
-  - emotion: happy
-    sprite: {fileID: 21300000, guid: 0de044b9806d4ee99d1049b0c6cab971, type: 3}
-    talkingSprite: {fileID: 21300000, guid: 8e3a2aa0952c4477a9cf01311fd8169a, type: 3}
-  - emotion: laughing
-    sprite: {fileID: 21300000, guid: 0de044b9806d4ee99d1049b0c6cab971, type: 3}
-    talkingSprite: {fileID: 21300000, guid: 8e3a2aa0952c4477a9cf01311fd8169a, type: 3}
-  - emotion: upset
-    sprite: {fileID: 21300000, guid: 6f8d3005f8f846348e38b8778dee2600, type: 3}
-    talkingSprite: {fileID: 21300000, guid: 89b0bf82b7fa4502bd373fdd5e2da268, type: 3}
-  - emotion: sad
-    sprite: {fileID: 21300000, guid: 6f8d3005f8f846348e38b8778dee2600, type: 3}
-    talkingSprite: {fileID: 21300000, guid: 89b0bf82b7fa4502bd373fdd5e2da268, type: 3}
   - emotion: surprised
-    sprite: {fileID: 21300000, guid: 0de044b9806d4ee99d1049b0c6cab971, type: 3}
-    talkingSprite: {fileID: 21300000, guid: 2ffe771c699240a496caa16b3ae289b6, type: 3}
+    sprite: {fileID: -6881935424565889850, guid: 19fe5b4cbbaf68f4ebc1753f2e95f55c, type: 3}
+    talkingSprite: {fileID: 0}
+  - emotion: laughing
+    sprite: {fileID: -6881935424565889850, guid: 19fe5b4cbbaf68f4ebc1753f2e95f55c, type: 3}
+    talkingSprite: {fileID: 0}
   - emotion: confused
-    sprite: {fileID: 21300000, guid: 0de044b9806d4ee99d1049b0c6cab971, type: 3}
-    talkingSprite: {fileID: 21300000, guid: 2ffe771c699240a496caa16b3ae289b6, type: 3}
+    sprite: {fileID: -6881935424565889850, guid: 19fe5b4cbbaf68f4ebc1753f2e95f55c, type: 3}
+    talkingSprite: {fileID: 0}
   doneLines:
   - "Me and Sammy are having a plushie tea party!"
   - "Thanks for fixing them!"

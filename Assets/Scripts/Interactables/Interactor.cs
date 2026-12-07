@@ -14,20 +14,15 @@ public class Interactor : MonoBehaviour
 
     [SerializeField] private GameObject interactPrompt;
     private IInteractable currentInteractable;
-    private PlayerMovement player;
 
     // Update is called once per frame
     void Start()
     {
-        player = GetComponentInParent<PlayerMovement>();
         if (interactPrompt != null)
             interactPrompt.SetActive(false);
     }
     void Update()
     {
-
-        // no talking while the map is open (the map turns off canMove)
-        if (player != null && !player.canMove) return;
 
         if(Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && currentInteractable != null)
         {

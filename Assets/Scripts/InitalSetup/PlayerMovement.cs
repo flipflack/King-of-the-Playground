@@ -1,3 +1,4 @@
+using NUnit.Framework.Interfaces;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,7 +7,6 @@ public class PlayerMovement : MonoBehaviour
     public Rigidbody2D rb;
     public float moveSpeed = 5f;
     public SpriteRenderer spriteRenderer;
-    public Animator animator;
 
     public bool canMove = true;   // turned off while the map is open
 
@@ -16,9 +16,6 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         rb.linearVelocity = canMove ? movementInput.normalized * moveSpeed : Vector2.zero;
-
-        if (animator == null) animator = GetComponent<Animator>();
-        if (animator != null) animator.SetBool("isWalking", rb.linearVelocity.sqrMagnitude > 0.01f);
     }
     public void Move(InputAction.CallbackContext context)
     {

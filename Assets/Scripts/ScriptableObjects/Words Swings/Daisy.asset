@@ -15,7 +15,7 @@ MonoBehaviour:
   npcName: Daisy
   startingNode: Daisy_Victim_Start
   endingNode: Daisy_Victim_End
-  npcSprite: {fileID: 21300000, guid: 74ba247bb05a4a5f86f9eecb319a1dcf, type: 3}
+  npcSprite: {fileID: 8211628435803740865, guid: 1859c6ad737e1fa408b00bd57f55016e, type: 3}
   backgroundSprite: {fileID: -3301578399947588404, guid: d4c02a291417156418ab71b40f8cf802, type: 3}
   confrontationOffset: {x: 0, y: 0}
   confrontationScale: 0.247
@@ -25,24 +25,15 @@ MonoBehaviour:
   afterOnlyIf: $kevin_won
   startingEmotion: smiling
   emotionSprites:
-  - emotion: neutral
-    sprite: {fileID: 21300000, guid: 74ba247bb05a4a5f86f9eecb319a1dcf, type: 3}
-    talkingSprite: {fileID: 21300000, guid: 05252e4d217e45d68fe53caaaf1a0ddb, type: 3}
   - emotion: smiling
-    sprite: {fileID: 21300000, guid: c80d298a28384b158d45aea98f4bbeb8, type: 3}
-    talkingSprite: {fileID: 21300000, guid: 2bb01febdd9a4cf7bcdfbb6e2ce9fe7d, type: 3}
-  - emotion: happy
-    sprite: {fileID: 21300000, guid: c80d298a28384b158d45aea98f4bbeb8, type: 3}
-    talkingSprite: {fileID: 21300000, guid: 2bb01febdd9a4cf7bcdfbb6e2ce9fe7d, type: 3}
+    sprite: {fileID: 8211628435803740865, guid: 1859c6ad737e1fa408b00bd57f55016e, type: 3}
+    talkingSprite: {fileID: 0}
   - emotion: excited
-    sprite: {fileID: 21300000, guid: c80d298a28384b158d45aea98f4bbeb8, type: 3}
-    talkingSprite: {fileID: 21300000, guid: 2bb01febdd9a4cf7bcdfbb6e2ce9fe7d, type: 3}
+    sprite: {fileID: 8211628435803740865, guid: 1859c6ad737e1fa408b00bd57f55016e, type: 3}
+    talkingSprite: {fileID: 0}
   - emotion: annoyed
-    sprite: {fileID: 21300000, guid: 74ba247bb05a4a5f86f9eecb319a1dcf, type: 3}
-    talkingSprite: {fileID: 21300000, guid: 92b3cd035bd042b6b6f69da5acd97e75, type: 3}
-  - emotion: disgust
-    sprite: {fileID: 21300000, guid: 90a1493e9469467dbf85c87843a1afd9, type: 3}
-    talkingSprite: {fileID: 21300000, guid: 90a1493e9469467dbf85c87843a1afd9, type: 3}
+    sprite: {fileID: 8211628435803740865, guid: 1859c6ad737e1fa408b00bd57f55016e, type: 3}
+    talkingSprite: {fileID: 0}
   doneLines:
   - "That was splendid!"
   - "Kevin is being less mean now. It's very distinguished."
