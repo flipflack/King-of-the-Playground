@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b738fedce6b9d0f4b9ddf2563aa528eb, type: 3}
+  m_Name: Diana_Daniel_Viviana
+  m_EditorClassIdentifier: Assembly-CSharp::NPC_Data
+  npcName: Tower Guards
+  yarnName: Daniel
+  alsoInScene:
+  - {fileID: 11400000, guid: 4bf999afca50f8a4cbf67937e1346db9, type: 2}
+  - {fileID: 11400000, guid: 105bcee7b94e912479aa455c922e8ea9, type: 2}
+  startingNode: Bully_Interaction_Tower_Start
+  endingNode: 
+  npcSprite: {fileID: 7044135991845802920, guid: 462dd64c6ebc78a4c9293e3f607283b7, type: 3}
+  backgroundSprite: {fileID: 21300000, guid: e84295ad51d74a75b5c14353a1f8f9b2, type: 3}
+  confrontationOffset: {x: -0.8, y: 0}
+  confrontationScale: 0.247
+  facesRight: 0
+  talkedSprite: {fileID: 0}
+  afterSprite: {fileID: 0}
+  hideWhenDone: {fileID: 0}
+  afterOnlyIf: 
+  startingEmotion: neutral
+  endingEmotion: 
+  emotionSprites:
+  - emotion: neutral
+    sprite: {fileID: 7044135991845802920, guid: 462dd64c6ebc78a4c9293e3f607283b7, type: 3}
+    talkingSprite: {fileID: 5465744590370483634, guid: aeab9bb0afe57bd4596535bf73710ee9, type: 3}
+  - emotion: angry
+    sprite: {fileID: 8043306686613839747, guid: 3d6e38b681651d3419d4cb44151187a4, type: 3}
+    talkingSprite: {fileID: 3787171127388603495, guid: f996a3e4db63aa54cb8d58ab21567860, type: 3}
+  - emotion: annoyed
+    sprite: {fileID: 8043306686613839747, guid: 3d6e38b681651d3419d4cb44151187a4, type: 3}
+    talkingSprite: {fileID: 3787171127388603495, guid: f996a3e4db63aa54cb8d58ab21567860, type: 3}
+  - emotion: taunt
+    sprite: {fileID: 7044135991845802920, guid: 462dd64c6ebc78a4c9293e3f607283b7, type: 3}
+    talkingSprite: {fileID: 232536780407969252, guid: dd47bcc85ec8e7e4bbd8e1466ed0502a, type: 3}
+  - emotion: smug
+    sprite: {fileID: 7044135991845802920, guid: 462dd64c6ebc78a4c9293e3f607283b7, type: 3}
+    talkingSprite: {fileID: 232536780407969252, guid: dd47bcc85ec8e7e4bbd8e1466ed0502a, type: 3}
+  - emotion: egotistical
+    sprite: {fileID: 7044135991845802920, guid: 462dd64c6ebc78a4c9293e3f607283b7, type: 3}
+    talkingSprite: {fileID: 232536780407969252, guid: dd47bcc85ec8e7e4bbd8e1466ed0502a, type: 3}
+  - emotion: shocked
+    sprite: {fileID: 8043306686613839747, guid: 3d6e38b681651d3419d4cb44151187a4, type: 3}
+    talkingSprite: {fileID: 3787171127388603495, guid: f996a3e4db63aa54cb8d58ab21567860, type: 3}
+  doneLines:
+  - "James is waiting for you."
+  mustTalkToFirst: {fileID: 0}
+  notYetLines: []
+  waitingLines: []
+  currentPhase: 0
