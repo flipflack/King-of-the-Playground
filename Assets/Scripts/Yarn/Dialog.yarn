@@ -7,6 +7,7 @@
 <<declare $asked_evan_daniel = false>>
 <<declare $asked_evan_lunchbox = false>>
 <<declare $asked_evan_james = false>>
+<<declare $viviana_won = false>>
 <<declare $kevin_won = false>>
 <<declare $kevin_done = false>>
 <<declare $diana_won = false>>
@@ -72,6 +73,7 @@ title: Viviana_Bully_MidPoint
 
 title: Viviana_Bully_End
 ---
+<<set $viviana_won to $minigame_won>>
 <<set_phase "end">>
 <<set_phase_for "Grace" "end">>
 Viviana : Ugh fine you’re not fun.
@@ -167,25 +169,25 @@ Lola : Wow, it's so cool! Thank you
 title: Daisy_Victim_Start
 ---
 Lola : Oh hello! Is that Harry Potter?
-Daisy : Yes I love this book. Hermione is my favorite! She’s smart like me.
+Daisy : Yes I love this book. Hermione is my favorite! She’s smart like me. #emotion:happy
 Lola : I watched the movie. I liked that they had magic. 
 Lola: Have you read the Magic Tree House books, those are my favorite.
-Daisy : Oh My Gosh, I love that series, it's splendid! 
-Daisy : You would love the Harry Potter books then! Trust me they’re so much better than the movies.
+Daisy : Oh My Gosh, I love that series, it's splendid! #emotion:happy
+Daisy : You would love the Harry Potter books then! Trust me they’re so much better than the movies. #emotion:smiling
 Lola : I tried but I don’t think I’m that good at reading yet. 
-Daisy: Why don’t you sit next to me and we can read it together!
-Daisy: Just tell me if there’s words you don’t know. 
+Daisy: Why don’t you sit next to me and we can read it together! #emotion:smiling
+Daisy: Just tell me if there’s words you don’t know. #emotion:neutral
 *You sit next Daisy, you notice a boy on the swing would keep staring towards your area, but you notice its not directly to you, but rather to Daisy*
 Lola: Um I think that boy is staring at us.
-Daisy : Don’t mind him.. 
+Daisy : Don’t mind him.. #emotion:annoyed
 Lola : Why? Who is that?
-Daisy : That's Kevin, we’re in the same class.
-Daisy : He’s always glancing at me in class.
-Daisy : I don’t understand him, really, and he never says anything nice to me either!
+Daisy : That's Kevin, we’re in the same class. #emotion:neutral
+Daisy : He’s always glancing at me in class. #emotion:annoyed
+Daisy : I don’t understand him, really, and he never says anything nice to me either! #emotion:annoyed
 Lola : Oh.. What does he say to you?
-Daisy : He says I'm terrible at writing! Mrs. Hampton literally tells me I’m the best writer in the class, like is he making stuff up? I don’t get it!
+Daisy : He says I'm terrible at writing! Mrs. Hampton literally tells me I’m the best writer in the class, like is he making stuff up? I don’t get it! #emotion:annoyed
 Lola : He's just mean, don’t listen to him.
-Daisy : Ugh, it annoys me so much..
+Daisy : Ugh, it annoys me so much.. #emotion:disgust
 <<jump Daisy_Victim_Questions>> 
 ===
 
@@ -193,17 +195,17 @@ title: Daisy_Victim_Questions
 ---
 -> Lola : What part of the book is your favorite? <<if not $asked_daisy_book>>
     <<set $asked_daisy_book to true>>
-    Daisy : When Hermione saves Harry and Ron from the Devil’s Snare! 
-    Daisy : They would’ve been so dead if it weren’t for her smart thinking. 
+    Daisy : When Hermione saves Harry and Ron from the Devil’s Snare! #emotion:happy
+    Daisy : They would’ve been so dead if it weren’t for her smart thinking. #emotion:happy
     Lola : Yeah I remember watching that part, it was satisfying.
-    Daisy : Right! She’s always helping get out of trouble.
+    Daisy : Right! She’s always helping get out of trouble. #emotion:smiling
     <<jump Daisy_Victim_Questions>> 
 -> Lola : Do you want me to talk to Kevin?
-    Daisy : Sure? I mean if you want yeah
-    Daisy : I want to know why he's treating me this way
-    Daisy : But I don’t know if I could ask
+    Daisy : Sure? I mean if you want yeah #emotion:neutral
+    Daisy : I want to know why he's treating me this way #emotion:annoyed
+    Daisy : But I don’t know if I could ask #emotion:neutral
     Lola : Okay. I'll ask.
-    Daisy : Thanks, Lola!
+    Daisy : Thanks, Lola! #emotion:happy
 ===
 
 title: Daisy_Victim_End
@@ -220,51 +222,51 @@ title: Daisy_Victim_End_Won
 *You and Kevin walk towards Lola, she looks up from reading her book*
 Lola : Hey Daisy, Kevin has something for you
 *Daisy glances at you, then glances at Kevin*
-Kevin : Uh… hey..
-Daisy : Hi.. Kevin..?
+Kevin : Uh… hey.. #emotion:embarrassed
+Daisy : Hi.. Kevin..? #emotion:neutral
 *He holds out his paper and hands it towards Daisy, his face flushed red*
-Daisy : “You are splendid!”
-Daisy : Aw! Thank you Kevin!
-Kevin : Sorry for being mean to you
-Daisy : It's okay
-Daisy : Sorry, I told Lola you weren’t a nice person
-Kevin : It's okay
-Daisy : Do you want to read Harry Potter with me?
-Kevin : Oh.. I think its okay, too many big words
-Daisy : That's ok! I can read it to you
-Kevin : Okay..
+Daisy : “You are splendid!” #emotion:happy
+Daisy : Aw! Thank you Kevin! #emotion:happy
+Kevin : Sorry for being mean to you #emotion:sorry
+Daisy : It's okay #emotion:smiling
+Daisy : Sorry, I told Lola you weren’t a nice person #emotion:neutral
+Kevin : It's okay #emotion:embarrassed
+Daisy : Do you want to read Harry Potter with me? #emotion:happy
+Kevin : Oh.. I think its okay, too many big words #emotion:avoidant
+Daisy : That's ok! I can read it to you #emotion:smiling
+Kevin : Okay.. #emotion:embarrassed
 *Kevin sits next to Daisy. Daisy reads aloud towards Kevin*
 ===
 
 title: Daisy_Victim_End_Lost
 ---
-Daisy: Oh hey how’d that go? Isn’t he just unbearable?
+Daisy: Oh hey how’d that go? Isn’t he just unbearable? #emotion:annoyed
 Lola: I think he likes you.
-Daisy: Haha yeah right. Kevin? Ew. 
+Daisy: Haha yeah right. Kevin? Ew. #emotion:disgust
 ===
 
 title: Kevin_Bully_Start
 ---
 *Kevin notices you approaching him by the swing, he scrambles to open his book and stares at it as you come his way*
-Kevin : *Ahem*
+Kevin : *Ahem* #emotion:avoidant
 Lola: Hey what are you doing? Why are you staring at Daisy?
-Kevin : What no it not! I’m just sitting.
-Kevin : She's right in front of me anyway. I have nothing else to do.
+Kevin : What no it not! I’m just sitting. #emotion:shocked
+Kevin : She's right in front of me anyway. I have nothing else to do. #emotion:avoidant
 Lola : But like why are you looking at her?
-Kevin : Uhmm.
-Kevin : I don’t know?
-Kevin : She's right in front of me like I said..
+Kevin : Uhmm. #emotion:avoidant
+Kevin : I don’t know? #emotion:neutral
+Kevin : She's right in front of me like I said.. #emotion:annoyed
 Lola : You can move, you know..
-Kevin : umm..
-Kevin : mm
-Kevin : Did Daisy say anything about me? You guys were talking about me right?
+Kevin : umm.. #emotion:embarrassed
+Kevin : mm #emotion:embarrassed
+Kevin : Did Daisy say anything about me? You guys were talking about me right? #emotion:neutral
 Lola : Kevin.. I don’t know.. 
-Kevin : How do you know my name? It was Daisy who told you right? I knew she was talking about me.
+Kevin : How do you know my name? It was Daisy who told you right? I knew she was talking about me. #emotion:shocked
 Lola : Yeah she told me your name, I’m Lola.
-Kevin : Oh okay
-Kevin : uhhmm
-Kevin : I'm just sitting here reading my book. 
-Kevin : Yup I am just reading. Reading so much… not doing anything else.
+Kevin : Oh okay #emotion:neutral
+Kevin : uhhmm #emotion:avoidant
+Kevin : I'm just sitting here reading my book. #emotion:neutral
+Kevin : Yup I am just reading. Reading so much… not doing anything else. #emotion:avoidant
 <<jump Kevin_Bully_Questions>> 
 ===
 
@@ -272,42 +274,42 @@ title: Kevin_Bully_Questions
 ---
 -> Lola : So what were you reading? <<if not $asked_kevin_writing>>
     <<set $asked_kevin_writing to true>>
-    Kevin : A story…
-    Kevin : Pete the Cat.
+    Kevin : A story… #emotion:avoidant
+    Kevin : Pete the Cat. #emotion:neutral
     Lola : Aw cute.
-    Kevin : What! Not cute, it's a book and it’s not kiddy for my age!
-    Kevin : Everyone is already at a reading level of J, I’m not, but reading those older kid books is so annoying, what's with all the words?
+    Kevin : What! Not cute, it's a book and it’s not kiddy for my age! #emotion:annoyed
+    Kevin : Everyone is already at a reading level of J, I’m not, but reading those older kid books is so annoying, what's with all the words? #emotion:annoyed
     Lola : Yeah big words are hard. I’m not that good too. 
     Lola: Can I try to help you? Daisy was helping me read Harry Potter with her.
-    Kevin: D-daisy? Of course she would help you. She's nice to everyone.
+    Kevin: D-daisy? Of course she would help you. She's nice to everyone. #emotion:embarrassed
     Lola: You know I’m sure Daisy could help you too.
-    Kevin: No way! That’s too embarrassing. You help me.
+    Kevin: No way! That’s too embarrassing. You help me. #emotion:embarrassed
     <<set $minigame_won to false>>
     <<start_minigame MinigameManager "word">>
 -> Lola : Do you know James?
-    Kevin : Yeah we’re friends. He helps me all the time.
+    Kevin : Yeah we’re friends. He helps me all the time. #emotion:happy
     Lola : Really how?
-    Kevin : He said if you’re mean you get attention. 
-    Kevin : He does it all the time so his parents have to pay attention to him.
+    Kevin : He said if you’re mean you get attention. #emotion:neutral
+    Kevin : He does it all the time so his parents have to pay attention to him. #emotion:neutral
     Lola: Oh. Um, does that work?
-    Kevin: Yeah if I’m mean enough Daisy talks to me. 
+    Kevin: Yeah if I’m mean enough Daisy talks to me. #emotion:happy
     Lola: You know she would talk to you more if you’re nice. 
     Lola: She was talking to me about her book. Maybe you can ask her about it too.
-    Kevin: No I’m not good at reading.
+    Kevin: No I’m not good at reading. #emotion:avoidant
     Lola: You know I’m sure Daisy could help you.
-    Kevin: No way! That’s too embarrassing. You help me. Then maybe I’ll ask her. 
+    Kevin: No way! That’s too embarrassing. You help me. Then maybe I’ll ask her. #emotion:embarrassed
     <<set $minigame_won to false>>
     <<start_minigame MinigameManager "word">>
 -> Lola : Why are you mean to Daisy? 
-    Kevin: Cause being mean gets attention duh?
+    Kevin: Cause being mean gets attention duh? #emotion:annoyed
     Lola: Huh? Who told you that?
-    Kevin: James did. He said if you’re mean you get attention. 
-    Kevin : He does it all the time so his parents have to pay attention to him.
+    Kevin: James did. He said if you’re mean you get attention. #emotion:neutral
+    Kevin : He does it all the time so his parents have to pay attention to him. #emotion:neutral
     Lola: Oh. Well I don’t think it’s working on Daisy. She doesn’t like you.
-    Kevin: What! Did she say that to you? 
-    Kevin: I mean I don’t care. It’s not like I like-like her or anything. 
+    Kevin: What! Did she say that to you? #emotion:shocked
+    Kevin: I mean I don’t care. It’s not like I like-like her or anything. #emotion:embarrassed
     Lola: Sure you don't. You know she loves reading. Maybe you could write her something to get her attention?
-    Kevin: Fine but you have to help me write it.
+    Kevin: Fine but you have to help me write it. #emotion:annoyed
     <<set $minigame_won to false>>
     <<start_minigame MinigameManager "word">>
 <<jump Kevin_Bully_Midpoint>>
@@ -324,9 +326,9 @@ title: Kevin_Bully_Midpoint
 
 title: Kevin_Bully_Midpoint_Won
 ---
-Kevin: Did that word just make sense! How did you do that?
-Kevin: That was so cool.
-Kevin: Again! Again!
+Kevin: Did that word just make sense! How did you do that? #emotion:shocked
+Kevin: That was so cool. #emotion:happy
+Kevin: Again! Again! #emotion:happy
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "word2">>
 <<jump Kevin_Bully_End>>
@@ -334,12 +336,12 @@ Kevin: Again! Again!
 
 title: Kevin_Bully_Midpoint_Lost
 ---
-Kevin : Uhhhhhhhmm..
+Kevin : Uhhhhhhhmm.. #emotion:neutral
 Kevin : A... C... T...
 Kevin : Taac?
-Kevin : This game is broken!
-Kevin : The letters are wrong!
-Kevin: I can’t do it. Daisy is never going to like me.
+Kevin : This game is broken! #emotion:annoyed
+Kevin : The letters are wrong! #emotion:annoyed
+Kevin: I can’t do it. Daisy is never going to like me. #emotion:avoidant
 Lola : They're just mixed up.
 Lola : Try the first letter again.
 <<set $minigame_won to false>>
@@ -364,33 +366,33 @@ title: Kevin_Bully_End
 
 title: Kevin_Bully_End_Won
 ---
-Kevin : WOAH! 
-Kevin : I DID IT! 
-Kevin : I READ IT!
+Kevin : WOAH! #emotion:shocked
+Kevin : I DID IT! #emotion:happy
+Kevin : I READ IT! #emotion:happy
 Lola : You did! 
-Kevin : Wait! I’m the best..
+Kevin : Wait! I’m the best.. #emotion:happy
 Lola : You should write something for Daisy.
-Kevin : Like what?
+Kevin : Like what? #emotion:neutral
 Lola : What do you like about her?
-Kevin : She has a big book.
-Kevin : She says "splendid."
+Kevin : She has a big book. #emotion:embarrassed
+Kevin : She says "splendid." #emotion:embarrassed
 Lola : Write that.
 *Kevin writes slowly. He holds up the paper.*
-Kevin : "You are splindit."
+Kevin : "You are splindit." #emotion:happy
 Lola : Almost. It's "You are  s p l e n d i d “
-Kevin : Oh.
+Kevin : Oh. #emotion:neutral
 Lola : It’s okay almost there.
-Kevin : Will you give it to her?
+Kevin : Will you give it to her? #emotion:embarrassed
 Lola: You should give it to her.
-Kevin : Ummm. I'm nervous.
+Kevin : Ummm. I'm nervous. #emotion:embarrassed
 Lola : I'll walk with you.
 ===
 
 title: Kevin_Bully_End_Lost
 ---
-Kevin: This is stupid. What’s the point?
-Kevin: Being mean works you don’t know stupid.
-Kevin: James was right, be nice gets you nowhere. 
+Kevin: This is stupid. What’s the point? #emotion:annoyed
+Kevin: Being mean works you don’t know stupid. #emotion:annoyed
+Kevin: James was right, be nice gets you nowhere. #emotion:avoidant
 ===
 
 title: Andy_Victim_Start
@@ -552,18 +554,18 @@ Diana: Just leave me alone. I’ll never be smart.
 title: Evan_Victim_Start
 ---
 Lola : Are you okay?
-Evan: owwww
+Evan: owwww #emotion:hurt
 Lola: Did you just fall off the top of that?
 Evan: owwwwwwww
-Evan: He pushed me
+Evan: He pushed me #emotion:sad
 Lola: HUH? Why would he do that
-Evan: He took my lunch box and I tried to get it back owwwww
+Evan: He took my lunch box and I tried to get it back owwwww #emotion:hurt
 Lola: Um what’s your name?
-Evan: I’m Evan or Wheezie. But please don’t call me that.
+Evan: I’m Evan or Wheezie. But please don’t call me that. #emotion:neutral
 Lola: Who calls you Wheezie? 
-Evan: Most of the school, James started it when I couldn’t stop wheezing after the pacer test.
+Evan: Most of the school, James started it when I couldn’t stop wheezing after the pacer test. #emotion:sad
 Lola: Oh sorry Evan…
-Evan: It’s ok, thanks. 
+Evan: It’s ok, thanks. #emotion:neutral
 <<jump Evan_Victim_Questions>>
 ===
 
@@ -571,20 +573,20 @@ title: Evan_Victim_Questions
 ---
 -> Ask about Daniel <<if not $asked_evan_daniel>>
     <<set $asked_evan_daniel to true>>
-    Evan: Oh I forgot you’re new here. Daniel is just another jerk. He finds it funny to steal things because he can.
+    Evan: Oh I forgot you’re new here. Daniel is just another jerk. He finds it funny to steal things because he can. #emotion:mad
     Evan: He’s always giving our stuff to James. Other jerks do it too but Daniel steals the most.
-    Evan: That's why he and James are best friends. Two jerks in a jerky sandwich.
+    Evan: That's why he and James are best friends. Two jerks in a jerky sandwich. #emotion:happy
     <<if $asked_evan_daniel and $asked_evan_lunchbox and $asked_evan_james>>
         <<stop>>
     <<endif>>
     <<jump Evan_Victim_Questions>>
 -> Ask about lunch box <<if not $asked_evan_lunchbox>>
     <<set $asked_evan_lunchbox to true>>
-    Evan: It’s my limited edition Ninja Turtles lunch box. Dad said it was the last one left and I couldn’t lose it this time.
+    Evan: It’s my limited edition Ninja Turtles lunch box. Dad said it was the last one left and I couldn’t lose it this time. #emotion:happy
     Lola: This time? How many times have you lost your lunch box?
-    Evan: Well I had Spiderman, then Transformers, then Scooby Doo.
+    Evan: Well I had Spiderman, then Transformers, then Scooby Doo. #emotion:sad
     Lola: What happened to them?
-    Evan: Daniel, Kevin, and Viviana. I guess Daniel wanted an extra point….
+    Evan: Daniel, Kevin, and Viviana. I guess Daniel wanted an extra point…. #emotion:mad
     <<if $asked_evan_daniel and $asked_evan_lunchbox and $asked_evan_james>>
         <<stop>>
     <<endif>>
@@ -592,9 +594,9 @@ title: Evan_Victim_Questions
 -> Ask about James <<if not $asked_evan_james>>
     <<set $asked_evan_james to true>>
     Lola: Is James mean to everyone? He stole my bunny in school today.
-    Evan: Yeah he’s the biggest jerk. Was your bunny a limited edition item too? My lunch box was.
+    Evan: Yeah he’s the biggest jerk. Was your bunny a limited edition item too? My lunch box was. #emotion:mad
     Lola: It was from my mom. From before she was gone.
-    Evan: Oh sorry. Then you have to get it back! Talk to Daniel, he’s mean but he will get you closer to James.
+    Evan: Oh sorry. Then you have to get it back! Talk to Daniel, he’s mean but he will get you closer to James. #emotion:sad
     <<if $asked_evan_daniel and $asked_evan_lunchbox and $asked_evan_james>>
         <<stop>>
     <<endif>>
@@ -612,7 +614,7 @@ title: Evan_Victim_End
 
 title: Evan_Victim_End_Won
 ---
-Evan: No way! You got my lunch box back! How?
+Evan: No way! You got my lunch box back! How? #emotion:happy
 Lola: Easy, I beat Daniel in an arm wrestle.
 Evan: An arm wrestle?? Woah you must be crazy strong. 
 Evan: I bet you could beat up James too. 
@@ -622,9 +624,9 @@ Lola: Thanks Evan.
 title: Evan_Victim_End_Lost
 ---
 Lola: Sorry Evan I couldn’t get your lunch box back. 
-Evan: It’s okay I’ll just ask my dad for a new one.
-Evan: I heard there's a new Pokemon one I really wanted anyways.
-Evan: Thanks for trying I guess. 
+Evan: It’s okay I’ll just ask my dad for a new one. #emotion:sad
+Evan: I heard there's a new Pokemon one I really wanted anyways. #emotion:happy
+Evan: Thanks for trying I guess. #emotion:neutral
 ===
 
 title: Daniel_Bully_Start
@@ -728,14 +730,14 @@ title: Ellie_Victim_Start
 ---
 *Plushies sit on the roundabout, teapots sit in front, Ellie pushes the roundabout and hums a familiar tune*
 Lola : Is that a tea party?
-Ellie : Oh my gosh, hello! Wanna join my tea party?
-Ellie : Do you have a plushie with you? 
-Ellie : Wanna be friends??
+Ellie : Oh my gosh, hello! Wanna join my tea party? #emotion:happy
+Ellie : Do you have a plushie with you? #emotion:happy
+Ellie : Wanna be friends?? #emotion:happy
 Lola : Yeah.. I had a plushie, but James stole him from me..
-Ellie : ?!!
-Ellie : That's okay! Do you still want to join my tea party?
+Ellie : ?!! #emotion:neutral
+Ellie : That's okay! Do you still want to join my tea party? #emotion:happy
 Lola : Oh sure what part are you on?
-Ellie: Lady Sprinkles is having her royal tea party with all of the other princesses but now her knight is here! Here, that’s you!
+Ellie: Lady Sprinkles is having her royal tea party with all of the other princesses but now her knight is here! Here, that’s you! #emotion:happy
 *Lola picks up the mouse plushie that Ellie hands her*
 Mouse Knight: Hello my queen! I have returned.
 Lady Sprinkles: Ah my knight! Have you brought back the pastries I requested?
@@ -746,11 +748,11 @@ Princess Bear: That’s too bad! Because me and the knight are in love!
 Mouse Knight: It’s true! I’m sorry my queen!
 Lady Sprinkles: How dare you betray me! You are not my loyal knight anymore! Leave, both of you!
 *Mouse Knight and Princess Bear are thrown off of the roundabout*
-Ellie: Hahaha! That was so silly. You’re more fun to play with than Sammy.
+Ellie: Hahaha! That was so silly. You’re more fun to play with than Sammy. #emotion:happy
 Lola: Who’s Sammy?
-Ellie: I don’t know some girl. I gave her my tiger plushie. That one was old and didn’t fit my tea party anyways.
-Ellie: She seemed upset or whatever I don’t know. But she was running the tea party.
-Ellie: You made it fun again. Mouse Knight would totally be in love with Princess Bear. 
+Ellie: I don’t know some girl. I gave her my tiger plushie. That one was old and didn’t fit my tea party anyways. #emotion:neutral
+Ellie: She seemed upset or whatever I don’t know. But she was running the tea party. #emotion:upset
+Ellie: You made it fun again. Mouse Knight would totally be in love with Princess Bear. #emotion:happy
 *Ellie goes back to playing in her tea party*
 ===
 
@@ -764,21 +766,21 @@ title: Sammy_Bully_Start
 *You go up to Sammy, she's trying her best to use the kiddie needles to fix the tiger plushie, but fails with every attempt, you watch Sammy as she goes through the motions before approaching her*
 Lola : Hi! Do you want me to help you with that? My dad told me how to sew.
 *Sammy gives you a questionable confused look, then one that reveals a hint of guilt*
-Sammy : I need to fix this myself! I broke it! It’s almo- Ugh!!
+Sammy : I need to fix this myself! I broke it! It’s almo- Ugh!! #emotion:sad
 Lola : I, The Mouse Knight!! Shall fix this plushie for you!
 Lola : Huzzah!~
 Lola : I, The Mouse Knight, have seen many plushies in need of help. It is my duty to fix these plushies!
-Sammy : Um..
-Sammy : I don’t think a Mouse Knight would say “Huzzah”..
+Sammy : Um.. #emotion:neutral
+Sammy : I don’t think a Mouse Knight would say “Huzzah”.. #emotion:neutral
 *A quiet chuckle leaves Sammy, but you see her face going back into guilt*  
-Sammy : Ugh.. If I don’t fix this plushie James is going to be so mad.
+Sammy : Ugh.. If I don’t fix this plushie James is going to be so mad. #emotion:sad
 Lola: James? Does he want your plushie too? 
-Sammy: Oh um forget I said anything. It’s nothing. 
+Sammy: Oh um forget I said anything. It’s nothing. #emotion:neutral
 Lola : Can I try fixing it for you?
-Sammy : No! If I can’t even fix a plushie myself I suck.
+Sammy : No! If I can’t even fix a plushie myself I suck. #emotion:sad
 Lola : My dad says you never suck! You’re just learning. 
 Lola: I can show you. I’m good at sewing now. 
-Sammy : Mm. ok… thank you…
+Sammy : Mm. ok… thank you… #emotion:smile
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing">>
 <<jump Sammy_Bully_Midpoint>>
@@ -795,9 +797,9 @@ title: Sammy_Bully_Midpoint
 
 title: Sammy_Bully_Midpoint_Won
 ---
-Sammy : Woah it’s fixed. 
+Sammy : Woah it’s fixed. #emotion:happy
 Lola : Yeah it was easy just in, out and across!
-Sammy : Um.. Can you help me sew the arm back too?
+Sammy : Um.. Can you help me sew the arm back too? #emotion:neutral
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing2">>
 <<jump Sammy_Bully_End>>
@@ -805,9 +807,9 @@ Sammy : Um.. Can you help me sew the arm back too?
 
 title: Sammy_Bully_Midpoint_Lost
 ---
-Sammy: There’s no point! We can’t fix it!
-Sammy: He’s going to be so mad. 
-Sammy: …maybe I can ask Ellie for another plushie… ugh no she wouldn’t…
+Sammy: There’s no point! We can’t fix it! #emotion:sad
+Sammy: He’s going to be so mad. #emotion:sad
+Sammy: …maybe I can ask Ellie for another plushie… ugh no she wouldn’t… #emotion:neutral
 Lola: Hold on I almost got it just let me try again! 
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing">>
@@ -831,45 +833,45 @@ title: Sammy_Bully_End
 
 title: Sammy_Bully_End_Won
 ---
-Sammy: Oh my gosh thank you! Thank you! 
+Sammy: Oh my gosh thank you! Thank you! #emotion:happy
 Lola: Because I fixed it you have to answer a question now
 -> Lola: Why does James want the plushie?
-    Sammy: He said I had to give him two things…it was a dumb deal 
-    Sammy: He took my Cloudy from me and wouldn’t give it back. He said if I wanted it I had to prove I wasn’t a baby anymore.
-    Sammy: He told me to steal but maybe I am just a baby. I couldn’t do it, Ellie had to give me a plushie.
-    Sammy: I really do suck. 
+    Sammy: He said I had to give him two things…it was a dumb deal #emotion:sad
+    Sammy: He took my Cloudy from me and wouldn’t give it back. He said if I wanted it I had to prove I wasn’t a baby anymore. #emotion:sad
+    Sammy: He told me to steal but maybe I am just a baby. I couldn’t do it, Ellie had to give me a plushie. #emotion:sad
+    Sammy: I really do suck. #emotion:sad
     -> Comfort Sammy
         Lola: I think you’re really brave! He took my plushie too and said I was a baby.
         Lola: Does it matter that you didn’t steal it? You still got a plushie that counts!
-        Sammy: I stole the first one…. I took Isabelle’s keychain
-        Sammy: She was so upset and Ms. Mallory had everyone look for it in the classroom.
-        Sammy: I felt so bad. She was crying and everything.
-        Sammy: I put it back on her desk after recess. I found this hairclip in the stairs instead.
-        Sammy: But thanks Lola. At least I have Tiger now too.
+        Sammy: I stole the first one…. I took Isabelle’s keychain #emotion:sad
+        Sammy: She was so upset and Ms. Mallory had everyone look for it in the classroom. #emotion:sad
+        Sammy: I felt so bad. She was crying and everything. #emotion:sad
+        Sammy: I put it back on her desk after recess. I found this hairclip in the stairs instead. #emotion:neutral
+        Sammy: But thanks Lola. At least I have Tiger now too. #emotion:smile
     -> Ask why James steals things
         Lola: He stole my plushie too! Does he take everyone’s things? Why? That’s so unfair.
-        Sammy: He didn’t always. I used to live next to him. 
-        Sammy: His siblings would take everything from him when we played together. He was the baby and got a lot of stuff from his parents.
-        Sammy: But I think there’s a new baby now. He doesn’t get anything anymore.
+        Sammy: He didn’t always. I used to live next to him. #emotion:neutral
+        Sammy: His siblings would take everything from him when we played together. He was the baby and got a lot of stuff from his parents. #emotion:neutral
+        Sammy: But I think there’s a new baby now. He doesn’t get anything anymore. #emotion:sad
 -> Lola: How did the plushie break?
-    Sammy: I was trying to put the tiger in my bag but it got stuck on the zipper and ripped.
-    Sammy: My mom gave me this kit for just in case but I forgot how to use it. 
-    Sammy: Nothing has been going good today! I just want to go home. 
+    Sammy: I was trying to put the tiger in my bag but it got stuck on the zipper and ripped. #emotion:sad
+    Sammy: My mom gave me this kit for just in case but I forgot how to use it. #emotion:neutral
+    Sammy: Nothing has been going good today! I just want to go home. #emotion:sad
     -> Comfort Sammy
         Lola: Hey don’t cry! Look it’s fixed now 
         Tiger: Hello Sammy! I’m all better now roar roar 
-        Sammy: Thank you Lola… sniffle..
+        Sammy: Thank you Lola… sniffle.. #emotion:smile
     -> What do you need the plushie for?
-        Sammy: I made a dumb deal with James. He wants two stolen things if I want my Cloudy back. I had to prove I’m not just a little baby.
-        Sammy: He told me to steal but maybe I am just a baby. I couldn’t do it, Ellie had to give me a plushie.
-        Sammy: I really do suck. 
-        Sammy: But thanks Lola. At least I have Tiger now.
+        Sammy: I made a dumb deal with James. He wants two stolen things if I want my Cloudy back. I had to prove I’m not just a little baby. #emotion:sad
+        Sammy: He told me to steal but maybe I am just a baby. I couldn’t do it, Ellie had to give me a plushie. #emotion:sad
+        Sammy: I really do suck. #emotion:sad
+        Sammy: But thanks Lola. At least I have Tiger now. #emotion:smile
 ===
 
 title: Sammy_Bully_End_Lost
 ---
-Sammy: Thanks for trying Lola… sniffle..
-Sammy: Maybe James will be fine with a broken stuffie.
+Sammy: Thanks for trying Lola… sniffle.. #emotion:sad
+Sammy: Maybe James will be fine with a broken stuffie. #emotion:neutral
 Lola: I have this marble Grace gave me. It’s special and blue. You can have it if you want.
-Sammy: thanks..maybe this will work 
+Sammy: thanks..maybe this will work #emotion:smile
 ===
