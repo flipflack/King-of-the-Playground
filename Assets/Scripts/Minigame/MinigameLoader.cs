@@ -186,7 +186,7 @@ public class MinigameLoader : MonoBehaviour
         if (hideSpritesDuringMinigame == null || hideSpritesDuringMinigame.Length == 0)
         {
             List<SpriteRenderer> found = new List<SpriteRenderer>();
-            foreach (string n in new[] { "Lola", "NPC", "Extra NPC" })
+            foreach (string n in new[] { "Lola", "NPC", "Extra NPC", "Extra NPC 2" })
             {
                 GameObject obj = GameObject.Find(n);
                 if (obj != null && obj.GetComponent<SpriteRenderer>() != null) found.Add(obj.GetComponent<SpriteRenderer>());

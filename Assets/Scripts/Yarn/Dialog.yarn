@@ -921,51 +921,52 @@ title: Bully_Interaction_Tower_Start
 // after this, Viviana, Daniel and Diana are gone from their old areas (NPC.cs reads this)
 <<set $met_tower_guards to true>>
 <<if $daniel_won>>
-    Daniel : Ugh you again. What do you want?
+    Daniel : Ugh you again. What do you want? #emotion:annoyed
     Lola : Let me in, Daniel. I know James is in there. #emotion:angry
-    Daniel : Nope, no lame people allowed. That’s the rules.
+    Daniel : Nope, no lame people allowed. That’s the rules. #emotion:taunt
     Lola : Then what are you doing here? Wimpy?
-    Daniel : What did you call me?
+    Daniel : What did you call me? #emotion:angry
     Lola : Wimpy! You’re so weak you couldn’t even beat me in an arm wrestle.
-    Viviana : Hah! She beat you? Woooow I didn’t know you were that weak.
-    Diana : Wimpy! Wimpy! Wimpyyyyy!
-    Diana : Wimpyyyyyyyyyyy.
-    Daniel : Shut up Diana! You’re so annoying.
-    Diana : No you shut up! I’m telling mom you said I’m annoying.
-    Daniel : Ugh why did I have to bring you. You’re such a baby.
-    Viviana : This is why James made me a knight, and not you guys.
-    Daniel : Whatever. That’s not even a real sword.
-    Viviana : What! Yes it is! You wouldn’t know cause you’re too much of a wimp to get one.
-    Daniel : SHUT UP! I’m not a wimp. I was using my left arm ok. She barely even won anyway.
+    Viviana : Hah! She beat you? Woooow I didn’t know you were that weak. #emotion:surprised
+    Diana : Wimpy! Wimpy! Wimpyyyyy! #emotion:cheeky
+    Diana : Wimpyyyyyyyyyyy. #emotion:cheeky
+    Daniel : Shut up Diana! You’re so annoying. #emotion:angry
+    Diana : No you shut up! I’m telling mom you said I’m annoying. #emotion:frustrated
+    Daniel : Ugh why did I have to bring you. You’re such a baby. #emotion:annoyed
+    Viviana : This is why James made me a knight, and not you guys. #emotion:neutral
+    Daniel : Whatever. That’s not even a real sword. #emotion:taunt
+    Viviana : What! Yes it is! You wouldn’t know cause you’re too much of a wimp to get one. #emotion:angry
+    Daniel : SHUT UP! I’m not a wimp. I was using my left arm ok. She barely even won anyway. #emotion:angry
     Lola : Are you guys done? Let me in already.
-    Diana : Yeah you can go! James is waiting for you. He said to let you up.
+    Diana : Yeah you can go! James is waiting for you. He said to let you up. #emotion:neutral
     Lola : He’s waiting for me? #emotion:neutral
-    Diana: Well yeahhh. He’s the king. Duh he wants to see you.
+    Diana: Well yeahhh. He’s the king. Duh he wants to see you. #emotion:cheeky
     Lola : Ok then. Time to get back Mr. Moon! #emotion:angry
 <<else>>
-    Daniel : Oh look who it is. What do you want, Lamey?
-    Daniel : Here for a rematch?
+    Daniel : Oh look who it is. What do you want, Lamey? #emotion:taunt
+    Daniel : Here for a rematch? #emotion:taunt
     Lola : I’m not here for you, I'm here for James. #emotion:angry
-    Daniel : Nope, no lame people allowed. That’s the rules.
+    Daniel : Nope, no lame people allowed. That’s the rules. #emotion:taunt
     Lola : Just let me in.
-    Diana : Hi again! You can go in!
-    Daniel : Diana! You can’t let people in that easily.
-    Diana : Oh righttt! FIGHT ME TO GET IN!
-    Daniel : Diana! No! UGHH. You’re so annoying.
-    Diana : No I’m not! I’m telling mom you said I’m annoying.
-    Daniel : Ugh why did I have to bring you. You’re such a baby.
-    Viviana : This is why James made me a knight, and not you guys.
-    Daniel : Whatever. That’s not even a real sword.
-    Viviana : What! Yes it is! You wouldn’t know cause you weren’t fast enough to get one. Hah!
-    Daniel : It’s lame anyways. Why would I want some dumb sword?
-    Daniel: And I was going slow on purpose. You barely even won that race.
-    Viviana: Yeah right! Everyone knows I’m the fastest! Rematch me.
+    Diana : Hi again! You can go in! #emotion:neutral
+    Daniel : Diana! You can’t let people in that easily. #emotion:annoyed
+    Diana : Oh righttt! FIGHT ME TO GET IN! #emotion:cheeky
+    Daniel : Diana! No! UGHH. You’re so annoying. #emotion:angry
+    Diana : No I’m not! I’m telling mom you said I’m annoying. #emotion:frustrated
+    Daniel : Ugh why did I have to bring you. You’re such a baby. #emotion:annoyed
+    Viviana : This is why James made me a knight, and not you guys. #emotion:neutral
+    Daniel : Whatever. That’s not even a real sword. #emotion:taunt
+    Viviana : What! Yes it is! You wouldn’t know cause you weren’t fast enough to get one. Hah! #emotion:angry
+    Daniel : It’s lame anyways. Why would I want some dumb sword? #emotion:taunt
+    Daniel: And I was going slow on purpose. You barely even won that race. #emotion:annoyed
+    Viviana: Yeah right! Everyone knows I’m the fastest! Rematch me. #emotion:angry
     Lola : Are you guys done yet? Let me in already.
-    Diana : Yeah you can go! James is waiting for you. He said to let you up.
+    Diana : Yeah you can go! James is waiting for you. He said to let you up. #emotion:neutral
     Lola : He’s waiting for me? #emotion:neutral
-    Diana: Well yeahhh. He’s the king. Duh he wants to see you.
+    Diana: Well yeahhh. He’s the king. Duh he wants to see you. #emotion:cheeky
     Lola : Ok then. Time to get back Mr. Moon! #emotion:angry
 <<endif>>
+<<set_phase "end">>
 ===
 
 title: James_BullyKing_Final_Start
@@ -1147,7 +1148,7 @@ James : YES! HA! See you can’t win. You can’t have anything. #emotion:smug
 <<else>>
     Lola : Just let it go James! Give me back my bunny plushie. #emotion:angry
     James : Ha! Why would I do that? #emotion:smug
-    Lola : Because it's mine! This isn’t fair. #emotion:crying
+    Lola : Because it's mine! This isn’t fair. #emotion:upset
     James : Sorry little baby. That’s how it works. #emotion:smug
     Lola : Please I need it back.
     James : Awww is the little baby going to cry. Maybe you should cry for mommy. #emotion:smug
@@ -1180,12 +1181,12 @@ James : No you can’t have it! I’m not letting go. #emotion:angry
 Lola : Let go of him!! Give it to me! You lost!
 James: I don’t care! You can’t have it!! #emotion:yelling
 *rrrrrrrrrrip*
-Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:crying
+Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:upset
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing3">>
 Lola : There, all fixed. #emotion:neutral
 James : Why do you even care so much? #emotion:frown
-Lola : My mom gave it to me. It’s all I have left of her. Don’t you have anything like that? #emotion:crying
+Lola : My mom gave it to me. It’s all I have left of her. Don’t you have anything like that? #emotion:upset
 James : … #emotion:contemplating
 James : Not anymore. #emotion:sad
 Lola : But every kid has something special. #emotion:neutral
@@ -1203,7 +1204,7 @@ Lola : Like with Grace. I was nice to her and she gave me her special marble.
 Lola : Being mean isn’t the only way.
 James : I don’t know. Everything is changing again and I don’t like it. #emotion:sad
 Lola : I was scared of everything changing too.
-Lola : I don’t know anyone or anything here. I was so scared of no one liking me or caring about me. And then some dumb boy took my bunny. #emotion:crying
+Lola : I don’t know anyone or anything here. I was so scared of no one liking me or caring about me. And then some dumb boy took my bunny. #emotion:upset
 James : Sorry… #emotion:sad
 Lola : But that also let me make a lot of friends. It was fun to play with them and help them. #emotion:neutral
 James : I don’t think it will be the same for me. #emotion:sad
@@ -1224,14 +1225,14 @@ James : No you can’t have it! I’m not letting go. #emotion:angry
 Lola : Let go of him!! Give it to me! I don’t care about your stupid games!
 James: I said that’s not how it works! You can’t have it!! You lost!! #emotion:yelling
 *rrrrrrrrrrip*
-Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:crying
+Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:upset
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing4">>
 Lola : Mr. Moon…. I can’t fix him.
-Lola : I’m sorry Mama. I can’t fix him.
+Lola : I’m sorry Mama. I can’t fix him. #emotion:crying
 James : Are you crying for your Mom? God you are a baby. #emotion:smug
 James : It’s just a dumb bunny. Why do you care so much? #emotion:scorn
-Lola : My mom gave it to me. It’s all I have left of her.
+Lola : My mom gave it to me. It’s all I have left of her. #emotion:upset
 James : Whatever… Take your stupid ugly plushie back. #emotion:frown
 James : I don’t want it anymore, it’s broken. #emotion:frown
 James : Just get out of here. #emotion:scorn
@@ -1257,13 +1258,13 @@ title: James_BullyKing_Final_Ending_Okay
     James: That’s not how it works! You can’t have it!! #emotion:yelling
 <<endif>>
 *rrrrrrrrrrip*
-Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:crying
+Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:upset
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing5">>
 <<if $minigame_won>>
     Lola : There, all fixed. #emotion:neutral
     James : Why do you even care so much? #emotion:frown
-    Lola : My mom gave it to me. It’s all I have left of her. Don’t you have anything like that? #emotion:crying
+    Lola : My mom gave it to me. It’s all I have left of her. Don’t you have anything like that? #emotion:upset
     James : … #emotion:contemplating
     James : Not anymore. #emotion:sad
     Lola : But every kid has something special. #emotion:neutral
@@ -1285,9 +1286,9 @@ Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go
     James : …Maybe after lunch. #emotion:thinking
 <<else>>
     Lola : Mr. Moon…..
-    Lola : He’s broken. I can’t fix him….
+    Lola : He’s broken. I can’t fix him…. #emotion:crying
     James : It’s just a dumb bunny. Why do you care so much? #emotion:scorn
-    Lola : My mom gave it to me. It’s all I have left of her.
+    Lola : My mom gave it to me. It’s all I have left of her. #emotion:upset
     James : …Take the plushie. #emotion:frown
     Lola : Really? But I didn’t beat you. And I couldn’t fix him.
     James : I don’t want it anymore. It’s whatever. #emotion:frown

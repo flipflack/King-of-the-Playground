@@ -5,6 +5,10 @@ using UnityEngine;
 public class NPC_Data : ScriptableObject
 {
     public string npcName;
+    // the name they talk under in Yarn, if it's not npcName (the Tower guards group talks as "Daniel")
+    public string yarnName;
+    // other characters standing in this conversation from the start (Diana and Viviana next to Daniel)
+    public List<NPC_Data> alsoInScene = new List<NPC_Data>();
     public string startingNode;
     public string endingNode;
 
@@ -18,6 +22,8 @@ public class NPC_Data : ScriptableObject
 
     // tick if their art looks to the right (they get flipped so they face Lola)
     public bool facesRight;
+    // when standing next to someone else's conversation, look at Lola instead of at the main character
+    public bool extraFacesLola;
 
     // overworld sprite after you've talked to them once (e.g. Evan sitting up)
     public Sprite talkedSprite;

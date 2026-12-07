@@ -20,9 +20,9 @@ public class CharacterEmotionPresenter : DialoguePresenterBase
     [SerializeField] private SpriteRenderer npcRenderer;
     [SerializeField] private string playerName = "Lola";
 
-    [Header("Extra character (a 3rd person talking, e.g. Andy in Diana's fight)")]
-    [Tooltip("Shows up the first time someone other than Lola or the main NPC talks, if they're in the list below.")]
-    [SerializeField] private SpriteRenderer extraRenderer;
+    [Header("Extra characters (e.g. Andy in Diana's fight, the Tower guards)")]
+    [Tooltip("One spot per extra person. Someone shows up here the first time they talk (if they're in Extra Characters), or right away if they're in the NPC's Also In Scene list.")]
+    [SerializeField] private SpriteRenderer[] extraRenderers;
     [SerializeField] private List<NPC_Data> extraCharacters = new();
 
     [Header("Lola's faces")]
@@ -44,10 +44,8 @@ public class CharacterEmotionPresenter : DialoguePresenterBase
 
     private string lolaEmotion;
     private string npcEmotion;
-    private NPC_Data extraNpc;
-    private string extraEmotion;
-    private Vector3 extraBaseScale;
-    private bool extraBaseSaved;
+    private readonly List<NPC_Data> extras = new();      // who stands in each extra spot
+    private readonly List<string> extraEmotions = new();
 
     public override YarnTask OnDialogueStartedAsync()
     {
@@ -56,8 +54,11 @@ public class CharacterEmotionPresenter : DialoguePresenterBase
         if (CurrentNPC() != null && !string.IsNullOrEmpty(CurrentNPC().endingEmotion) &&
             GameManager.Instance.GetPhase(CurrentNPC()) == NPC_Data.dialogPhase.end)
             npcEmotion = CurrentNPC().endingEmotion;
-        extraNpc = null;
-        if (extraRenderer != null) extraRenderer.enabled = false;
+        extras.Clear();
+        extraEmotions.Clear();
+        foreach (SpriteRenderer r in extraRenderers) r.enabled = false;
+        if (CurrentNPC() != null)
+            foreach (NPC_Data d in CurrentNPC().alsoInScene) ShowExtra(d);
         Refresh(null);
         return YarnTask.CompletedTask;
     }
@@ -68,16 +69,8 @@ public class CharacterEmotionPresenter : DialoguePresenterBase
         string speaker = line.CharacterName;
         bool speakerIsLola = IsLola(speaker);
         bool speakerIsNpc = IsNpc(speaker);
-        bool speakerIsExtra = false;
-        if (!speakerIsLola && !speakerIsNpc)
-        {
-            NPC_Data extra = FindExtra(speaker);
-            if (extra != null)
-            {
-                speakerIsExtra = true;
-                if (extra != extraNpc) ShowExtra(extra);
-            }
-        }
+        int extra = speakerIsLola || speakerIsNpc ? -1 : ExtraSpot(speaker);
+        bool speakerIsExtra = extra >= 0;
 
         foreach (string tag in line.Metadata ?? Array.Empty<string>())
         {
@@ -90,18 +83,18 @@ public class CharacterEmotionPresenter : DialoguePresenterBase
             {
                 if (speakerIsLola) lolaEmotion = emotion;
                 else if (speakerIsNpc) npcEmotion = emotion;
-                else if (speakerIsExtra) extraEmotion = emotion;
+                else if (speakerIsExtra) extraEmotions[extra] = emotion;
             }
             else if (key == "lola") lolaEmotion = emotion;
             else if (key == "npc") npcEmotion = emotion;
         }
 
-        Refresh(speakerIsLola ? lolaRenderer : speakerIsNpc ? npcRenderer : speakerIsExtra ? extraRenderer : null);
+        Refresh(speakerIsLola ? lolaRenderer : speakerIsNpc ? npcRenderer : speakerIsExtra ? extraRenderers[extra] : null);
 
         string text = line.TextWithoutCharacterName.Text ?? "";
         if (speakerIsLola) StartFlap(lolaRenderer, lolaEmotions, lolaEmotion, text);
         else if (speakerIsNpc && CurrentNPC() != null) StartFlap(npcRenderer, CurrentNPC().emotionSprites, npcEmotion, text);
-        else if (speakerIsExtra && extraNpc != null) StartFlap(extraRenderer, extraNpc.emotionSprites, extraEmotion, text);
+        else if (speakerIsExtra) StartFlap(extraRenderers[extra], extras[extra].emotionSprites, extraEmotions[extra], text);
         return YarnTask.CompletedTask;
     }
 
@@ -163,39 +156,47 @@ public class CharacterEmotionPresenter : DialoguePresenterBase
             if (s != null) npcRenderer.sprite = s;
         }
 
-        if (extraRenderer != null && extraNpc != null)
+        for (int i = 0; i < extras.Count; i++)
         {
-            Sprite s = extraNpc.GetEmotionSprite(extraEmotion, mouthOpen && talking == extraRenderer);
-            if (s != null) extraRenderer.sprite = s;
+            Sprite s = extras[i].GetEmotionSprite(extraEmotions[i], mouthOpen && talking == extraRenderers[i]);
+            if (s != null) extraRenderers[i].sprite = s;
         }
 
         SpriteRenderer lit = dimListener ? talking : null;
         if (lolaRenderer != null) lolaRenderer.color = lit == null || lit == lolaRenderer ? Color.white : listenerColor;
         if (npcRenderer != null) npcRenderer.color = lit == null || lit == npcRenderer ? Color.white : listenerColor;
-        if (extraRenderer != null) extraRenderer.color = lit == null || lit == extraRenderer ? Color.white : listenerColor;
+        foreach (SpriteRenderer r in extraRenderers) r.color = lit == null || lit == r ? Color.white : listenerColor;
     }
 
-    private void ShowExtra(NPC_Data extra)
+    // the extra spot this speaker stands in (puts them in a free spot the first time), or -1
+    private int ExtraSpot(string speaker)
     {
-        extraNpc = extra;
-        extraEmotion = extra.startingEmotion;
-        if (extraRenderer == null) return;
-        if (!extraBaseSaved) { extraBaseScale = extraRenderer.transform.localScale; extraBaseSaved = true; }
-        extraRenderer.transform.localScale = extraBaseScale * extra.confrontationScale;
-        extraRenderer.sprite = extra.GetEmotionSprite(extraEmotion, false);
-        extraRenderer.flipX = !extra.facesRight;   // stands left of the main NPC, so looks right at them
-        GameManager.StandOnSameGround(extraRenderer);
-        extraRenderer.transform.position += Vector3.up * extra.confrontationOffset.y;
-        extraRenderer.enabled = true;
-    }
-
-    private NPC_Data FindExtra(string speaker)
-    {
-        if (string.IsNullOrWhiteSpace(speaker)) return null;
+        for (int i = 0; i < extras.Count; i++)
+            if (SameName(extras[i].npcName, speaker)) return i;
         foreach (NPC_Data d in extraCharacters)
-            if (d != null && string.Equals(d.npcName, speaker.Trim(), StringComparison.OrdinalIgnoreCase)) return d;
-        return null;
+            if (d != null && SameName(d.npcName, speaker)) return ShowExtra(d);
+        return -1;
     }
+
+    private int ShowExtra(NPC_Data extra)
+    {
+        int i = extras.Count;
+        if (i >= extraRenderers.Length) return -1;   // no free spot
+        extras.Add(extra);
+        extraEmotions.Add(extra.startingEmotion);
+
+        SpriteRenderer r = extraRenderers[i];
+        r.transform.localScale *= extra.confrontationScale;
+        r.sprite = extra.GetEmotionSprite(extra.startingEmotion, false);
+        r.flipX = extra.extraFacesLola ? extra.facesRight : !extra.facesRight;   // looks at Lola, or right at the main NPC
+        GameManager.StandOnSameGround(r);
+        r.transform.position += Vector3.up * extra.confrontationOffset.y;
+        r.enabled = true;
+        return i;
+    }
+
+    private static bool SameName(string a, string b) =>
+        !string.IsNullOrWhiteSpace(a) && !string.IsNullOrWhiteSpace(b) && string.Equals(a.Trim(), b.Trim(), StringComparison.OrdinalIgnoreCase);
 
     private bool IsLola(string speaker) =>
         !string.IsNullOrWhiteSpace(speaker) && string.Equals(speaker.Trim(), playerName, StringComparison.OrdinalIgnoreCase);
@@ -203,8 +204,7 @@ public class CharacterEmotionPresenter : DialoguePresenterBase
     private bool IsNpc(string speaker)
     {
         NPC_Data npc = CurrentNPC();
-        return npc != null && !string.IsNullOrWhiteSpace(speaker) &&
-               string.Equals(speaker.Trim(), npc.npcName, StringComparison.OrdinalIgnoreCase);
+        return npc != null && SameName(speaker, string.IsNullOrEmpty(npc.yarnName) ? npc.npcName : npc.yarnName);
     }
 
     private static NPC_Data CurrentNPC() => GameManager.Instance != null ? GameManager.Instance.CurrentNPC : null;
