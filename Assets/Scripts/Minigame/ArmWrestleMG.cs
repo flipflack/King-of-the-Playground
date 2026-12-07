@@ -81,7 +81,7 @@ public class ArmWrestleMG : MonoBehaviour
         //}
         if (wrestleMatch <= -20)
         {
-            bullyPower = bossMode ? 3.6f : 3f;
+            bullyPower = bossMode ? 3.6f : 2.8f;
             //Debug.Log("Changed Bully to: " + bullyPower);
         }
         if (wrestleMatch >= -10)
