@@ -43,7 +43,7 @@ public class PatternRecognition : MonoBehaviour
 
         if (BossDifficulty.IsBossPhase)
         {
-            incNum = Random.Range(4, 7);
+            incNum = Random.Range(4, 6);
             Debug.Log("Boss counting increment: " + incNum);
         }
         else if (!playedGame1)
