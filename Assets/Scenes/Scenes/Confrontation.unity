@@ -954,6 +954,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   unlockAllAreas: 0
+  showMap: 0
 --- !u!4 &489100309
 Transform:
   m_ObjectHideFlags: 0
@@ -2289,6 +2290,66 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1800000101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1800000102}
+  - component: {fileID: 1800000103}
+  m_Layer: 0
+  m_Name: ComicCutscene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1800000102
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800000101}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1800000103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800000101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f72f4eb87b70437784b26f3dc33f7230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComicCutscene
+  backgroundColor: {r: 0.75, g: 0.88, b: 1, a: 1}
+  panels:
+  - {fileID: 21300000, guid: 0d06484e82d24ad28be2df92c4ca4c0c, type: 3}
+  - {fileID: 21300000, guid: a6dceb08a9d247c49981cf6de65f3374, type: 3}
+  - {fileID: 21300000, guid: c3c807cc197e401db07eceec13b336b6, type: 3}
+  - {fileID: 21300000, guid: 5ab55ed58f13437cba8850900a576d97, type: 3}
+  - {fileID: 21300000, guid: 0b578f55ae3d4bd0bee4db5d31f541c5, type: 3}
+  - {fileID: 21300000, guid: b486872080cb4f4ea779747a41d9f34b, type: 3}
+  - {fileID: 21300000, guid: 5630748fdf174127a335f34d7b2065c0, type: 3}
+  - {fileID: 21300000, guid: 2aebc21f50bb476e99735649df7d7982, type: 3}
+  panelFadeTime: 0.5
+  comicDialogBox: {fileID: 21300000, guid: d60b290be9d64480b5516baf05f4938a, type: 3}
+  boxY: -390
+  moveTextDown: 118
+  moveCrayonDown: 130
+  nextButtonPosition: {x: 660, y: -415}
 --- !u!1 &1846253873
 GameObject:
   m_ObjectHideFlags: 0
@@ -2324,7 +2385,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -514, y: -187}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 223.1, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1846253875
 MonoBehaviour:
@@ -2642,19 +2703,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2053235170
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2053235161}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0cf09486c784588900ec1092a737403, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HoverGrow
-  hoverScale: 1.15
 --- !u!1 &2053235161
 GameObject:
   m_ObjectHideFlags: 0
@@ -2789,6 +2837,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2053235161}
   m_CullTransparentMesh: 1
+--- !u!114 &2053235170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053235161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0cf09486c784588900ec1092a737403, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGrow
+  hoverScale: 1.15
 --- !u!114 &1626146193829594403
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4219,61 +4280,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!1 &1800000101
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1800000102}
-  - component: {fileID: 1800000103}
-  m_Layer: 0
-  m_Name: ComicCutscene
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1800000102
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1800000101}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1800000103
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1800000101}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f72f4eb87b70437784b26f3dc33f7230, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ComicCutscene
-  backgroundColor: {r: 0.75, g: 0.88, b: 1, a: 1}
-  comicDialogBox: {fileID: 21300000, guid: d60b290be9d64480b5516baf05f4938a, type: 3}
-  panels:
-  - {fileID: 21300000, guid: 0d06484e82d24ad28be2df92c4ca4c0c, type: 3}
-  - {fileID: 21300000, guid: a6dceb08a9d247c49981cf6de65f3374, type: 3}
-  - {fileID: 21300000, guid: c3c807cc197e401db07eceec13b336b6, type: 3}
-  - {fileID: 21300000, guid: 5ab55ed58f13437cba8850900a576d97, type: 3}
-  - {fileID: 21300000, guid: 0b578f55ae3d4bd0bee4db5d31f541c5, type: 3}
-  - {fileID: 21300000, guid: b486872080cb4f4ea779747a41d9f34b, type: 3}
-  - {fileID: 21300000, guid: 5630748fdf174127a335f34d7b2065c0, type: 3}
-  - {fileID: 21300000, guid: 2aebc21f50bb476e99735649df7d7982, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
