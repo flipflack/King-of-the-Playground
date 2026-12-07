@@ -81,7 +81,6 @@ title: Viviana_Bully_Questions
     Viviana : Can’t you tell? #emotion:neutral
     Viviana : I’m a knight!
     Viviana : I’m the fastest so I get the sword.
-    Viviana : Hah! See that? That's why I’m a knight and you’re not!
 -> Lola : I bet I’m faster than you.
     Viviana : Hah! As if. #emotion:neutral
     Lola: Yeah I am! #emotion:angry
@@ -210,12 +209,12 @@ Lola : Wow, it's so cool! Thank you!
 
 title: Daisy_Victim_Start
 ---
-Lola : Oh hello! Is that Harry Potter?
-Daisy : Yes! I love this book. Hermione is my favourite! She’s smart like me. #emotion:happy
+Lola : Oh hello! Is that The Wizard Whiz?
+Daisy : Yes! I love this book. Erza is my favourite! She’s so smart. #emotion:happy
 Lola : I watched the movie. I liked that they had magic.
-Lola: Have you read the Magic Tree House books? Those are my favorite.
+Lola: Have you read the Upside Down Magic books? Those are my favorite.
 Daisy : Oh My Gosh, I love that series, it's splendid! #emotion:happy
-Daisy : You would love the Harry Potter books then! Trust me they’re so much better than the movies. #emotion:smiling
+Daisy : You would love The Wizard Whiz books then! Trust me they’re so much better than the movies. #emotion:smiling
 Lola : I tried but I don’t think I’m that good at reading yet.
 Daisy: Why don’t you sit next to me and we can read it together! #emotion:smiling
 Daisy: Just tell me if there’s words you don’t know. #emotion:neutral
@@ -223,7 +222,7 @@ Lola: Um. I think that boy is staring at us.
 Daisy : Don’t mind him… #emotion:annoyed
 Lola : Why? Who is that?
 Daisy : That's Kevin, we’re in the same class. #emotion:neutral
-Daisy : He’s always glancing at me in class. #emotion:annoyed
+Daisy : He’s always staring at me in class. #emotion:annoyed
 Daisy : I don’t understand him, really, and he never says anything nice to me either! #emotion:annoyed
 Lola : Oh… What does he say to you?
 Daisy : He says I'm terrible at writing! Mrs. Hampton literally tells me I’m the best writer in the class, like is he making stuff up? I don’t get it! #emotion:annoyed
@@ -236,9 +235,9 @@ title: Daisy_Victim_Questions
 ---
 -> Lola : What part of the book is your favorite? <<if not $asked_daisy_book>>
     <<set $asked_daisy_book to true>>
-    Daisy : When Hermione saves Harry and Ron from the Devil’s Snare! #emotion:happy
+    Daisy : When Ezra saves everyone from the Sorceress’s Snare! #emotion:happy
     Daisy : They would’ve been so dead if it weren’t for her smart thinking. #emotion:happy
-    Lola : Yeah I remember watching that part, it was satisfying. #emotion:neutral
+    Lola : Yeah I remember watching that part, it was cool! #emotion:neutral
     Daisy : Right! She’s always helping get out of trouble. #emotion:smiling
     <<jump Daisy_Victim_Questions>>
 -> Lola : Do you want me to talk to Kevin?
@@ -286,7 +285,7 @@ title: Kevin_Bully_Start
 ---
 Kevin : *Ahem* #emotion:avoidant
 Lola: Hey what are you doing? Why are you staring at Daisy? #emotion:angry
-Kevin : What? No I’m not! I’m just sitting. #emotion:shocked
+Kevin : What? No I’m not! I’m just standing here. #emotion:shocked
 Kevin : She's right in front of me anyway. I have nothing else to do. #emotion:avoidant
 Lola : But like why are you looking at her?
 Kevin : Uhmm. #emotion:avoidant
@@ -296,7 +295,7 @@ Lola : You can move, you know..
 Kevin : Umm.. #emotion:embarrassed
 Kevin : …mm. #emotion:embarrassed
 Kevin : Did Daisy say anything about me? You guys were talking about me right? #emotion:neutral
-Lola : Kevin… I don’t know…. #emotion:neutral
+Lola : Um… I don’t know Kevin…. #emotion:neutral
 Kevin : How do you know my name? It was Daisy who told you right? I knew she was talking about me. #emotion:shocked
 Lola : Yeah she told me your name. I’m Lola.
 Kevin : Oh. Okay. #emotion:neutral
@@ -442,10 +441,10 @@ Lola: Well… are you a nerd?
 Andy : … I told her the answers to her math problems. #emotion:neutral
 Andy : But that doesn’t make me a nerd!
 Lola : Is she good at math?
-Andy : Not really., That's why I was trying to help her. But now she just calls me a nerd and it’s so annoying. #emotion:annoyed
--> Lola : I don’t think you should have done that.
+Andy : Not really. That's why I was trying to help her. But now she just calls me a nerd and it’s so annoying. #emotion:annoyed
+-> Lola : Um I don’t think you should have done that.
     Andy : Fudge. Really? Dang it, why did I do that?
-    Lola : It's ok.. she was probably just upset that you called her dumb.
+    Lola : It's ok... she was probably just upset that you called her dumb.
     Andy: What! I didn’t say that!
     Lola: Well, you told her the answer. That’s basically calling her dumb.
 Andy : Can you talk to Diana with me? I wasn’t trying to say she was dumb. #emotion:neutral
@@ -465,13 +464,14 @@ title: Andy_Victim_End
 title: Andy_Victim_End_Won
 ---
 Andy: Thank you for helping me talk to her. #emotion:happy
-Andy: I thought she was so mean but turns out she’s pretty nice.
+Andy: I thought she was so mean but turns out she didn't mean it.
 ===
 
 title: Andy_Victim_End_Lost
 ---
 Andy: Thanks for trying to help… #emotion:neutral
-Andy: Hopefully she won’t hate me more now.
+Andy: I really didn't mean to make her think she was dumb.
+Andy : Well at least she's not calling me a nerd to be mean.
 ===
 
 title: Diana_Bully_Start
@@ -506,12 +506,12 @@ Lola: I’m Lola! And I like your hair too.
     Diana: Yeah, I’m not good at math. I want to be smart like him cause he’s a nerrrrrd. #emotion:upset
     Andy: Um hi Diana… #emotion:neutral
     Diana: Hi nerrrrrrrrd! #emotion:cheeky
-    Lola: Stop calling him that! He doesn’t like it. #emotion:angry
+    Lola: Hey don't call him that! #emotion:neutral
     Diana: Is nerd bad? Don’t you want to be smart? I don’t get it. #emotion:confused
-    Andy: When you say it, it’s mean! Stop! #emotion:annoyed
+    Andy: Kids say that to be mean. Yeah it means smart, but when you say it like that it's teasing! #emotion:annoyed
     Andy: If I help you will you stop calling me that. #emotion:neutral
     Lola: Yeah, we can help you! But you have to promise to stop calling Andy a nerd. #emotion:neutral
-    Diana: Ok fine. Make me smart. Help me with this question. #emotion:neutral
+    Diana: Ok I guess. Make me smart. Help me with this question. #emotion:neutral
     <<set $minigame_won to false>>
     <<start_minigame MinigameManager "counting">>
 <<jump Diana_Bully_Midpoint>>
@@ -573,7 +573,7 @@ Diana: My brother Evan and his friend James say it allllll the time!
 Diana: They’re always playing on the Xbox and always yelling nerrrrrds.
 Diana: I asked my mom what it meant and she said it was someone who’s really smart.
 Andy: Well… she’s right but it’s also mean to say. #emotion:neutral
-Diana: Ohhhh. I’m sorry, Andy. I didn’t know. I’ll stop calling you that. But promise to keep helping me with math! #emotion:upset
+Diana: I’m sorry, Andy. I didn’t know. I’ll stop calling you that. But promise to keep helping me with math! #emotion:upset
 Andy: If you keep your promise then yeah! #emotion:happy
 Diana: I should tell Evan and James too! Nerds are good, not bad. #emotion:cheeky
 ===
@@ -582,6 +582,7 @@ title: Diana_Bully_End_Lost
 ---
 Diana: I don’t get it!!!! I can’t do it! #emotion:frustrated
 Diana: Just leave me alone. I’ll never be smart. #emotion:upset
+Diana: Go away nerds.
 ===
 
 title: Evan_Victim_Start
@@ -593,6 +594,7 @@ Evan: owwwwwwww
 Evan: He pushed me! #emotion:sad
 Lola: HUH? Why would he do that?
 Evan: He took my lunch box and I tried to get it back owwwww… #emotion:hurt
+Evan: Daniel still has my lunch box. He's wont give it back.
 Lola: Um, what’s your name?
 Evan: I’m Evan. Or Wheezie. But please don’t call me that. #emotion:neutral
 Lola: Who calls you Wheezie?
@@ -651,7 +653,6 @@ Evan: No way! You got my lunch box back! How? #emotion:happy
 Lola: Easy, I beat Daniel in an arm wrestle.
 Evan: An arm wrestle?? Woah? You must be crazy strong.
 Evan: I bet you could beat up James too.
-Lola: Thanks??
 ===
 
 title: Evan_Victim_End_Lost
@@ -771,7 +772,6 @@ Ellie : Oh my gosh, hello! Wanna join my tea party? #emotion:happy
 Ellie : Do you have a plushie with you? #emotion:happy
 Ellie : Wanna be friends?? #emotion:happy
 Lola : Yeah… I had a plushie, but James stole him from me…
-Ellie : ?!! #emotion:neutral
 Ellie : Oh no… Do you still want to join my tea party? #emotion:happy
 Lola : Sure. What part are you on?
 Ellie: Lady Sprinkles is having her royal tea party with all of the other princesses but now her knight is here! Here, that’s you! #emotion:happy
@@ -812,7 +812,7 @@ Lola : Can I try fixing it for you?
 Sammy : No! If I can’t even fix a plushie myself I suck. #emotion:sad
 Lola : My dad says you never suck! You’re just learning.
 Lola: I can show you. I’m good at sewing now.
-Sammy : Umm. Ok… thank you… #emotion:smile
+Sammy : Umm. Ok… thank you… #emotion:neutral
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing">>
 <<jump Sammy_Bully_Midpoint>>
@@ -866,7 +866,7 @@ title: Sammy_Bully_End
 title: Sammy_Bully_End_Won
 ---
 Sammy: Oh my gosh thank you! Thank you! #emotion:happy
-Lola: Because I fixed it you have to answer a question for me now.
+Lola: Because I fixed it you have to answer a question.
 -> Lola: Why does James want the plushie?
     Sammy: He said I had to give him two things… It was a dumb deal. #emotion:sad
     Sammy: He took my Cloudy from me and wouldn’t give it back. He said if I wanted it I had to prove I wasn’t a baby anymore. #emotion:sad
@@ -904,10 +904,10 @@ Lola: Because I fixed it you have to answer a question for me now.
 
 title: Sammy_Bully_End_Lost
 ---
-Sammy: Thanks for trying Lola… sniffle.. #emotion:sad
+Sammy: Thanks for trying Lola… sniffle... #emotion:sad
 Sammy: Maybe James will be fine with a broken stuffie. #emotion:neutral
 Lola: I have this marble Grace gave me. It’s special and blue. You can have it if you want.
-Sammy: Thanks.. maybe this will work. #emotion:smile
+Sammy: Thanks... maybe this will work. #emotion:smile
 ===
 
 // ---------------- The Tower / James ----------------
@@ -999,7 +999,7 @@ title: James_BullyKing_Final_Start
 title: James_BullyKing_Final_Start_Win
 ---
 Lola : Hello? Hellooo?
-Lola : Woah this place is totally covered. Whose stuff is all this?
+Lola : Woah whose stuff is all this?
 Lola : Wait, that's the tiger plushie Sammy had. And are these Evan’s lunch boxes?
 James : Don’t touch that! It’s mine. #emotion:angry
 Lola : No this stuff doesn’t belong to you! You have to give it back! #emotion:angry
@@ -1025,7 +1025,7 @@ James : They loved me and gave me everything. And then you came in and ruined ev
 title: James_BullyKing_Final_Start_Lose
 ---
 Lola : Hello? Hellooo?
-Lola : Woah this place is totally covered. Whose stuff is all this?
+Lola : Woah whose stuff is all this?
 Lola : Wait, that's the tiger plushie Sammy had. And are these Evan’s lunch boxes?
 James : Don’t touch that! It’s mine. #emotion:angry
 Lola : No this stuff doesn’t belong to you! You have to give it back! #emotion:angry
