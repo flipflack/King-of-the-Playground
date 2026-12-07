@@ -23,10 +23,14 @@ public class PatternRecognition : MonoBehaviour
     public bool playedGame1 = false;
 
     private Minigame minigame;
+    // each button's starting colour, so a replay (e.g. in the boss phase) clears the green/red
+    private readonly Dictionary<Button, Color> startColors = new Dictionary<Button, Color>();
 
     private void Awake()
     {
-        minigame = GetComponent<Minigame>();            
+        minigame = GetComponent<Minigame>();
+        foreach (Button b in buttons)
+            if (b != null && b.image != null) startColors[b] = b.image.color;
     }
 
     //called in minigame.resetstate()
@@ -57,7 +61,7 @@ public class PatternRecognition : MonoBehaviour
                 Button button = shuffledButtons[i];
                 button.GetComponentInChildren<TextMeshProUGUI>().text = ((i + 1) * incNum).ToString();
                 button.interactable = true;
-                //button.image.color = new Color32(177, 220, 233, 255);
+                if (button.image != null && startColors.TryGetValue(button, out Color c)) button.image.color = c;
             }
     }
 

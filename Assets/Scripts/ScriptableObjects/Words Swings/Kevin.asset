@@ -15,28 +15,43 @@ MonoBehaviour:
   npcName: Kevin
   startingNode: Kevin_Bully_Start
   endingNode: Kevin_Bully_End
-  npcSprite: {fileID: -7173953778214338287, guid: 453e65591ee487345a28c917b00b8412, type: 3}
+  npcSprite: {fileID: 21300000, guid: 60c7ce36e30144f6b2d319dcf39be560, type: 3}
   backgroundSprite: {fileID: -3301578399947588404, guid: d4c02a291417156418ab71b40f8cf802, type: 3}
   confrontationOffset: {x: 0, y: 0}
   confrontationScale: 0.247
-  facesRight: 0
+  facesRight: 1
   afterSprite: {fileID: 0}
   hideWhenDone: {fileID: 11400000, guid: 31bc5d994f704b04db5b083d23568a23, type: 2}
   afterOnlyIf: $kevin_won
   startingEmotion: neutral
   emotionSprites:
   - emotion: neutral
-    sprite: {fileID: -7173953778214338287, guid: 453e65591ee487345a28c917b00b8412, type: 3}
-    talkingSprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: 60c7ce36e30144f6b2d319dcf39be560, type: 3}
+    talkingSprite: {fileID: 21300000, guid: a0530f0454b243b99971394a849dec59, type: 3}
+  - emotion: happy
+    sprite: {fileID: 21300000, guid: 60c7ce36e30144f6b2d319dcf39be560, type: 3}
+    talkingSprite: {fileID: 21300000, guid: 5e10faaf592b41b1a08138b6d7b2210c, type: 3}
+  - emotion: embarrassed
+    sprite: {fileID: 21300000, guid: 00ca1302696a466fb5f7925034002fd6, type: 3}
+    talkingSprite: {fileID: 21300000, guid: ac04b784e34d4e709a2b827aaa84e237, type: 3}
   - emotion: shy
-    sprite: {fileID: -7173953778214338287, guid: 453e65591ee487345a28c917b00b8412, type: 3}
-    talkingSprite: {fileID: 0}
-  - emotion: sorry
-    sprite: {fileID: -7173953778214338287, guid: 453e65591ee487345a28c917b00b8412, type: 3}
-    talkingSprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: 00ca1302696a466fb5f7925034002fd6, type: 3}
+    talkingSprite: {fileID: 21300000, guid: ac04b784e34d4e709a2b827aaa84e237, type: 3}
+  - emotion: blushing
+    sprite: {fileID: 21300000, guid: 00ca1302696a466fb5f7925034002fd6, type: 3}
+    talkingSprite: {fileID: 21300000, guid: ac04b784e34d4e709a2b827aaa84e237, type: 3}
+  - emotion: annoyed
+    sprite: {fileID: 21300000, guid: 9d4b07b2bdf0434d826e48bc58671dc3, type: 3}
+    talkingSprite: {fileID: 21300000, guid: 9d4b07b2bdf0434d826e48bc58671dc3, type: 3}
+  - emotion: shocked
+    sprite: {fileID: 21300000, guid: bf0c8f921b9146c0be4d4fdbfcbbd86c, type: 3}
+    talkingSprite: {fileID: 21300000, guid: bf0c8f921b9146c0be4d4fdbfcbbd86c, type: 3}
   - emotion: avoidant
-    sprite: {fileID: -7173953778214338287, guid: 453e65591ee487345a28c917b00b8412, type: 3}
-    talkingSprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: d2592ac117e74c10b2032e275a039486, type: 3}
+    talkingSprite: {fileID: 21300000, guid: d2592ac117e74c10b2032e275a039486, type: 3}
+  - emotion: sorry
+    sprite: {fileID: 21300000, guid: d2592ac117e74c10b2032e275a039486, type: 3}
+    talkingSprite: {fileID: 21300000, guid: d2592ac117e74c10b2032e275a039486, type: 3}
   doneLines:
   - "Uhhhhhhhhh... I'm still a good writer."
   - "Don't tell Daisy I said hi."
