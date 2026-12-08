@@ -23,9 +23,9 @@ public class MinigameLoader : MonoBehaviour
     private readonly string[] bossMinigames =
     {
         "marbles",
-        "counting",
+        "countingB",
         "word",
-        "arm",
+        "armB",
     };
     private readonly string[] wordScrambleVersions =
     {

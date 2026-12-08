@@ -317,9 +317,9 @@ title: Kevin_Bully_Questions
     Kevin : Pete the Cat. #emotion:neutral
     Lola : Aw cute. #emotion:happy
     Kevin : What! Not cute, it's a book and it’s not kiddy for my age! #emotion:annoyed
-    Kevin : Everyone is already at an advanced reading level. I’m not, but reading those older kid books is so annoying,.hat's with all the words? #emotion:annoyed
+    Kevin : Everyone is already at an advanced reading level. I’m not, but reading those older kid books is so annoying. What's with all the words? #emotion:annoyed
     Lola : Yeah, big words are hard. I’m not that good either. #emotion:neutral
-    Lola: Can I try to help you? Daisy was helping me read Harry Potter.
+    Lola: Can I try to help you? Daisy was helping me read The Wizard Whiz.
     Kevin: D-daisy? Of course she would help you. She's nice to everyone. #emotion:embarrassed
     Lola: You know, I’m sure Daisy could help you too.
     Kevin: No way! That’s too embarrassing. You help me. #emotion:embarrassed
@@ -428,7 +428,7 @@ Lola : I'll walk with you.
 title: Kevin_Bully_End_Lost
 ---
 Kevin: This is stupid. What’s the point? #emotion:annoyed
-Kevin: James was right, be nice gets you nowhere. #emotion:avoidant
+Kevin: James was right, be nice gets you nowhere. #emotion:annoyed
 ===
 
 title: Andy_Victim_Start
@@ -446,12 +446,10 @@ Andy : … I told her the answers to her math problems. #emotion:neutral
 Andy : But that doesn’t make me a nerd!
 Lola : Is she good at math?
 Andy : Not really. That's why I was trying to help her. But now she just calls me a nerd and it’s so annoying. #emotion:annoyed
--> Lola : Um I don’t think you should have done that.
-    Andy : Fudge. Really? Dang it, why did I do that?
-    Lola : It's ok... she was probably just upset that you called her dumb.
-    Andy: What! I didn’t say that!
-    Lola: Well, you told her the answer. That’s basically calling her dumb.
-Andy : Can you talk to Diana with me? I wasn’t trying to say she was dumb. #emotion:neutral
+Lola : She was probably just upset that you called her dumb.
+Andy: What! I didn’t say that!
+Lola: Well, you told her the answer. That’s basically calling her dumb.
+Andy : Fudge. Really? Can you talk to Diana with me? I wasn’t trying to say she was dumb. #emotion:neutral
 Andy : But I don’t think she’ll listen to me and I don’t want to hear her say nerd again.
 Lola: I’ll go with you. But let me talk to her first.
 ===
@@ -573,13 +571,13 @@ title: Diana_Bully_End_Won
 Diana: Yes! Yes! Yes! I get it now! I get it! #emotion:cheeky
 Diana: Wow you guys are so smart. Thank you! #emotion:neutral
 Lola : Where did you even learn the word nerd anyways?
-Diana: My brother Evan and his friend James say it allllll the time!
+Diana: My brother Daniel and his friend James say it allllll the time!
 Diana: They’re always playing on the Xbox and always yelling nerrrrrds.
 Diana: I asked my mom what it meant and she said it was someone who’s really smart.
 Andy: Well… she’s right but it’s also mean to say. #emotion:neutral
 Diana: I’m sorry, Andy. I didn’t know. I’ll stop calling you that. But promise to keep helping me with math! #emotion:upset
 Andy: If you keep your promise then yeah! #emotion:happy
-Diana: I should tell Evan and James too! Nerds are good, not bad. #emotion:cheeky
+Diana: I should tell Daniel and James too! Nerds are good, not bad. #emotion:cheeky
 ===
 
 title: Diana_Bully_End_Lost
@@ -1077,7 +1075,7 @@ James : WHAT IS WRONG WITH YOU? #emotion:yelling
     James : But you’re taking everything that’s mine! That's why! #emotion:angry
     Lola : I’m taking what’s yours? How does that make sense? I didn’t steal anything from you.
     James : You’re taking them away from me. They’re not listening to me because of YOU! #emotion:yelling
-    -> Lola : Why do you need them to listen to you? <<if $sammy_told_james_family>>
+    -> Lola : Why do you need them to listen to you? //<<if $sammy_told_james_family>>
         James : Because that’s how it’s supposed to be. #emotion:scorn
         Lola : Why do you keep saying that? You can’t control everyone. #emotion:angry
         Lola : Things change. And they should change. What you’re doing isn’t fair.

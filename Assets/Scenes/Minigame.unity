@@ -640,7 +640,7 @@ MonoBehaviour:
     minigame: {fileID: 1712756315}
     instructions: Drag the letters into the right slots to unscramble the word!
     countdownPrompt: Spell!
-    gameTime: 7
+    gameTime: 9
   - type: 3
     minigameCanvas: {fileID: 1281881812}
     minigame: {fileID: 1281881815}
@@ -658,7 +658,7 @@ MonoBehaviour:
     minigame: {fileID: 2032554140}
     instructions: Drag the letters into the right slots to unscramble the word!
     countdownPrompt: Spell!
-    gameTime: 8
+    gameTime: 10
   - type: 6
     minigameCanvas: {fileID: 169060200}
     minigame: {fileID: 169060203}
@@ -670,25 +670,25 @@ MonoBehaviour:
     minigame: {fileID: 1522423962}
     instructions: Drag the letters into the right slots to unscramble the word!
     countdownPrompt: Spell!
-    gameTime: 10
+    gameTime: 12
   - type: 8
     minigameCanvas: {fileID: 649337453}
     minigame: {fileID: 649337456}
     instructions: Drag the letters into the right slots to unscramble the word!
     countdownPrompt: Spell!
-    gameTime: 10
+    gameTime: 12
   - type: 9
     minigameCanvas: {fileID: 197029834}
     minigame: {fileID: 197029836}
     instructions: Drag the letters into the right slots to unscramble the word!
     countdownPrompt: Spell!
-    gameTime: 10
+    gameTime: 12
   - type: 10
     minigameCanvas: {fileID: 161625662}
     minigame: {fileID: 161625664}
     instructions: Drag the letters into the right slots to unscramble the word!
     countdownPrompt: Spell!
-    gameTime: 10
+    gameTime: 12
   - type: 11
     minigameCanvas: {fileID: 1264704328}
     minigame: {fileID: 1264704331}
@@ -707,6 +707,18 @@ MonoBehaviour:
     instructions: Click and drag to connect the stitches!
     countdownPrompt: Sew!
     gameTime: 5
+  - type: 14
+    minigameCanvas: {fileID: 785085563}
+    minigame: {fileID: 785085566}
+    instructions: Click the numbers in the right order!
+    countdownPrompt: Count!
+    gameTime: 9
+  - type: 15
+    minigameCanvas: {fileID: 1281881812}
+    minigame: {fileID: 1281881815}
+    instructions: Spam the spacebar to overpower!
+    countdownPrompt: Wrestle!
+    gameTime: 8
   minigameBGCanvas: {fileID: 766644435}
   timerBar: {fileID: 1646590979}
   instructionsText: {fileID: 885486621}
@@ -2295,11 +2307,12 @@ MonoBehaviour:
   - HATE
   - BABY
   - MOON
-  - MEAN
   - ENVY
-  - BRAT
   - FEAR
   - HURT
+  - BITE
+  - KING
+  - PLAY
   letterCards:
   - {fileID: 1975500342}
   - {fileID: 744124446}
@@ -17202,11 +17215,12 @@ MonoBehaviour:
   - HATE
   - BABY
   - MOON
-  - MEAN
   - ENVY
-  - BRAT
   - FEAR
   - HURT
+  - BITE
+  - KING
+  - PLAY
   letterCards:
   - {fileID: 324009551}
   - {fileID: 1964938941}

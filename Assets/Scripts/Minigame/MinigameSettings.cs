@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public enum MinigameType { marbles, counting, word, arm, sewing, word2, sewing2, word3,word4,word5,word6, sewing3, sewing4, sewing5}
+public enum MinigameType { marbles, counting, word, arm, sewing, word2, sewing2, word3,word4,word5,word6, sewing3, sewing4, sewing5, countingB, armB}
 
 [Serializable]
 //universal settings for all the minigames 
