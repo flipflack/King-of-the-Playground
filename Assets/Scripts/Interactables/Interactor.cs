@@ -26,8 +26,10 @@ public class Interactor : MonoBehaviour
     void Update()
     {
 
-        // no talking while the map is open (the map turns off canMove)
-        if (player != null && !player.canMove) return;
+        // no talking (and no E bubble) while the map or the Afterschool intro is on (they turn off canMove)
+        bool canTalk = player == null || player.canMove;
+        if (interactPrompt != null) interactPrompt.SetActive(canTalk && currentInteractable != null);
+        if (!canTalk) return;
 
         if(Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && currentInteractable != null)
         {

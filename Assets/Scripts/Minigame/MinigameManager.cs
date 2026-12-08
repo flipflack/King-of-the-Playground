@@ -17,6 +17,7 @@ public class MinigameManager : MonoBehaviour
     [SerializeField] private GameObject minigameBGCanvas;
     [SerializeField] private Slider timerBar;
     [SerializeField] private TextMeshProUGUI instructionsText;
+    [SerializeField] private GameObject instructionsBanner;   // the banner picture behind the instructions
     [SerializeField] private TextMeshProUGUI countdownText;
 
     //yarnspinner dialogue (found at runtime, it's in the Confrontation scene)
@@ -87,6 +88,11 @@ public class MinigameManager : MonoBehaviour
         //turning on everything for the selected mg
         minigameBGCanvas.SetActive(true);
         instructionsText.text = currentSettings.instructions;
+
+        // James's minigames: players already know them, so James's progress bar takes the banner's spot
+        bool showInstructions = !BossDifficulty.IsBossPhase;
+        instructionsText.gameObject.SetActive(showInstructions);
+        if (instructionsBanner != null) instructionsBanner.SetActive(showInstructions);
         currentSettings.minigameCanvas.SetActive(false);
         currentTime = currentSettings.gameTime;
         if (BossDifficulty.IsBossPhase && currentSettings.type == MinigameType.arm) currentTime += 3f;   // James's arm wrestle gets 3 extra seconds

@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Andy
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Data
   npcName: Andy
+  yarnName: 
+  alsoInScene: []
   startingNode: Andy_Victim_Start
   endingNode: Andy_Victim_End
   npcSprite: {fileID: 4606157284126940538, guid: e853c79428415954b9ffdf3a6655f6d6, type: 3}
@@ -20,7 +22,13 @@ MonoBehaviour:
   confrontationOffset: {x: 0, y: -1}
   confrontationScale: 0.247
   facesRight: 1
+  extraFacesLola: 0
+  talkedSprite: {fileID: 0}
+  afterSprite: {fileID: 0}
+  hideWhenDone: {fileID: 0}
+  afterOnlyIf: 
   startingEmotion: dazed
+  endingEmotion: 
   emotionSprites:
   - emotion: neutral
     sprite: {fileID: -5215021083913589148, guid: 7ea811ff47e8ede429dc9ea91cc4b33c, type: 3}
@@ -41,11 +49,13 @@ MonoBehaviour:
     sprite: {fileID: -7638896255455866859, guid: 3ec0ab1b3c5baca4d9dbd90bb47b09f0, type: 3}
     talkingSprite: {fileID: 4295835200938345366, guid: 5dc31ccc97c9e5949936ead6c781a46d, type: 3}
   doneLines:
-  - "Did you know some frogs can freeze and still be alive?"
-  - "Diana said hi to me today!"
+  - Did you know some frogs can freeze and still be alive?
+  - Diana said hi to me today!
+  mustTalkToFirst: {fileID: 0}
+  notYetLines: []
   waitingLines:
-  - "Can you talk to Diana first?"
-  - "I don't want to hear her say nerd again."
+  - Can you talk to Diana first?
+  - I don't want to hear her say nerd again.
   lolaCanGoBehind: 1
-  behindLineY: -1.65
+  behindLineY: -1.61
   currentPhase: 0

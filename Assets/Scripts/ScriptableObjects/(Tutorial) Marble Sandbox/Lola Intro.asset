@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b738fedce6b9d0f4b9ddf2563aa528eb, type: 3}
+  m_Name: Lola Intro
+  m_EditorClassIdentifier: Assembly-CSharp::NPC_Data
+  npcName: Lola Intro
+  yarnName: 
+  alsoInScene: []
+  startingNode: Lola_Afterschool_Intro
+  endingNode: 
+  npcSprite: {fileID: 0}
+  backgroundSprite: {fileID: 8860599639000135104, guid: cdd1388181e5ee44fb6930d7d51b2ffe, type: 3}
+  confrontationOffset: {x: 0, y: 0}
+  confrontationScale: 1
+  facesRight: 0
+  extraFacesLola: 0
+  talkedSprite: {fileID: 0}
+  afterSprite: {fileID: 0}
+  hideWhenDone: {fileID: 0}
+  afterOnlyIf: 
+  startingEmotion: 
+  endingEmotion: 
+  emotionSprites: []
+  doneLines: []
+  mustTalkToFirst: {fileID: 0}
+  notYetLines: []
+  waitingLines: []
+  lolaCanGoBehind: 0
+  behindLineY: -1.4
+  currentPhase: 0

@@ -27,6 +27,9 @@ public class ComicCutscene : MonoBehaviour
     private static ComicCutscene instance;
     private Transform comic;
 
+    // true while comic panels are on screen (James's progress bar hides then)
+    public static bool OnScreen => instance != null && instance.comic != null;
+
     public static void Play(string node, string nextScene)
     {
         nodeToPlay = node;

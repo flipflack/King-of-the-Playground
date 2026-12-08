@@ -9,6 +9,7 @@ public class MusicManager : MonoBehaviour
 {
     private AudioSource music;
     private AudioSource sounds;
+    private AudioSource ambience;   // looping background noise, like the canteen chatter
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Create()
@@ -21,6 +22,9 @@ public class MusicManager : MonoBehaviour
         music = gameObject.AddComponent<AudioSource>();
         music.loop = true;
         sounds = gameObject.AddComponent<AudioSource>();
+        ambience = gameObject.AddComponent<AudioSource>();
+        ambience.loop = true;
+        ambience.volume = 0.5f;
         SceneManager.sceneLoaded += OnSceneLoaded;
         SceneManager.sceneUnloaded += OnSceneUnloaded;
     }
@@ -34,6 +38,7 @@ public class MusicManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        if (ambience != null && !ComicCutscene.Playing) ambience.Stop();   // background noise ends with its scene
         if (ComicCutscene.Playing) { if (music != null) music.Stop(); }   // comics start their own music
         else if (scene.name == "StartingScreen") PlaySong("Title Music");
         else if (scene.name == "Confrontation") PlaySong(James() ? "James Encounter" : "Regular Quest");
@@ -67,6 +72,15 @@ public class MusicManager : MonoBehaviour
     {
         MusicManager manager = FindAnyObjectByType<MusicManager>();
         manager.sounds.PlayOneShot(Resources.Load<AudioClip>("Sounds/" + soundName));
+    }
+
+    // Yarn: <<play_ambience "Canteen">>  (any sound in Resources/Sounds, loops under the music until the scene changes)
+    [YarnCommand("play_ambience")]
+    public static void PlayAmbience(string soundName)
+    {
+        MusicManager manager = FindAnyObjectByType<MusicManager>();
+        manager.ambience.clip = Resources.Load<AudioClip>("Sounds/" + soundName);
+        manager.ambience.Play();
     }
 
     private void PlaySong(string songName)
