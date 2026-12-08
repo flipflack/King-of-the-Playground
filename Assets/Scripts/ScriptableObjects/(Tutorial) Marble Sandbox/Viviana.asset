@@ -45,4 +45,6 @@ MonoBehaviour:
   - Go away
   - Uhh.. what are you looking at??
   - Weird..
+  lolaCanGoBehind: 1
+  behindLineY: -1.36
   currentPhase: 0

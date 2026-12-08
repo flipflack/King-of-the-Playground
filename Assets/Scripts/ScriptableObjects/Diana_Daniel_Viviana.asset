@@ -57,4 +57,6 @@ MonoBehaviour:
   mustTalkToFirst: {fileID: 0}
   notYetLines: []
   waitingLines: []
+  lolaCanGoBehind: 1
+  behindLineY: -1.65
   currentPhase: 0

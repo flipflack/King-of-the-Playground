@@ -1288,6 +1288,24 @@ MonoBehaviour:
     continueStar: {fileID: 0}
     textColor: {r: 0.24, g: 0.16, b: 0.12, a: 1}
     nameColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
+  - characterName: Dad
+    crayon: {fileID: 2841543868551904967, guid: 396bd0736cd687b48aa2ea55d790302a, type: 3}
+    boxBackground: {fileID: 0}
+    continueStar: {fileID: 0}
+    textColor: {r: 0.24, g: 0.16, b: 0.12, a: 1}
+    nameColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
+  - characterName: '???'
+    crayon: {fileID: -3193429380816312344, guid: 1c05d6f58036c294bb540b55e53b3ad2, type: 3}
+    boxBackground: {fileID: 0}
+    continueStar: {fileID: 0}
+    textColor: {r: 0.24, g: 0.16, b: 0.12, a: 1}
+    nameColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
+  - characterName: '??'
+    crayon: {fileID: -3193429380816312344, guid: 1c05d6f58036c294bb540b55e53b3ad2, type: 3}
+    boxBackground: {fileID: 0}
+    continueStar: {fileID: 0}
+    textColor: {r: 0.24, g: 0.16, b: 0.12, a: 1}
+    nameColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
   hideCrayonForNarrator: 1
   playerName: Lola
 --- !u!225 &804828029
@@ -2014,7 +2032,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8816714531474495063, guid: 84cd2c3cfa3c14f40a01a3dcff969e55, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5e2b69614aa3463b8563b431d0f6239e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2071,7 +2089,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lolaRenderer: {fileID: 1600000003}
   npcRenderer: {fileID: 1068261966}
-  playerName: Lola
+  playerName: Lola, Mouse Knight
   extraRenderers:
   - {fileID: 1700000003}
   - {fileID: 1700000013}
@@ -2086,24 +2104,24 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ceba1920e6f96b04497bd3033ce1af00, type: 2}
   - {fileID: 11400000, guid: 6f3fc0b5582812e408865f861f71a0c2, type: 2}
   - {fileID: 11400000, guid: 192aa3992a6ee764bbf79319eb04ac1b, type: 2}
-  lolaDefault: {fileID: -8816714531474495063, guid: 84cd2c3cfa3c14f40a01a3dcff969e55, type: 3}
+  lolaDefault: {fileID: 21300000, guid: 5e2b69614aa3463b8563b431d0f6239e, type: 3}
   lolaStartingEmotion: neutral
   lolaEmotions:
   - emotion: neutral
-    sprite: {fileID: -8816714531474495063, guid: 84cd2c3cfa3c14f40a01a3dcff969e55, type: 3}
-    talkingSprite: {fileID: 4931143046217468600, guid: e157b3771b312c0438efb5ff42c31670, type: 3}
+    sprite: {fileID: 21300000, guid: 5e2b69614aa3463b8563b431d0f6239e, type: 3}
+    talkingSprite: {fileID: 21300000, guid: 110d95a36edb49639978c27c32e3b261, type: 3}
   - emotion: happy
-    sprite: {fileID: 4931143046217468600, guid: ead3df5eedaa0714eb37f8524c72fac8, type: 3}
-    talkingSprite: {fileID: 4931143046217468600, guid: ead3df5eedaa0714eb37f8524c72fac8, type: 3}
+    sprite: {fileID: 21300000, guid: 2377afaba4af49b5baf24ab195030899, type: 3}
+    talkingSprite: {fileID: 21300000, guid: de773dbc77ac43ad9e09a3a3ec63bd65, type: 3}
   - emotion: upset
-    sprite: {fileID: -8816714531474495063, guid: e28d973961d22f442a8997fc0561f400, type: 3}
-    talkingSprite: {fileID: -8816714531474495063, guid: e28d973961d22f442a8997fc0561f400, type: 3}
+    sprite: {fileID: 21300000, guid: 70019c625f32435585bb7a8c09da9d21, type: 3}
+    talkingSprite: {fileID: 21300000, guid: 70019c625f32435585bb7a8c09da9d21, type: 3}
   - emotion: crying
-    sprite: {fileID: 2231975345489546528, guid: ca407accc62b5bf4ab45b7cae48acc6d, type: 3}
-    talkingSprite: {fileID: -8577656166026509192, guid: a2e541ff536b7fd45a772289c8997bad, type: 3}
+    sprite: {fileID: 21300000, guid: 6db06fba6b70498f8558251fd56629d3, type: 3}
+    talkingSprite: {fileID: 21300000, guid: 6db06fba6b70498f8558251fd56629d3, type: 3}
   - emotion: angry
-    sprite: {fileID: -1713032522744117342, guid: 5a90726d815bf334d93a6a8fd0c9fd14, type: 3}
-    talkingSprite: {fileID: -4776784981901291430, guid: 65907e2ec50e15044a54588b895cf242, type: 3}
+    sprite: {fileID: 21300000, guid: 5a90726d815bf334d93a6a8fd0c9fd14, type: 3}
+    talkingSprite: {fileID: 21300000, guid: e92cba97e5bd493d8647cd053fee4ddf, type: 3}
   dimListener: 1
   listenerColor: {r: 0.65, g: 0.65, b: 0.65, a: 1}
   flapInterval: 0.12
@@ -2346,6 +2364,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b486872080cb4f4ea779747a41d9f34b, type: 3}
   - {fileID: 21300000, guid: 5630748fdf174127a335f34d7b2065c0, type: 3}
   - {fileID: 21300000, guid: 2aebc21f50bb476e99735649df7d7982, type: 3}
+  - {fileID: 21300000, guid: c68d2a00f3ce4cd082495c61c65fa2c6, type: 3}
+  - {fileID: 21300000, guid: ac76816c28574f2c85596ddf1a905640, type: 3}
   panelFadeTime: 0.5
   comicDialogBox: {fileID: 21300000, guid: d60b290be9d64480b5516baf05f4938a, type: 3}
   boxY: -390
@@ -2856,11 +2876,11 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 0
+  m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_PressedColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1

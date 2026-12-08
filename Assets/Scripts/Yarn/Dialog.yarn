@@ -42,6 +42,7 @@ Dad: Hmm… How about you take Mr. Moon?
 Dad: That way mom can be with you.
 <<show_panel "cutscene_prologue1_3">>
 Dad: Alright little lady, come on. Let’s get you to school.
+<<hide_dialog_box>>
 <<fade_out>>
 <<jump Prologue_Cutscene_2>>
 ===
@@ -52,17 +53,20 @@ title: Prologue_Cutscene_2
 <<clear_panels>>
 <<play_music "Cutscene 2 - Track 5">>
 <<show_panel "cutscene_prologue2_0">>
+<<wait 1>>
 <<fade_in>>
 ??? : Is that a plushie in your bag?
-<<show_panel "cutscene_prologue2_1">>
 ???: What are you a baby?
-<<show_panel "cutscene_prologue2_2">>
+<<show_panel "cutscene_prologue2_1">>
 Lola : No!! Give it back, it's mine!
-<<show_panel "cutscene_prologue2_3">>
+<<show_panel "cutscene_prologue2_2">>
 ??? : Aww how cute the baby’s got a bunny
+<<show_panel "cutscene_prologue2_3">>
 Lola : I said give it back!
 ??: No it’s mine now little baby
+<<hide_dialog_box>>
 <<show_panel "cutscene_prologue2_4">>
+<<wait 3>>
 <<fade_out>>
 ===
 
@@ -124,18 +128,18 @@ Viviana : Just take the dumb marbles. I don’t want them anyways.
 
 title: Grace_Victim_Start
 ---
-Grace : sniffle #emotion:sad
+Grace : <i>sniffle</i> #emotion:sad
 Lola : Um… Are you okay?
-Grace : sniffle… sniffle
-Grace : no
+Grace : <i>sniffle… sniffle</i>
+Grace : <size=75%><i>no</i></size>
 Lola: What happened? Are you crying?
-Grace: it’s um mu uh
+Grace: *mumbles* <size=75%>it’s um mu uh</size>
 Lola: What?
 Grace : My pixie dust…
-Lola : Woah, are you a fairy? I love fairies!
-Lola : Silvermist is my favorite! Who’s yours?
+Lola : Woah, are you a fairy? I love fairies! #emotion:happy
+Lola : Silvermist is my favorite! Who’s yours? #emotion:happy
 Grace : I like Fawn. She has all the animals. #emotion:neutral
-Lola : Yeah she’s so cool too! Well, maybe I can help you find your pixie dust. What does it look like?
+Lola : Yeah she’s so cool too! Well, maybe I can help you find your pixie dust. What does it look like? #emotion:happy
 Grace : My pixie dust is in a Tinkerbell bag. They’re glass and yellow. Some of them are super special too, they're the blue ones.
 Grace : But I didn’t lose them. Viviana has them. #emotion:upset
 Grace : She keeps saying they got lost.
@@ -152,13 +156,13 @@ title: Grace_Victim_Questions
     Lola : I don’t know him. He had a red beanie and a stupid skull hoodie. #emotion:angry
     Grace : Oh hmm… I think that’s James. #emotion:neutral
     Grace : He takes stuff all the time!! Everyone knows him. #emotion:upset
-    Grace : He calls himself King of the playground. #emotion:neutral
+    Grace : He calls himself <b>King of the playground</b>. #emotion:neutral
     Lola : Do you know where he is? #emotion:neutral
     Grace : He’s always in that big tower. I can draw a map for you. #emotion:neutral
     Grace : Just come back and I’ll give it to you.
-    Lola: I can go get your pixie dust! We can trade.
+    Lola: I can go get your pixie dust! We can trade. #emotion:happy
     <<set $knows_james_name to true>>
--> Lola : Maybe I can pretend to play with her and steal them back for you!
+-> Lola : Maybe I can pretend to play with her and steal them back for you! #emotion:happy
     Grace : Woah you can do that? #emotion:surprised
     Lola : For a fellow fairy! I will find Viviana and get your pixie dust. #emotion:neutral
     Grace: Wowowow thank you! I think she’s in the sandbox. #emotion:happy
@@ -167,33 +171,33 @@ title: Grace_Victim_Questions
 title: Grace_Victim_End
 ---
 Grace : Wait, is that… #emotion:surprised
-Lola : Yup! I got your pixie dust back! #npc:neutral
+Lola : Yup! I got your pixie dust back! #npc:neutral #emotion:happy
 Grace : Wowowow! Oh my gosh! #emotion:happy
 Grace : How did you do that? #emotion:surprised
-Lola : I played a game with Viviana.
+Lola : I played a game with Viviana. #emotion:neutral
 Grace : You won? Viviana hates losing. #emotion:surprised
 Grace : Wowowow! Let’s be fairy friends? #emotion:happy
 Grace : Here! You can keep this one!
 Lola : Really?
 Grace : Yeah! It's a powerful blue pixie dust!
-Lola : Wow, it's so cool! Thank you!
+Lola : Wow, it's so cool! Thank you! #emotion:happy
 <<if $knows_james_name>>
     Grace: Oh here’s your map! I drew the other parts of the park too. #emotion:happy
     Grace: Some kids here might help you get to James. #emotion:neutral
     Grace: It’s hard to get to his Tower if you don’t get his attention first.
     Grace: He’s got some dumb guards around. I don’t know why they play with him. They’re mean too. #emotion:upset
     Grace: The only way to him is through his guards. Like Viviana. I’m sure she will tell him soon. She hates losing.
-    Lola: Ok got it! Thank you for the map!
+    Lola: Ok got it! Thank you for the map! #emotion:happy
     <<unlock_map>>
 <<else>>
-    Lola: I’m definitely going to need some power if I want to get my bunny back.
+    Lola: I’m definitely going to need some power if I want to get my bunny back. #emotion:neutral
     Grace: Did you get your bunny stolen too? #emotion:surprised
     Lola: Yeah ,at school. Some stupid boy took him. #emotion:angry
     Grace : Who was it? #emotion:neutral
     Lola : I don’t know. He had a red beanie and a stupid skull hoodie. #emotion:angry
     Grace : I think that’s James.
     Grace : He takes stuff all the time!! Everyone knows him. #emotion:upset
-    Grace : He calls himself King of the Playground. #emotion:neutral
+    Grace : He calls himself <b>King of the Playground</b>. #emotion:neutral
     Lola : Do you know where he is? #emotion:neutral
     Grace : He’s always in that big tower. I can draw a map for you. #emotion:neutral
     *hands you map*
@@ -202,20 +206,20 @@ Lola : Wow, it's so cool! Thank you!
     Grace: It’s hard to get to his Tower if you don’t get his attention first.
     Grace: He’s got some dumb guards around. I don’t know why they play with him. They’re mean too. #emotion:upset
     Grace: The only way to him is from them. Like Viviana. I’m sure she told him. She hates losing.
-    Lola: Ok got it! Thank you for the map!
+    Lola: Ok got it! Thank you for the map! #emotion:happy
     <<unlock_map>>
 <<endif>>
 ===
 
 title: Daisy_Victim_Start
 ---
-Lola : Oh hello! Is that The Wizard Whiz?
+Lola : Oh hello! Is that The Wizard Whiz? #emotion:happy
 Daisy : Yes! I love this book. Erza is my favourite! She’s so smart. #emotion:happy
-Lola : I watched the movie. I liked that they had magic.
-Lola: Have you read the Upside Down Magic books? Those are my favorite.
+Lola : I watched the movie. I liked that they had magic. #emotion:happy
+Lola: Have you read the Upside Down Magic books? Those are my favorite. #emotion:happy
 Daisy : Oh My Gosh, I love that series, it's splendid! #emotion:happy
 Daisy : You would love The Wizard Whiz books then! Trust me they’re so much better than the movies. #emotion:smiling
-Lola : I tried but I don’t think I’m that good at reading yet.
+Lola : I tried but I don’t think I’m that good at reading yet. #emotion:neutral
 Daisy: Why don’t you sit next to me and we can read it together! #emotion:smiling
 Daisy: Just tell me if there’s words you don’t know. #emotion:neutral
 Lola: Um. I think that boy is staring at us.
@@ -237,10 +241,10 @@ title: Daisy_Victim_Questions
     <<set $asked_daisy_book to true>>
     Daisy : When Ezra saves everyone from the Sorceress’s Snare! #emotion:happy
     Daisy : They would’ve been so dead if it weren’t for her smart thinking. #emotion:happy
-    Lola : Yeah I remember watching that part, it was cool! #emotion:neutral
+    Lola : Yeah I remember watching that part, it was cool! #emotion:happy
     Daisy : Right! She’s always helping get out of trouble. #emotion:smiling
     <<jump Daisy_Victim_Questions>>
--> Lola : Do you want me to talk to Kevin?
+-> Lola : Do you want me to talk to Kevin? #emotion:neutral
     Daisy : Sure? I mean if you want, yeah. #emotion:neutral
     Daisy : I want to know why he's treating me this way… #emotion:annoyed
     Daisy : But I don’t know if I could ask. #emotion:neutral
@@ -277,7 +281,7 @@ Kevin : Okay.. #emotion:embarrassed
 title: Daisy_Victim_End_Lost
 ---
 Daisy: Oh hey how’d that go? Isn’t he just unbearable? #emotion:annoyed
-Lola: I think he likes you.
+Lola: I think he likes you. #emotion:happy
 Daisy: Haha yeah right. Kevin? Ew. #emotion:disgust
 ===
 
@@ -311,10 +315,10 @@ title: Kevin_Bully_Questions
     <<set $asked_kevin_writing to true>>
     Kevin : A story… #emotion:avoidant
     Kevin : Pete the Cat. #emotion:neutral
-    Lola : Aw cute.
+    Lola : Aw cute. #emotion:happy
     Kevin : What! Not cute, it's a book and it’s not kiddy for my age! #emotion:annoyed
     Kevin : Everyone is already at an advanced reading level. I’m not, but reading those older kid books is so annoying,.hat's with all the words? #emotion:annoyed
-    Lola : Yeah, big words are hard. I’m not that good either.
+    Lola : Yeah, big words are hard. I’m not that good either. #emotion:neutral
     Lola: Can I try to help you? Daisy was helping me read Harry Potter.
     Kevin: D-daisy? Of course she would help you. She's nice to everyone. #emotion:embarrassed
     Lola: You know, I’m sure Daisy could help you too.
@@ -402,9 +406,9 @@ title: Kevin_Bully_End_Won
 Kevin : WOAH! #emotion:shocked
 Kevin : I DID IT! #emotion:happy
 Kevin : I READ IT! #emotion:happy
-Lola : You did!
+Lola : You did! #emotion:happy
 Kevin : Wait! I’m the best… #emotion:happy
-Lola : You should write something for Daisy.
+Lola : You should write something for Daisy. #emotion:neutral
 Kevin : Like what? #emotion:neutral
 Lola : What do you like about her?
 Kevin : She has a big book. #emotion:embarrassed
@@ -478,14 +482,14 @@ title: Diana_Bully_Start
 ---
 <<set $talked_to_diana to true>>
 Diana : Hi! I like your hair. Do you want to play with me? #emotion:neutral
-Lola : Hi! Sure, I’ll play with you.
+Lola : Hi! Sure, I’ll play with you. #emotion:happy
 Diana: What’s your name? I’m Diana! Let’s go play on the slide.
-Lola: I’m Lola! And I like your hair too.
--> Lola : Do you know Andy?
+Lola: I’m Lola! And I like your hair too. #emotion:happy
+-> Lola : Do you know Andy? #emotion:neutral
     Diana: Yeah I know him. He’s a nerrrrrd. #emotion:cheeky
     Lola: Why’d you call him a nerd?
     Diana: Cause he is one. He’s so smart. I wish I was that smart. #emotion:neutral
-    Lola: You know, he could help you study. I could help you too!
+    Lola: You know, he could help you study. I could help you too! #emotion:happy
     Diana: Andy doesn’t like me. He runs away every time I talk to him. #emotion:upset
     Lola: It’s probably cause you call him a nerd. #emotion:angry
     Andy: Um hi Diana… #emotion:neutral
@@ -542,7 +546,7 @@ title: Diana_Bully_Midpoint_Lost
 ---
 Diana: Ughhhh!! This is too hard. I’m never going to be smart like you. #emotion:frustrated
 Diana: It’s pointless!! I’ll never be a nerd. #emotion:upset
-Lola: It’s ok! Come on, let's try one more time.
+Lola: It’s ok! Come on, let's try one more time. #emotion:happy
 Andy: Yeah, don’t give up! #emotion:excited
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "counting">>
@@ -650,7 +654,7 @@ title: Evan_Victim_End
 title: Evan_Victim_End_Won
 ---
 Evan: No way! You got my lunch box back! How? #emotion:happy
-Lola: Easy, I beat Daniel in an arm wrestle.
+Lola: Easy, I beat Daniel in an arm wrestle. #emotion:happy
 Evan: An arm wrestle?? Woah? You must be crazy strong.
 Evan: I bet you could beat up James too.
 ===
@@ -687,11 +691,11 @@ title: Daniel_Bully_Questions
     Daniel: Even if I take you to him you’d just cry your way home.
     Lola: Not true! You’re a crybaby!
     Daniel: Me? HA! Yeah right I bet I could beat you in an arm wrestle right now and you’d cry. #emotion:annoyed
-    Lola: Bring it! And if you lose you have to give me back Evan’s lunch box.
+    Lola: Bring it! And if you lose you have to give me back Evan’s lunch box. #emotion:happy
     Daniel: Deal! #emotion:taunt
     <<set $minigame_won to false>>
     <<start_minigame MinigameManager "arm">>
--> Lola : Give me back Evan’s lunch box
+-> Lola : Give me back Evan’s lunch box #emotion:neutral
     Daniel: Evan? You mean Wheezie? HA! Did he send you up here cause he couldn’t climb up himself? #emotion:taunt
     Lola: You pushed him! #emotion:angry
     Daniel: No I didn’t. He pushed himself. It’s Wheezie. #emotion:annoyed
@@ -756,7 +760,7 @@ Daniel : Huh.. #npc:annoyed
 Daniel : I lost? To a girl?
 Lola : Yeah you did, now give me the lunch box. #emotion:neutral
 Daniel: Ugh. Whatever. Take it. I’m telling James. New girl’s another lamer.
-Lola: Yeah, tell him you lost to me too! At that he should watch out.
+Lola: Yeah, tell him you lost to me too! At that he should watch out. #emotion:happy
 Daniel: SHUT UP! You couldn’t beat him if you tried. You barely beat me. #emotion:angry
 ===
 
@@ -776,13 +780,13 @@ Ellie : Oh no… Do you still want to join my tea party? #emotion:happy
 Lola : Sure. What part are you on?
 Ellie: Lady Sprinkles is having her royal tea party with all of the other princesses but now her knight is here! Here, that’s you! #emotion:happy
 *Lola picks up the mouse plushie that Ellie hands her*
-Mouse Knight: Hello my queen! I have returned.
+Mouse Knight: Hello my queen! I have returned. #emotion:happy
 Lady Sprinkles: Ah my knight! Have you brought back the pastries I requested?
-Mouse Knight: Yes I have here you go!
+Mouse Knight: Yes I have here you go! #emotion:happy
 Lady Sprinkles: Mmm yummy. How tasty! Princesses, you must try these cupcakes.
 Lady Sprinkles: Princess Bear stop looking at my knight! He’s cute but he’s mine!
 Princess Bear: That’s too bad! Because me and the knight are in love!
-Mouse Knight: It’s true! I’m sorry my queen!
+Mouse Knight: It’s true! I’m sorry my queen! #emotion:neutral
 Lady Sprinkles: How dare you betray me! You are not my loyal knight anymore! Leave, both of you!
 Ellie: Hahaha! That was so silly. You’re more fun to play with than Sammy. #emotion:happy
 Lola: Who’s Sammy?
@@ -798,20 +802,20 @@ She’s in her own world. You can hear her voice the princesses in a very dramat
 
 title: Sammy_Bully_Start
 ---
-Lola : Hi! Do you want me to help you with that? My dad told me how to sew.
+Lola : Hi! Do you want me to help you with that? My dad told me how to sew. #emotion:happy
 Sammy : I need to fix this myself! I broke it! It’s almo- Ugh!! #emotion:sad
-Lola : I, The Mouse Knight!! Shall fix this plushie for you!
-Lola : Huzzah!~
-Lola : I, The Mouse Knight, have seen many plushies in need of help. It is my duty to fix these plushies!
+Lola : I, The Mouse Knight!! Shall fix this plushie for you! #emotion:happy
+Lola : Huzzah!~ #emotion:happy
+Lola : I, The Mouse Knight, have seen many plushies in need of help. It is my duty to fix these plushies! #emotion:happy
 Sammy : Um… #emotion:neutral
 Sammy : I don’t think a Mouse Knight would say “Huzzah”... #emotion:neutral
 Sammy : Ugh.. If I don’t fix this plushie James is going to be so mad. #emotion:sad
-Lola: James? Does he want your plushie too?
+Lola: James? Does he want your plushie too? #emotion:neutral
 Sammy: Oh um, forget I said anything. It’s nothing. #emotion:neutral
 Lola : Can I try fixing it for you?
 Sammy : No! If I can’t even fix a plushie myself I suck. #emotion:sad
-Lola : My dad says you never suck! You’re just learning.
-Lola: I can show you. I’m good at sewing now.
+Lola : My dad says you never suck! You’re just learning. #emotion:happy
+Lola: I can show you. I’m good at sewing now. #emotion:happy
 Sammy : Umm. Ok… thank you… #emotion:neutral
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing">>
@@ -830,7 +834,7 @@ title: Sammy_Bully_Midpoint
 title: Sammy_Bully_Midpoint_Won
 ---
 Sammy : Woah, it’s fixed? #emotion:happy
-Lola : Yeah! It was easy- just in, out and across!
+Lola : Yeah! It was easy- just in, out and across! #emotion:happy
 Sammy : Um.. Can you help me sew the arm back too? #emotion:neutral
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing2">>
@@ -873,8 +877,8 @@ Lola: Because I fixed it you have to answer a question.
     Sammy: He told me to steal but maybe I am just a baby. I couldn’t do it, Ellie had to give me a plushie. #emotion:sad
     Sammy: I really do suck. #emotion:sad
     -> Comfort Sammy
-        Lola: I think you’re really brave! He took my plushie too and said I was a baby.
-        Lola: Does it matter that you didn’t steal it? You still got a plushie.
+        Lola: I think you’re really brave! He took my plushie too and said I was a baby. #emotion:happy
+        Lola: Does it matter that you didn’t steal it? You still got a plushie. #emotion:neutral
         Sammy: I stole the first one…. I took Isabelle’s keychain. #emotion:sad
         Sammy: She was so upset and Ms. Mallory had everyone look for it in the classroom. #emotion:sad
         Sammy: I felt so bad. She was crying and everything. #emotion:sad
@@ -892,7 +896,7 @@ Lola: Because I fixed it you have to answer a question.
     Sammy: My mom gave me this kit for just in case but I forgot how to use it. #emotion:neutral
     Sammy: Nothing has been going good today! I just want to go home. #emotion:sad
     -> Comfort Sammy
-        Lola: Hey don’t cry! Look, it’s fixed now.
+        Lola: Hey don’t cry! Look, it’s fixed now. #emotion:happy
         Tiger: Hello Sammy! I’m all better now roar roar
         Sammy: Thank you Lola… sniffle.. #emotion:smile
     -> What do you need the plushie for?
@@ -906,7 +910,7 @@ title: Sammy_Bully_End_Lost
 ---
 Sammy: Thanks for trying Lola… sniffle... #emotion:sad
 Sammy: Maybe James will be fine with a broken stuffie. #emotion:neutral
-Lola: I have this marble Grace gave me. It’s special and blue. You can have it if you want.
+Lola: I have this marble Grace gave me. It’s special and blue. You can have it if you want. #emotion:happy
 Sammy: Thanks... maybe this will work. #emotion:smile
 ===
 
@@ -927,7 +931,7 @@ title: Bully_Interaction_Tower_Start
     Lola : Then what are you doing here? Wimpy?
     Daniel : What did you call me? #emotion:angry
     Lola : Wimpy! You’re so weak you couldn’t even beat me in an arm wrestle.
-    Viviana : Hah! She beat you? Woooow I didn’t know you were that weak. #emotion:surprised
+    Viviana : Hah! She beat you? Woooow I didn’t know you were that weak. #emotion:neutral
     Diana : Wimpy! Wimpy! Wimpyyyyy! #emotion:cheeky
     Diana : Wimpyyyyyyyyyyy. #emotion:cheeky
     Daniel : Shut up Diana! You’re so annoying. #emotion:angry
@@ -1009,12 +1013,12 @@ James : They loved me and gave me everything. And then you came in and ruined ev
 -> Lola : How did I ruin everything? I just want my bunny back.
     James : I’m the king! They’re supposed to listen to me. But you keep messing with that! It’s not fair! #emotion:yelling
     Lola : They’re not your friends! You’re just a big bully!
-    James : What do you know! You think just because you’re new means you can change everything. Just stop!!! #emotion:yelling
+    James : You show up and take them from me, and I'M the bully? You're the real thief here! Just stop!!! #emotion:yelling
 -> Lola: Again? What do you mean again?
-    James : Ugh what? You know what I meant! #emotion:frown
-    James : You think just because you’re new means you can change everything. #emotion:scorn
+    James : …Everybody always picks the new thing. #emotion:sad
+    James : Forget it! You think just because you’re new you can change everything. #emotion:scorn
     Lola : That’s not what I think. I want my bunny back. I don’t care about your rules. #emotion:angry
-    James : I told you that’s not how it works! #emotion:angry
+    James : You don't get to care! You just got here! #emotion:angry
     Lola : What do you mean? These don’t belong to you. You can’t just take things.
     James : Shut up! Yes I can! That’s how it’s always been and it’s not going to change. So just stop!!! #emotion:yelling
 <<detour James_Minigames>>
@@ -1036,12 +1040,13 @@ James : I’m the king. Everything is how it’s supposed to be. So stop trying 
     James : You’re changing them. They’re supposed to listen to me. They’re my friends! #emotion:angry
     Lola : They’re not your friends! You’re just a big bully! You’re mean and a thief.
     Lola : They’ve just gotten used to it. But that’s not fair? I don't understand why you keep doing this.
-    James : What do you know! You think just because you’re new means you can change everything. Just stop!!! #emotion:yelling
+    James : You don't even know them! You showed up yesterday and now you think you're their hero. Just stop!!! #emotion:yelling
 -> Lola: Again? What do you mean again?
     James : Ugh what? You know what I meant! #emotion:frown
-    James : You think just because you’re new means you can try to change everything. #emotion:scorn
+    James : Everything was fine before you came. Now everyone's looking at you instead. #emotion:sad
+    James : You think you're so special just because you’re new. #emotion:scorn
     Lola : That’s not what I think. I want my bunny back. I don’t care about your rules. #emotion:angry
-    James : I told you that’s not how it works! #emotion:angry
+    James : Nobody asked what you want! Nobody even asked you to come here! #emotion:angry
     Lola : What do you mean? These don’t belong to you. You can’t just take things.
     Lola : I don’t understand why everyone is just going along with it. They’ve all just gotten used to it.
     Lola : You’re mean and a thief. You can’t do that, it's not fair.
@@ -1112,8 +1117,8 @@ James : WHAT IS WRONG WITH YOU? #emotion:yelling
         Lola : What do you mean again? I didn’t do anything to you. Did someone take your stuff? #emotion:neutral
         James : No ugh! …that’s not what I meant. Just shut up already! #emotion:angry
         Lola : Then what did you mean?
-        James : UGH just stop! Why would I tell you anything? #emotion:angry
-        James : You’re new and you’re nobody. Just let it go! #emotion:scorn
+        James : Stop looking at me like that! I don't need you feeling sorry for me! #emotion:angry
+        James : You're the one who ruined everything. Just let it go! #emotion:scorn
 <<endif>>
 <<detour James_Minigames>>
 <<set $james_end_won to $james_wins >= 3>>
@@ -1137,7 +1142,7 @@ James : YES! HA! See you can’t win. You can’t have anything. #emotion:smug
         Lola : Their stuff was supposed to be yours? How does that work?
         James : No ugh! That’s not what I meant! Stop asking me questions! #emotion:angry
         Lola : Then what did you mean?
-        James : UGH just stop! Why would I tell you anything? #emotion:angry
+        James : You only came up here to make me look bad in front of everyone! #emotion:angry
         James : You’re just a dumb baby. Just let it go! #emotion:scorn
     -> Lola : Why are you doing this? You don’t have to be so mean.
         James : Yes I do. You wouldn’t get it. #emotion:scorn
@@ -1180,10 +1185,16 @@ Lola : Just give me back the bunny! That’s all I want!
 James : No you can’t have it! I’m not letting go. #emotion:angry
 Lola : Let go of him!! Give it to me! You lost!
 James: I don’t care! You can’t have it!! #emotion:yelling
-*rrrrrrrrrrip*
-Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:upset
+<<show_panel "bunny_rip_0">>
+<<wait 1>>
+<<play_sound "Plushie Ripping">>
+<<show_panel "bunny_rip_1">>
+<<wait 1.5>>
+<<hide_comic>>
+Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:crying
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing3">>
+<<play_music "Title Music">>
 Lola : There, all fixed. #emotion:neutral
 James : Why do you even care so much? #emotion:frown
 Lola : My mom gave it to me. It’s all I have left of her. Don’t you have anything like that? #emotion:upset
@@ -1206,14 +1217,15 @@ James : I don’t know. Everything is changing again and I don’t like it. #emo
 Lola : I was scared of everything changing too.
 Lola : I don’t know anyone or anything here. I was so scared of no one liking me or caring about me. And then some dumb boy took my bunny. #emotion:upset
 James : Sorry… #emotion:sad
-Lola : But that also let me make a lot of friends. It was fun to play with them and help them. #emotion:neutral
+Lola : But that also let me make a lot of friends. It was fun to play with them and help them. #emotion:happy
 James : I don’t think it will be the same for me. #emotion:sad
-Lola : You don’t know unless you try. You should start by giving everyone back their stuff.
-Lola : Then we can all play together tomorrow.
-Lola : I know Ellie already has her royal tea party. Evan could be the royal chef with all his lunch boxes. And Grace can obviously be a fairy.
-Lola: Oh and I know Daisy would make a good wizard! Maybe she’s the one who turns Andy into a real frog.
-Lola : And you could still be king with your guards! Just a nice one this time.
+Lola : You don’t know unless you try. You should start by giving everyone back their stuff. #emotion:neutral
+Lola : Then we can all play together tomorrow. #emotion:happy
+Lola : I know Ellie already has her royal tea party. Evan could be the royal chef with all his lunch boxes. And Grace can obviously be a fairy. #emotion:happy
+Lola: Oh and I know Daisy would make a good wizard! Maybe she’s the one who turns Andy into a real frog. #emotion:happy
+Lola : And you could still be king with your guards! Just a nice one this time. #emotion:happy
 James : Yeah maybe we could. That sounds really fun. #emotion:thinking
+<<back_to_title>>
 ===
 
 title: James_BullyKing_Final_Ending_Lose
@@ -1224,8 +1236,13 @@ Lola : Hey, that’s not fair! Give him back!! #emotion:angry
 James : No you can’t have it! I’m not letting go. #emotion:angry
 Lola : Let go of him!! Give it to me! I don’t care about your stupid games!
 James: I said that’s not how it works! You can’t have it!! You lost!! #emotion:yelling
-*rrrrrrrrrrip*
-Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:upset
+<<show_panel "bunny_rip_0">>
+<<wait 1>>
+<<play_sound "Plushie Ripping">>
+<<show_panel "bunny_rip_1">>
+<<wait 1.5>>
+<<hide_comic>>
+Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:crying
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing4">>
 Lola : Mr. Moon…. I can’t fix him.
@@ -1236,6 +1253,7 @@ Lola : My mom gave it to me. It’s all I have left of her. #emotion:upset
 James : Whatever… Take your stupid ugly plushie back. #emotion:frown
 James : I don’t want it anymore, it’s broken. #emotion:frown
 James : Just get out of here. #emotion:scorn
+<<back_to_title>>
 ===
 
 title: James_BullyKing_Final_Ending_Okay
@@ -1257,8 +1275,13 @@ title: James_BullyKing_Final_Ending_Okay
     Lola : Let go of him!! Give it to me!
     James: That’s not how it works! You can’t have it!! #emotion:yelling
 <<endif>>
-*rrrrrrrrrrip*
-Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:upset
+<<show_panel "bunny_rip_0">>
+<<wait 1>>
+<<play_sound "Plushie Ripping">>
+<<show_panel "bunny_rip_1">>
+<<wait 1.5>>
+<<hide_comic>>
+Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:crying
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing5">>
 <<if $minigame_won>>
@@ -1279,13 +1302,13 @@ Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go
     James : Why does it matter? #emotion:frown
     Lola : If you were nicer maybe everyone would actually care about you instead of having to.
     James : I don’t know. Whatever. Just take your stupid bunny and go. #emotion:frown
-    Lola : You could come play with us tomorrow, you know.
+    Lola : You could come play with us tomorrow, you know. #emotion:happy
     James : The king doesn't play with peasants. #emotion:smug
-    Lola : You can still pretend to be king. Maybe just a nicer one?
+    Lola : You can still pretend to be king. Maybe just a nicer one? #emotion:happy
     James : … #emotion:contemplating
     James : …Maybe after lunch. #emotion:thinking
 <<else>>
-    Lola : Mr. Moon…..
+    Lola : Mr. Moon….. #emotion:upset
     Lola : He’s broken. I can’t fix him…. #emotion:crying
     James : It’s just a dumb bunny. Why do you care so much? #emotion:scorn
     Lola : My mom gave it to me. It’s all I have left of her. #emotion:upset
@@ -1293,9 +1316,10 @@ Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go
     Lola : Really? But I didn’t beat you. And I couldn’t fix him.
     James : I don’t want it anymore. It’s whatever. #emotion:frown
     James : Just get out of here. #emotion:scorn
-    Lola : Thank you.
+    Lola : Thank you. #emotion:happy
     James : Don't thank me. That's weird. Just go. #emotion:frown
 <<endif>>
+<<back_to_title>>
 ===
 
 // 4 random James minigames in a row (hard mode). Counts how many Lola wins in $james_wins.

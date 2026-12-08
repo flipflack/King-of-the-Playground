@@ -7,6 +7,7 @@ using Yarn.Unity;
 // Plays a comic in the Confrontation scene: panels stack on a light blue screen behind the dialog box.
 // Start one with ComicCutscene.Play("Prologue_Cutscene", "(Tutorial) PixieDust Sandbox");
 // Yarn: <<show_panel "picture file name">> fades a panel in, <<clear_panels>> removes them all.
+// show_panel also works in a normal conversation (a quick comic moment): <<hide_comic>> fades it away again.
 public class ComicCutscene : MonoBehaviour
 {
     [SerializeField] private Color backgroundColor = new Color(0.75f, 0.88f, 1f);
@@ -38,11 +39,7 @@ public class ComicCutscene : MonoBehaviour
         instance = this;
         if (!Playing) yield break;   // normal conversation
 
-        Canvas canvas = new GameObject("Comic", typeof(Canvas), typeof(Image)).GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = -1;   // behind the dialog box
-        canvas.GetComponent<Image>().color = backgroundColor;
-        comic = canvas.transform;
+        MakeComicScreen();
         UseComicDialogBox();
 
         yield return null;   // let the DialogueRunner set up first
@@ -50,6 +47,15 @@ public class ComicCutscene : MonoBehaviour
         runner.onDialogueComplete.AddListener(() => SceneManager.LoadScene(sceneAfter));
         runner.StartDialogue(nodeToPlay);
         nodeToPlay = null;
+    }
+
+    private void MakeComicScreen()
+    {
+        Canvas canvas = new GameObject("Comic", typeof(Canvas), typeof(Image)).GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = -1;   // behind the dialog box
+        canvas.GetComponent<Image>().color = backgroundColor;
+        comic = canvas.transform;
     }
 
     private void UseComicDialogBox()
@@ -74,6 +80,12 @@ public class ComicCutscene : MonoBehaviour
     [YarnCommand("show_panel")]
     public static void ShowPanel(string panelName)
     {
+        if (instance.comic == null)   // comic moment in a normal conversation: fade the blue screen in too
+        {
+            instance.MakeComicScreen();
+            FadeIn(instance.comic.GetComponent<Image>());
+        }
+
         Image panel = new GameObject(panelName, typeof(Image)).GetComponent<Image>();
         panel.transform.SetParent(instance.comic, false);
         panel.rectTransform.anchorMin = Vector2.zero;   // fill the screen
@@ -82,8 +94,37 @@ public class ComicCutscene : MonoBehaviour
         panel.sprite = System.Array.Find(instance.panels, p => p.name == panelName);
         panel.preserveAspect = true;
 
-        panel.canvasRenderer.SetAlpha(0f);   // fade in
-        panel.CrossFadeAlpha(1f, instance.panelFadeTime, false);
+        FadeIn(panel);
+    }
+
+    private static void FadeIn(Graphic picture)
+    {
+        picture.canvasRenderer.SetAlpha(0f);
+        picture.CrossFadeAlpha(1f, instance.panelFadeTime, false);
+    }
+
+    // Yarn: <<hide_dialog_box>> fades the dialog box out (it comes back with the next line)
+    [YarnCommand("hide_dialog_box")]
+    public static IEnumerator HideDialogBox()
+    {
+        GameObject box = GameObject.Find("DialogBoxStyle");
+        CanvasGroup group = box.GetComponent<CanvasGroup>();
+        if (group == null) group = box.AddComponent<CanvasGroup>();
+        for (float t = 0; t < instance.panelFadeTime; t += Time.deltaTime)
+        {
+            group.alpha = 1f - t / instance.panelFadeTime;
+            yield return null;
+        }
+        group.alpha = 0f;
+    }
+
+    [YarnCommand("hide_comic")]
+    public static IEnumerator HideComic()
+    {
+        foreach (Graphic picture in instance.comic.GetComponentsInChildren<Graphic>())
+            picture.CrossFadeAlpha(0f, instance.panelFadeTime, false);
+        yield return new WaitForSeconds(instance.panelFadeTime);
+        Destroy(instance.comic.gameObject);
     }
 
     [YarnCommand("clear_panels")]

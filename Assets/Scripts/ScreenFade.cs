@@ -39,6 +39,7 @@ public class ScreenFade : MonoBehaviour
     // fades to black, then loads the scene (it fades back in by itself)
     public static void LoadScene(string sceneName)
     {
+        instance.StopAllCoroutines();   // a fade-in still running would fight the fade-out forever
         instance.StartCoroutine(FadeOutThenLoad(sceneName));
     }
 

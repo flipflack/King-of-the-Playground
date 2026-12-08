@@ -54,4 +54,6 @@ MonoBehaviour:
   waitingLines:
   - "Owwww... my knee still hurts."
   - "Daniel still has my lunch box..."
+  lolaCanGoBehind: 1
+  behindLineY: -1.85
   currentPhase: 0

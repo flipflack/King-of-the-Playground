@@ -129,10 +129,10 @@ TextureImporter:
       name: iconChr_evan_sitting_0
       rect:
         serializedVersion: 2
-        x: 30
-        y: 3
-        width: 827
-        height: 851
+        x: 0
+        y: 0
+        width: 1000
+        height: 1000
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

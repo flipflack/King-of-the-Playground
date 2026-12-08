@@ -129,10 +129,10 @@ TextureImporter:
       name: iconChr_sammy_won_0
       rect:
         serializedVersion: 2
-        x: 165
-        y: 6
-        width: 718
-        height: 847
+        x: 0
+        y: 0
+        width: 1000
+        height: 1000
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

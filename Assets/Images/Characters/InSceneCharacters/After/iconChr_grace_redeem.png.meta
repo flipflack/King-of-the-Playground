@@ -129,10 +129,10 @@ TextureImporter:
       name: iconChr_grace_redeem_0
       rect:
         serializedVersion: 2
-        x: 123
-        y: 8
-        width: 749
-        height: 922
+        x: 0
+        y: 0
+        width: 1000
+        height: 1000
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

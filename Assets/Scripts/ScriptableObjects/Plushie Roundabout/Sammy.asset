@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Sammy
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Data
   npcName: Sammy
+  yarnName: 
+  alsoInScene: []
   startingNode: Sammy_Bully_Start
   endingNode: Sammy_Bully_End
   npcSprite: {fileID: 21300000, guid: fd6620fe05c2445fa6a32774098089e8, type: 3}
@@ -20,11 +22,13 @@ MonoBehaviour:
   confrontationOffset: {x: 0, y: 0}
   confrontationScale: 0.247
   facesRight: 1
+  extraFacesLola: 0
   talkedSprite: {fileID: 0}
   afterSprite: {fileID: 4476983180172476507, guid: 76c33f1267314cb4192f3de1e3f4a01e, type: 3}
   hideWhenDone: {fileID: 0}
   afterOnlyIf: $sammy_won
   startingEmotion: confused
+  endingEmotion: 
   emotionSprites:
   - emotion: neutral
     sprite: {fileID: 21300000, guid: fd6620fe05c2445fa6a32774098089e8, type: 3}
@@ -45,9 +49,12 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: fd6620fe05c2445fa6a32774098089e8, type: 3}
     talkingSprite: {fileID: 21300000, guid: f3c20e26d3a349f482a949a0f939199f, type: 3}
   doneLines:
-  - "My plushie's all better now."
-  - "Sorry I took Ellie's plushie..."
+  - My plushie's all better now.
+  - Sorry I took Ellie's plushie...
   mustTalkToFirst: {fileID: 11400000, guid: 0d5ba798478f6a94b9cdb1f258f5edb1, type: 2}
   notYetLines:
-  - "...Leave me alone."
+  - ...Leave me alone.
+  waitingLines: []
+  lolaCanGoBehind: 1
+  behindLineY: 0.16
   currentPhase: 0

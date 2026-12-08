@@ -43,4 +43,9 @@ MonoBehaviour:
   doneLines:
   - "Did you know some frogs can freeze and still be alive?"
   - "Diana said hi to me today!"
+  waitingLines:
+  - "Can you talk to Diana first?"
+  - "I don't want to hear her say nerd again."
+  lolaCanGoBehind: 1
+  behindLineY: -1.65
   currentPhase: 0

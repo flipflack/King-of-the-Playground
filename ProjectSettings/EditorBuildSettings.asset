@@ -12,10 +12,10 @@ EditorBuildSettings:
     path: Assets/Scenes/Scenes/(Tutorial) PixieDust Sandbox.unity
     guid: 473784a9d1e4c434e9460b4e05f40751
   - enabled: 1
-    path: Assets/Scenes/Scenes/Confrontation.unity
+    path: Assets/Scenes/Confrontation.unity
     guid: 6901ebf3fa72dbe4d8b254aa857cee3c
   - enabled: 1
-    path: Assets/Scenes/Scenes/Minigame.unity
+    path: Assets/Scenes/Minigame.unity
     guid: 5e3c9a7b1f2d4b6c8a0e2f4d6b8c0a1e
   - enabled: 1
     path: Assets/Scenes/Scenes/Numbers Slide.unity

@@ -5,7 +5,7 @@ using UnityEngine;
 public class NPC_Data : ScriptableObject
 {
     public string npcName;
-    // the name they talk under in Yarn, if it's not npcName (the Tower guards group talks as "Daniel")
+    // the name(s) they talk under in Yarn if it's not npcName, comma separated (Tower guards: "Daniel", Ellie: "Ellie, Lady Sprinkles, Princess Bear")
     public string yarnName;
     // other characters standing in this conversation from the start (Diana and Viviana next to Daniel)
     public List<NPC_Data> alsoInScene = new List<NPC_Data>();
@@ -54,6 +54,11 @@ public class NPC_Data : ScriptableObject
 
     // said in a bubble if you talk to them again before their bully is beaten (leave empty to replay their start node)
     [TextArea] public List<string> waitingLines = new List<string>();
+
+    // Lola walks behind this NPC while her feet are above this line (height from the NPC's position).
+    // Select the NPC in the Scene view to see it as a yellow line.
+    public bool lolaCanGoBehind;
+    public float behindLineY = -1.4f;
 
     public enum dialogPhase { start, game, end }
     public dialogPhase currentPhase;

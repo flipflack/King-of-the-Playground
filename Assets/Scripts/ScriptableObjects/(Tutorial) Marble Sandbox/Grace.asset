@@ -48,4 +48,9 @@ MonoBehaviour:
   - Wowowow
   mustTalkToFirst: {fileID: 0}
   notYetLines: []
+  waitingLines:
+  - "I think Viviana's in the sandbox."
+  - "My pixie dust... sniffle"
+  lolaCanGoBehind: 1
+  behindLineY: -1.5
   currentPhase: 0

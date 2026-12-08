@@ -113,6 +113,14 @@ public class GameManager : MonoBehaviour
         if (Instance != this) return;   // ignore events meant for an old/duplicate GameManager
         if (mode == LoadSceneMode.Additive) return;   // e.g. the Minigame scene loading on top of Confrontation
 
+        // back on the start menu = this playthrough is over, so forget the progress
+        // (the next area scene brings its own fresh GameManager)
+        if (scene.name == "StartingScreen")
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         if (System.Array.IndexOf(SceneOrder, scene.name) >= 0) visitedAreas.Add(scene.name);
 
         changingScene = false;
@@ -273,8 +281,11 @@ public class GameManager : MonoBehaviour
         if (changingScene || CurrentNPC != null) return;
         if (!IsAreaOpen(sceneName) || SceneManager.GetActiveScene().name == sceneName) return;
 
+        // arrive on the side you'd walk in from: going to a later area = left edge, an earlier one = right edge
+        int from = System.Array.IndexOf(SceneOrder, SceneManager.GetActiveScene().name);
+        int to = System.Array.IndexOf(SceneOrder, sceneName);
         changingScene = true;
-        arrivingDirection = 0;
+        arrivingDirection = (from < 0 || to < 0) ? 0 : (to > from ? 1 : -1);
         hasReturnPosition = false;
         ScreenFade.LoadScene(sceneName);   // fades to black first
     }
@@ -352,6 +363,13 @@ public class GameManager : MonoBehaviour
         {
             Debug.LogWarning("Unknown phase '" + phase + "'. Use start, game or end.");
         }
+    }
+
+    // Yarn: <<back_to_title>>  (end of James's story: when the conversation ends, go to the start menu)
+    [YarnCommand("back_to_title")]
+    public static void BackToTitle()
+    {
+        if (Instance != null) Instance.ReturnScene = "StartingScreen";
     }
 
     // Yarn: <<set_phase "end">>  (the NPC you're talking to)

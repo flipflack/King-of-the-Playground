@@ -129,10 +129,10 @@ TextureImporter:
       name: iconChr_kevin_daisy_redeem_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 19
-        width: 996
-        height: 873
+        x: 0
+        y: 0
+        width: 1000
+        height: 1000
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

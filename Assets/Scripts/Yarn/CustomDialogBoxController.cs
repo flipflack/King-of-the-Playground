@@ -59,6 +59,7 @@ public class CharacterBoxThemePresenter : DialoguePresenterBase
 
     public override YarnTask RunLineAsync(LocalizedLine line, LineCancellationToken token)
     {
+        if (TryGetComponent(out CanvasGroup box)) box.alpha = 1f;   // back after <<hide_dialog_box>>
         ShowSpeaker(line.CharacterName);
         return YarnTask.CompletedTask;
     }

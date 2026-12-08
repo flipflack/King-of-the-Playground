@@ -53,4 +53,6 @@ MonoBehaviour:
   mustTalkToFirst: {fileID: 11400000, guid: 192aa3992a6ee764bbf79319eb04ac1b, type: 2}
   notYetLines:
   - "Move. You're blocking my sun."
+  lolaCanGoBehind: 1
+  behindLineY: -1.41
   currentPhase: 0

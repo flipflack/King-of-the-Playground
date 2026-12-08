@@ -46,4 +46,9 @@ MonoBehaviour:
   doneLines:
   - "That was splendid!"
   - "Kevin is being less mean now. It's very distinguished."
+  waitingLines:
+  - "Did you talk to Kevin yet?"
+  - "He's still staring at us..."
+  lolaCanGoBehind: 1
+  behindLineY: -1.35
   currentPhase: 0

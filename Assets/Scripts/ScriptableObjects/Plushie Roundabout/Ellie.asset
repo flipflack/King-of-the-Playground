@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Ellie
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Data
   npcName: Ellie
+  yarnName: Ellie, Lady Sprinkles, Princess Bear
+  alsoInScene: []
   startingNode: Ellie_Victim_Start
   endingNode: Ellie_Victim_End
   npcSprite: {fileID: 21300000, guid: 0de044b9806d4ee99d1049b0c6cab971, type: 3}
@@ -20,7 +22,13 @@ MonoBehaviour:
   confrontationOffset: {x: 0, y: 0}
   confrontationScale: 0.247
   facesRight: 1
+  extraFacesLola: 0
+  talkedSprite: {fileID: 0}
+  afterSprite: {fileID: 0}
+  hideWhenDone: {fileID: 0}
+  afterOnlyIf: 
   startingEmotion: laughing
+  endingEmotion: 
   emotionSprites:
   - emotion: neutral
     sprite: {fileID: 21300000, guid: 0de044b9806d4ee99d1049b0c6cab971, type: 3}
@@ -44,9 +52,13 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 0de044b9806d4ee99d1049b0c6cab971, type: 3}
     talkingSprite: {fileID: 21300000, guid: 2ffe771c699240a496caa16b3ae289b6, type: 3}
   doneLines:
-  - "Me and Sammy are having a plushie tea party!"
-  - "Thanks for fixing them!"
+  - Me and Sammy are having a plushie tea party!
+  - Thanks for fixing them!
+  mustTalkToFirst: {fileID: 0}
+  notYetLines: []
   waitingLines:
-  - "Lady Sprinkles is still mad at Mouse Knight!"
-  - "*hums a familiar tune*"
+  - Lady Sprinkles is still mad at Mouse Knight!
+  - '*hums a familiar tune*'
+  lolaCanGoBehind: 1
+  behindLineY: -1.19
   currentPhase: 0

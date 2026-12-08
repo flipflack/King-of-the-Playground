@@ -8,6 +8,7 @@ using Yarn.Unity;
 public class MusicManager : MonoBehaviour
 {
     private AudioSource music;
+    private AudioSource sounds;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Create()
@@ -19,6 +20,7 @@ public class MusicManager : MonoBehaviour
     {
         music = gameObject.AddComponent<AudioSource>();
         music.loop = true;
+        sounds = gameObject.AddComponent<AudioSource>();
         SceneManager.sceneLoaded += OnSceneLoaded;
         SceneManager.sceneUnloaded += OnSceneUnloaded;
     }
@@ -57,6 +59,14 @@ public class MusicManager : MonoBehaviour
     public static void PlayMusic(string songName)
     {
         FindAnyObjectByType<MusicManager>().PlaySong(songName);
+    }
+
+    // Yarn: <<play_sound "Plushie Ripping">>  (any sound in Resources/Sounds, plays once over the music)
+    [YarnCommand("play_sound")]
+    public static void PlaySound(string soundName)
+    {
+        MusicManager manager = FindAnyObjectByType<MusicManager>();
+        manager.sounds.PlayOneShot(Resources.Load<AudioClip>("Sounds/" + soundName));
     }
 
     private void PlaySong(string songName)

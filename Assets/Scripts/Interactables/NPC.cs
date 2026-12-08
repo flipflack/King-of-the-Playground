@@ -9,10 +9,38 @@ public class NPC : MonoBehaviour, IInteractable
 
     [SerializeField] private string sceneToLoad;
     private SpeechBubble bubble;
+    private SpriteRenderer sr;
+    private int normalOrder;
+    private Transform lolaFeet;
+    private SpriteRenderer lola;
 
     private void Start()
     {
-        UpdateOverworldLook();
+        sr = GetComponent<SpriteRenderer>();
+        normalOrder = sr.sortingOrder;
+        PlayerMovement player = FindAnyObjectByType<PlayerMovement>();
+        if (player != null)
+        {
+            lolaFeet = player.transform.Find("DropShadow");   // her shadow sits right at her feet
+            lola = player.spriteRenderer;
+        }
+        UpdateOverworldLook();   // last, so an error in here can't stop the behind/in-front setup
+    }
+
+    // Lola goes behind this NPC when she stands above their line, and in front when she's below it
+    private void Update()
+    {
+        if (npcData == null || !npcData.lolaCanGoBehind || lolaFeet == null) return;
+        bool lolaIsBehind = lolaFeet.position.y > transform.position.y + npcData.behindLineY;
+        sr.sortingOrder = lolaIsBehind ? lola.sortingOrder + 1 : normalOrder;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (npcData == null || !npcData.lolaCanGoBehind) return;
+        float y = transform.position.y + npcData.behindLineY;
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawLine(new Vector3(transform.position.x - 2, y), new Vector3(transform.position.x + 2, y));
     }
 
     // swaps to the "after" sprite, or hides them, once their story is done

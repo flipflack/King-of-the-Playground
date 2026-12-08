@@ -89,6 +89,7 @@ public class MinigameManager : MonoBehaviour
         instructionsText.text = currentSettings.instructions;
         currentSettings.minigameCanvas.SetActive(false);
         currentTime = currentSettings.gameTime;
+        if (BossDifficulty.IsBossPhase && currentSettings.type == MinigameType.arm) currentTime += 3f;   // James's arm wrestle gets 3 extra seconds
 
         if(timerBar != null)
         {

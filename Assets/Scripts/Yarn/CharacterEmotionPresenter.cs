@@ -198,13 +198,19 @@ public class CharacterEmotionPresenter : DialoguePresenterBase
     private static bool SameName(string a, string b) =>
         !string.IsNullOrWhiteSpace(a) && !string.IsNullOrWhiteSpace(b) && string.Equals(a.Trim(), b.Trim(), StringComparison.OrdinalIgnoreCase);
 
-    private bool IsLola(string speaker) =>
-        !string.IsNullOrWhiteSpace(speaker) && string.Equals(speaker.Trim(), playerName, StringComparison.OrdinalIgnoreCase);
+    // names can be comma separated, e.g. "Lola, Mouse Knight"
+    private static bool NameIn(string speaker, string names)
+    {
+        foreach (string name in names.Split(',')) if (SameName(name, speaker)) return true;
+        return false;
+    }
+
+    private bool IsLola(string speaker) => NameIn(speaker, playerName);
 
     private bool IsNpc(string speaker)
     {
         NPC_Data npc = CurrentNPC();
-        return npc != null && SameName(speaker, string.IsNullOrEmpty(npc.yarnName) ? npc.npcName : npc.yarnName);
+        return npc != null && NameIn(speaker, string.IsNullOrEmpty(npc.yarnName) ? npc.npcName : npc.yarnName);
     }
 
     private static NPC_Data CurrentNPC() => GameManager.Instance != null ? GameManager.Instance.CurrentNPC : null;

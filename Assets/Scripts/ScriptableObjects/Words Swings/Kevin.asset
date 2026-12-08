@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Kevin
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Data
   npcName: Kevin
+  yarnName: 
+  alsoInScene: []
   startingNode: Kevin_Bully_Start
   endingNode: Kevin_Bully_End
   npcSprite: {fileID: 21300000, guid: 60c7ce36e30144f6b2d319dcf39be560, type: 3}
@@ -20,10 +22,13 @@ MonoBehaviour:
   confrontationOffset: {x: 0, y: 0}
   confrontationScale: 0.247
   facesRight: 0
+  extraFacesLola: 0
+  talkedSprite: {fileID: 0}
   afterSprite: {fileID: 0}
   hideWhenDone: {fileID: 11400000, guid: 31bc5d994f704b04db5b083d23568a23, type: 2}
   afterOnlyIf: $kevin_won
   startingEmotion: neutral
+  endingEmotion: 
   emotionSprites:
   - emotion: neutral
     sprite: {fileID: 21300000, guid: 60c7ce36e30144f6b2d319dcf39be560, type: 3}
@@ -53,9 +58,12 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: d2592ac117e74c10b2032e275a039486, type: 3}
     talkingSprite: {fileID: 21300000, guid: d2592ac117e74c10b2032e275a039486, type: 3}
   doneLines:
-  - "Uhhhhhhhhh... I'm still a good writer."
-  - "Don't tell Daisy I said hi."
+  - Uhhhhhhhhh... I'm still a good writer.
+  - Don't tell Daisy I said hi.
   mustTalkToFirst: {fileID: 11400000, guid: 31bc5d994f704b04db5b083d23568a23, type: 2}
   notYetLines:
-  - "Uhhhhhhhhh... I'm writing. Go away."
+  - Uhhhhhhhhh... I'm writing. Go away.
+  waitingLines: []
+  lolaCanGoBehind: 1
+  behindLineY: -1.79
   currentPhase: 0

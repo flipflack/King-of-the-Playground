@@ -21,7 +21,7 @@ MonoBehaviour:
   confrontationScale: 0.247
   facesRight: 0
   talkedSprite: {fileID: 0}
-  afterSprite: {fileID: -5500536045056733915, guid: fc2dd8a87c3b1324eb38ec36e8cb75a8, type: 3}
+  afterSprite: {fileID: 0}
   hideWhenDone: {fileID: 0}
   afterOnlyIf: $diana_won
   startingEmotion: neutral
@@ -56,4 +56,6 @@ MonoBehaviour:
   - hum hum hum...
   - Pretty flower.
   waitingLines: []
+  lolaCanGoBehind: 1
+  behindLineY: -1.28
   currentPhase: 0
