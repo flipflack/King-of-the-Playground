@@ -24,6 +24,7 @@
 <<declare $james_midpoint_won = false>>
 <<declare $james_end_won = false>>
 <<declare $james_wins = 0>>
+<<declare $james_results = "">>
 ===
 
 title: Prologue_Cutscene
@@ -52,6 +53,7 @@ title: Prologue_Cutscene_2
 // Comic cutscene 2 (pictures in Assets/Images/comic/cutscene 2). Plays right after Prologue_Cutscene.
 <<clear_panels>>
 <<play_music "Cutscene 2 - Track 5">>
+<<play_ambience "Canteen">>
 <<show_panel "cutscene_prologue2_0">>
 <<wait 1>>
 <<fade_in>>
@@ -68,6 +70,15 @@ Lola : I said give it back!
 <<show_panel "cutscene_prologue2_4">>
 <<wait 3>>
 <<fade_out>>
+===
+
+title: Lola_Afterschool_Intro
+---
+// Lola on her own in the Sandbox, right after the comic (AfterschoolIntro.cs, Lola Intro.asset)
+Lola : Finally.. school ended #emotion:neutral
+Lola : I think he ran here.. #emotion:neutral
+Lola : I need to get my plushie back! #emotion:angry
+Lola : Hm.. lets go talk to that girl with the butterfly wings first! #emotion:happy
 ===
 
 title: Viviana_Bully_Start
@@ -1323,23 +1334,36 @@ Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go
 ===
 
 // 4 random James minigames in a row (hard mode). Counts how many Lola wins in $james_wins.
+// $james_results keeps every James minigame in order, W = won, L = lost (the James progress bar reads it).
 title: James_Minigames
 ---
 <<set $james_wins to 0>>
 <<james_minigame MinigameManager>>
 <<if $minigame_won>>
     <<set $james_wins to $james_wins + 1>>
+    <<set $james_results to $james_results + "W">>
+<<else>>
+    <<set $james_results to $james_results + "L">>
 <<endif>>
 <<james_minigame MinigameManager>>
 <<if $minigame_won>>
     <<set $james_wins to $james_wins + 1>>
+    <<set $james_results to $james_results + "W">>
+<<else>>
+    <<set $james_results to $james_results + "L">>
 <<endif>>
 <<james_minigame MinigameManager>>
 <<if $minigame_won>>
     <<set $james_wins to $james_wins + 1>>
+    <<set $james_results to $james_results + "W">>
+<<else>>
+    <<set $james_results to $james_results + "L">>
 <<endif>>
 <<james_minigame MinigameManager>>
 <<if $minigame_won>>
     <<set $james_wins to $james_wins + 1>>
+    <<set $james_results to $james_results + "W">>
+<<else>>
+    <<set $james_results to $james_results + "L">>
 <<endif>>
 ===

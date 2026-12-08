@@ -148,6 +148,8 @@ public class GameManager : MonoBehaviour
         runner.VariableStorage = variableStorage;   // use the storage that lasts between scenes
 
         NPC npcInScene = FindAnyObjectByType<NPC>();
+        // no sprite = Lola talking on her own (Lola Intro), so hide the other person
+        if (npcInScene != null) npcInScene.GetComponent<SpriteRenderer>().enabled = CurrentNPC.npcSprite != null;
         if (npcInScene != null && CurrentNPC.npcSprite != null)
         {
             SpriteRenderer sr = npcInScene.GetComponent<SpriteRenderer>();

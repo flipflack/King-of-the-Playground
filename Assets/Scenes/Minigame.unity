@@ -710,6 +710,7 @@ MonoBehaviour:
   minigameBGCanvas: {fileID: 766644435}
   timerBar: {fileID: 1646590979}
   instructionsText: {fileID: 885486621}
+  instructionsBanner: {fileID: 1711968729}
   countdownText: {fileID: 198734507}
 --- !u!4 &80240558
 Transform:
