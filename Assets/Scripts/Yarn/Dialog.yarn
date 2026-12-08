@@ -60,10 +60,10 @@ title: Prologue_Cutscene_2
 <<show_panel "cutscene_prologue2_1">>
 Lola : No!! Give it back, it's mine!
 <<show_panel "cutscene_prologue2_2">>
-??? : Aww how cute the baby’s got a bunny
+??? : Aww how cute the baby’s got a bunny.
 <<show_panel "cutscene_prologue2_3">>
 Lola : I said give it back!
-??: No it’s mine now little baby
+??: No it’s mine now little baby.
 <<hide_dialog_box>>
 <<show_panel "cutscene_prologue2_4">>
 <<wait 3>>
@@ -175,7 +175,6 @@ Lola : Yup! I got your pixie dust back! #npc:neutral #emotion:happy
 Grace : Wowowow! Oh my gosh! #emotion:happy
 Grace : How did you do that? #emotion:surprised
 Lola : I played a game with Viviana. #emotion:neutral
-Grace : You won? Viviana hates losing. #emotion:surprised
 Grace : Wowowow! Let’s be fairy friends? #emotion:happy
 Grace : Here! You can keep this one!
 Lola : Really?
@@ -191,7 +190,7 @@ Lola : Wow, it's so cool! Thank you! #emotion:happy
     <<unlock_map>>
 <<else>>
     Lola: I’m definitely going to need some power if I want to get my bunny back. #emotion:neutral
-    Grace: Did you get your bunny stolen too? #emotion:surprised
+    Grace: Did you get your bunny stolen too? 
     Lola: Yeah ,at school. Some stupid boy took him. #emotion:angry
     Grace : Who was it? #emotion:neutral
     Lola : I don’t know. He had a red beanie and a stupid skull hoodie. #emotion:angry
