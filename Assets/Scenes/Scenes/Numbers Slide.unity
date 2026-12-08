@@ -187,8 +187,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.6623582, y: 0}
-  m_Size: {x: 4.7153516, y: 5.099941}
+  m_Offset: {x: -0.9424061, y: 0}
+  m_Size: {x: 5.275448, y: 5.275448}
   m_Direction: 0
 --- !u!50 &1588644
 Rigidbody2D:
@@ -287,7 +287,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 9.07, y: -0.07, z: 0}
-  m_LocalScale: {x: 0.847, y: 0.847, z: 0.847}
+  m_LocalScale: {x: 0.7721337, y: 0.7721337, z: 0.7721337}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -2694,7 +2694,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.51, y: -0.06, z: 0}
-  m_LocalScale: {x: 1.04, y: 1.04, z: 1.04}
+  m_LocalScale: {x: 0.97258717, y: 0.97258717, z: 0.97258717}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}

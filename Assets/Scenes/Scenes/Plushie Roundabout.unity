@@ -1196,8 +1196,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 2, y: 4}
+  m_Offset: {x: 0.58296806, y: 0}
+  m_Size: {x: 5.9188356, y: 5.9188356}
   m_Direction: 0
 --- !u!50 &524551725
 Rigidbody2D:
@@ -4137,7 +4137,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4670699255216618959, guid: 8faad5a56c52c53418ba54bb35c60d41, type: 3}
+  m_Sprite: {fileID: -3655737186292722550, guid: 4122051516172534bace87246b52fcbe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5074,8 +5074,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 3, y: 5}
+  m_Offset: {x: -0.11898782, y: 0}
+  m_Size: {x: 6.3133583, y: 6.3133583}
   m_Direction: 0
 --- !u!50 &1929319059
 Rigidbody2D:
@@ -5174,7 +5174,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 12.38, y: -0.09, z: 0}
-  m_LocalScale: {x: 0.701355, y: 0.701355, z: 0.701355}
+  m_LocalScale: {x: 0.81862247, y: 0.81862247, z: 0.81862247}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
