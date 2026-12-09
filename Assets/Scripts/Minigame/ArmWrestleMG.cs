@@ -41,16 +41,34 @@ public class ArmWrestleMG : MonoBehaviour
         arm.transform.rotation = Quaternion.identity;
         if (bossMode)
         {
-            bullyPower = 3.4f;
-            playerPower = playedGame1 ? 0.75f : 1f;
+            //Boss difficulty
+            bullyPower = 3.2f;
+
+            if (playedGame1)
+            {
+                playerPower = 1.3f;
+            }
+            else
+            {
+                playerPower = 1f;
+            }
         }
         else
         {
-            bullyPower = 2.6f;
-            playerPower = playedGame1 ? playerOG2 : 1.5f;
+            //Regular difficulty
+            bullyPower = 2.8f;
+
+            if (playedGame1)
+            {
+                playerPower = playerOG2;
+            }
+            else
+            {
+                playerPower = 1.5f;
+            }
         }
     }
-    //called after countdown
+ 
     public void StartArmWrestleGame()
     {
         gameActive = true;
@@ -59,48 +77,18 @@ public class ArmWrestleMG : MonoBehaviour
     {
         if (!gameActive || minigame.IsFinished)
             return;
+
         wrestleMatch -= bullyPower * Time.deltaTime;
-        //Debug.Log(wrestleMatch);
-        if(Keyboard.current.spaceKey.wasPressedThisFrame)
+
+        if (Keyboard.current != null &&
+            Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             wrestleMatch += playerPower;
-            //timeSinceSpacePressed = 0f;
-            //Debug.Log("pressed");
             CheckScore();
         }
-        //if(!Keyboard.current.spaceKey.wasPressedThisFrame)
-        //{
-        //    timeSinceSpacePressed += Time.deltaTime;
-        //    //Debug.Log("afk for: " + timeSinceSpacePressed);
-        //}
-        //if the player isn't clicking for a while the bully will overtake quicker
-        //if (timeSinceSpacePressed >= delay)
-        //{
-        //    bullyPower = 10f;
-        //    Debug.Log("Changed Bully to: " + bullyPower);
-        //}
-        if (wrestleMatch <= -20)
-        {
-            bullyPower = bossMode ? 3.6f : 2.8f;
-            //Debug.Log("Changed Bully to: " + bullyPower);
-        }
-        if (wrestleMatch >= -10)
-        {
-            bullyPower = bossMode ? 3.4f : 2.6f;
-            //Debug.Log("Changed Bully to: " + bullyPower);
-        }
-        if (wrestleMatch >= 25)
-        {
-            playerPower = bossMode ? 1.3f : 2f;
-            //Debug.Log("Changed Player to: " + playerPower);
-        }
-        //if (wrestleMatch <= 22)
-        //{
-        //    playerPower = 1f;
-        //    //Debug.Log("Changed Player to: " + playerPower);
-        //}
-        //matchCount.text = wrestleMatch.ToString("0");
-        arm.transform.rotation = Quaternion.Euler(0f, 0f, wrestleMatch * 2);
+
+        arm.transform.rotation =
+            Quaternion.Euler(0f, 0f, wrestleMatch * 2);
     }
 
     private void CheckScore()
