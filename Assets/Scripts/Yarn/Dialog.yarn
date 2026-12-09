@@ -1261,6 +1261,17 @@ Lola : My mom gave it to me. It’s all I have left of her. #emotion:upset
 James : Whatever… Take your stupid ugly plushie back. #emotion:frown
 James : I don’t want it anymore, it’s broken. #emotion:frown
 James : Just get out of here. #emotion:scorn
+// Bad end comic (pictures in Assets/Images/comic/bad end), no dialog: each click fades in the next panel
+<<hide_dialog_box>>
+<<show_panel "cutscene_badend1_0">>
+<<wait_for_click>>
+<<show_panel "cutscene_badend1_1">>
+<<wait_for_click>>
+<<show_panel "cutscene_badend1_2">>
+<<wait_for_click>>
+<<show_panel "cutscene_badend1_3">>
+<<wait_for_click>>
+<<hide_comic>>
 <<back_to_title>>
 ===
 

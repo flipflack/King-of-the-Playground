@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Daniel
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Data
   npcName: Daniel
+  yarnName: 
+  alsoInScene: []
   startingNode: Daniel_Bully_Start
   endingNode: Daniel_Bully_End
   npcSprite: {fileID: 7044135991845802920, guid: 462dd64c6ebc78a4c9293e3f607283b7, type: 3}
@@ -20,11 +22,13 @@ MonoBehaviour:
   confrontationOffset: {x: 0, y: 0}
   confrontationScale: 0.247
   facesRight: 1
+  extraFacesLola: 0
   talkedSprite: {fileID: 0}
   afterSprite: {fileID: -6835294669218838865, guid: 5b8b82fb87d86934ba871fc6e397d69a, type: 3}
   hideWhenDone: {fileID: 0}
   afterOnlyIf: $daniel_won
   startingEmotion: neutral
+  endingEmotion: 
   emotionSprites:
   - emotion: neutral
     sprite: {fileID: 7044135991845802920, guid: 462dd64c6ebc78a4c9293e3f607283b7, type: 3}
@@ -48,11 +52,12 @@ MonoBehaviour:
     sprite: {fileID: 8043306686613839747, guid: 3d6e38b681651d3419d4cb44151187a4, type: 3}
     talkingSprite: {fileID: 3787171127388603495, guid: f996a3e4db63aa54cb8d58ab21567860, type: 3}
   doneLines:
-  - "What are you looking at?"
-  - "Evan's kinda fast... don't tell James."
+  - What are you looking at?
+  - Evan's kinda fast... don't tell James.
   mustTalkToFirst: {fileID: 11400000, guid: 192aa3992a6ee764bbf79319eb04ac1b, type: 2}
   notYetLines:
-  - "Move. You're blocking my sun."
+  - Move. You're blocking my sun.
+  waitingLines: []
   lolaCanGoBehind: 1
-  behindLineY: -1.41
+  behindLineY: 3.36
   currentPhase: 0

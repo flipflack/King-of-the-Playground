@@ -121,6 +121,14 @@ public class ComicCutscene : MonoBehaviour
         group.alpha = 0f;
     }
 
+    // Yarn: <<wait_for_click>> waits until the player clicks (or presses Space), for comics with no dialog
+    [YarnCommand("wait_for_click")]
+    public static IEnumerator WaitForClick()
+    {
+        yield return null;   // skip the click that got us here
+        while (!Input.GetMouseButtonDown(0) && !Input.GetKeyDown(KeyCode.Space)) yield return null;
+    }
+
     [YarnCommand("hide_comic")]
     public static IEnumerator HideComic()
     {
