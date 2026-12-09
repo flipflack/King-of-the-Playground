@@ -24,7 +24,7 @@ public class MinigameLoader : MonoBehaviour
     {
         "marbles",
         "countingB",
-        "word",
+        "wordB",
         "armB",
     };
     private readonly string[] wordScrambleVersions =
@@ -98,7 +98,7 @@ public class MinigameLoader : MonoBehaviour
     private string GetActualMinigameName(string gameName)
     {
         //Only reroute requests for the regular Word Scramble
-        if (gameName.ToLower() != "word")
+        if (gameName.ToLower() != "wordB")
             return gameName;
 
         //Pick the next unused version

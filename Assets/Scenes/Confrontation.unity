@@ -461,16 +461,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 211647206}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.93812, y: 0.93812, z: 0.93812}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 804828025}
+  m_Father: {fileID: 425205871}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -424, y: -277.75}
+  m_AnchoredPosition: {x: -469.8759, y: 56.975616}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &211647208
@@ -877,8 +877,9 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.93812, y: 0.93812, z: 0.93812}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 211647207}
   m_Father: {fileID: 804828025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -1138,7 +1139,6 @@ RectTransform:
   - {fileID: 425205871}
   - {fileID: 1500000002}
   - {fileID: 1846253874}
-  - {fileID: 211647207}
   - {fileID: 2053235162}
   m_Father: {fileID: 2355361764829369840}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1294,13 +1294,13 @@ MonoBehaviour:
     continueStar: {fileID: 0}
     textColor: {r: 0.24, g: 0.16, b: 0.12, a: 1}
     nameColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
-  - characterName: '???'
+  - characterName: ???
     crayon: {fileID: -3193429380816312344, guid: 1c05d6f58036c294bb540b55e53b3ad2, type: 3}
     boxBackground: {fileID: 0}
     continueStar: {fileID: 0}
     textColor: {r: 0.24, g: 0.16, b: 0.12, a: 1}
     nameColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
-  - characterName: '??'
+  - characterName: ??
     crayon: {fileID: -3193429380816312344, guid: 1c05d6f58036c294bb540b55e53b3ad2, type: 3}
     boxBackground: {fileID: 0}
     continueStar: {fileID: 0}
@@ -2310,72 +2310,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &1800000101
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1800000102}
-  - component: {fileID: 1800000103}
-  m_Layer: 0
-  m_Name: ComicCutscene
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1800000102
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1800000101}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1800000103
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1800000101}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f72f4eb87b70437784b26f3dc33f7230, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ComicCutscene
-  backgroundColor: {r: 0.75, g: 0.88, b: 1, a: 1}
-  panels:
-  - {fileID: 21300000, guid: 0d06484e82d24ad28be2df92c4ca4c0c, type: 3}
-  - {fileID: 21300000, guid: a6dceb08a9d247c49981cf6de65f3374, type: 3}
-  - {fileID: 21300000, guid: c3c807cc197e401db07eceec13b336b6, type: 3}
-  - {fileID: 21300000, guid: 5ab55ed58f13437cba8850900a576d97, type: 3}
-  - {fileID: 21300000, guid: 0b578f55ae3d4bd0bee4db5d31f541c5, type: 3}
-  - {fileID: 21300000, guid: b486872080cb4f4ea779747a41d9f34b, type: 3}
-  - {fileID: 21300000, guid: 5630748fdf174127a335f34d7b2065c0, type: 3}
-  - {fileID: 21300000, guid: 2aebc21f50bb476e99735649df7d7982, type: 3}
-  - {fileID: 21300000, guid: 3f5978e8bdab4916b8e3f723c5c0362f, type: 3}
-  - {fileID: 21300000, guid: d639315cb48c401cbb882f66d4f56c01, type: 3}
-  - {fileID: 21300000, guid: ebffd7dac9eb4a6e952366a7bd9628a2, type: 3}
-  - {fileID: 21300000, guid: 5b7e2fb4e077475ca9055c27f13d4ac0, type: 3}
-  - {fileID: 21300000, guid: c68d2a00f3ce4cd082495c61c65fa2c6, type: 3}
-  - {fileID: 21300000, guid: ac76816c28574f2c85596ddf1a905640, type: 3}
-  panelFadeTime: 0.5
-  comicDialogBox: {fileID: 21300000, guid: d60b290be9d64480b5516baf05f4938a, type: 3}
-  boxY: -390
-  moveTextDown: 118
-  moveCrayonDown: 130
-  nextButtonPosition: {x: 660, y: -415}
 --- !u!1 &1700000011
 GameObject:
   m_ObjectHideFlags: 0
@@ -2468,6 +2402,72 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1800000101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1800000102}
+  - component: {fileID: 1800000103}
+  m_Layer: 0
+  m_Name: ComicCutscene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1800000102
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800000101}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1800000103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800000101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f72f4eb87b70437784b26f3dc33f7230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComicCutscene
+  backgroundColor: {r: 0.75, g: 0.88, b: 1, a: 1}
+  panels:
+  - {fileID: 21300000, guid: 0d06484e82d24ad28be2df92c4ca4c0c, type: 3}
+  - {fileID: 21300000, guid: a6dceb08a9d247c49981cf6de65f3374, type: 3}
+  - {fileID: 21300000, guid: c3c807cc197e401db07eceec13b336b6, type: 3}
+  - {fileID: 21300000, guid: 5ab55ed58f13437cba8850900a576d97, type: 3}
+  - {fileID: 21300000, guid: 0b578f55ae3d4bd0bee4db5d31f541c5, type: 3}
+  - {fileID: 21300000, guid: b486872080cb4f4ea779747a41d9f34b, type: 3}
+  - {fileID: 21300000, guid: 5630748fdf174127a335f34d7b2065c0, type: 3}
+  - {fileID: 21300000, guid: 2aebc21f50bb476e99735649df7d7982, type: 3}
+  - {fileID: 21300000, guid: 3f5978e8bdab4916b8e3f723c5c0362f, type: 3}
+  - {fileID: 21300000, guid: d639315cb48c401cbb882f66d4f56c01, type: 3}
+  - {fileID: 21300000, guid: ebffd7dac9eb4a6e952366a7bd9628a2, type: 3}
+  - {fileID: 21300000, guid: 5b7e2fb4e077475ca9055c27f13d4ac0, type: 3}
+  - {fileID: 21300000, guid: c68d2a00f3ce4cd082495c61c65fa2c6, type: 3}
+  - {fileID: 21300000, guid: ac76816c28574f2c85596ddf1a905640, type: 3}
+  panelFadeTime: 0.5
+  comicDialogBox: {fileID: 21300000, guid: d60b290be9d64480b5516baf05f4938a, type: 3}
+  boxY: -390
+  moveTextDown: 118
+  moveCrayonDown: 130
+  nextButtonPosition: {x: 660, y: -415}
 --- !u!1 &1846253873
 GameObject:
   m_ObjectHideFlags: 0
@@ -2968,6 +2968,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoverGrow
   hoverScale: 1.15
+  pressScale: 0.8
+  bounceScale: 1.3
 --- !u!114 &1626146193829594403
 MonoBehaviour:
   m_ObjectHideFlags: 0

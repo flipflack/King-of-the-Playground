@@ -57,12 +57,29 @@ public class PatternRecognition : MonoBehaviour
             Debug.Log("incNum2: " + incNum);
         }
         for (int i = 0; i < shuffledButtons.Count; i++)
+        {
+            Button button = shuffledButtons[i];
+
+            int number = (i + 1) * incNum;
+
+            TextMeshProUGUI buttonText =
+                button.GetComponentInChildren<TextMeshProUGUI>();
+
+            buttonText.text = number.ToString();
+
+            //Underline the first number
+            buttonText.fontStyle = FontStyles.Bold;
+
+            if (number == incNum)
             {
-                Button button = shuffledButtons[i];
-                button.GetComponentInChildren<TextMeshProUGUI>().text = ((i + 1) * incNum).ToString();
-                button.interactable = true;
-                if (button.image != null && startColors.TryGetValue(button, out Color c)) button.image.color = c;
+                buttonText.fontStyle = FontStyles.Bold | FontStyles.Underline;
             }
+
+            button.interactable = true;
+
+            if (button.image != null && startColors.TryGetValue(button, out Color c))
+                button.image.color = c;
+        }
     }
 
     //called after countdown
