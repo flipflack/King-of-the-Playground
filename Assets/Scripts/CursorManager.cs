@@ -2,10 +2,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Shows the hand cursor (and the "click" hand while the mouse is held) on the title screen,
-// in Confrontation and Minigame, and everywhere once Lola has the map (<<unlock_map>>).
-// Before the map, the area scenes show no cursor. The Windows cursor is always hidden
-// (not locked), except in the test scenes in Assets/Scenes/Minigames/.
+// Shows the hand cursor (and the "click" hand while the mouse is held) everywhere in the game.
+// The Windows cursor is hidden (not locked), except in the test scenes in Assets/Scenes/Minigames/.
 // While dragging a thread in the sewing minigame, the cursor is a needle instead.
 // It makes itself when the game starts.
 // Try sizes while playing: Hierarchy > DontDestroyOnLoad > CursorManager > "Size".
@@ -48,13 +46,8 @@ public class CursorManager : MonoBehaviour
 
     private void Update()
     {
-        bool hasMap = GameManager.Instance != null && GameManager.Instance.MapUnlocked;
         bool testScene = SceneManager.GetActiveScene().path.Contains("/Scenes/Minigames/");
-
-        bool showHand = !testScene && (SceneManager.GetSceneByName("StartingScreen").isLoaded
-                     || SceneManager.GetSceneByName("Confrontation").isLoaded
-                     || SceneManager.GetSceneByName("Minigame").isLoaded
-                     || hasMap);
+        bool showHand = !testScene;   // the hand shows everywhere in the game
 
         // dragging a thread in the sewing minigame shows the needle (in test scenes too)
         SewingMinigame sewing = FindAnyObjectByType<SewingMinigame>();

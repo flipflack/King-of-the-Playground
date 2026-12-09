@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 // Put this on the "Afterschool" text. The first time the Sandbox loads (right after the comic),
-// the playground fades in blurred, the text fades in on top, then both fade away and
+// the playground fades in blurred, the text fades in on top, then it fades to black and
 // Lola says her lines (Lola Intro) in the Confrontation scene. After that it never shows again.
 public class AfterschoolIntro : MonoBehaviour
 {
@@ -48,16 +48,13 @@ public class AfterschoolIntro : MonoBehaviour
 
         yield return new WaitForSeconds(holdTime);
 
-        for (float t = 0; t < fadeTime; t += Time.deltaTime)
+        // the word fades a little, then we go straight to Lola talking (the blur stays, so the NPCs never show)
+        for (float t = 0; t < fadeTime / 2; t += Time.deltaTime)
         {
-            float alpha = 1f - t / fadeTime;
-            blur.color = new Color(1f, 1f, 1f, alpha);
-            text.alpha = alpha;
+            text.alpha = 1f - t / fadeTime;
             yield return null;
         }
-        Destroy(blur.gameObject);
-        text.alpha = 0f;
 
-        gm.BeginConversation(lolaTalk, "Confrontation");
+        gm.BeginConversation(lolaTalk, "Confrontation");   // fades to black from the blur
     }
 }
