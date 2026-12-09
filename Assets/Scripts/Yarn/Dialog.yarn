@@ -1271,7 +1271,8 @@ James : Just get out of here. #emotion:scorn
 <<wait_for_click>>
 <<show_panel "cutscene_badend1_3">>
 <<wait_for_click>>
-<<hide_comic>>
+// straight from the comic to black, so James never shows again
+<<fade_out>>
 <<back_to_title>>
 ===
 
