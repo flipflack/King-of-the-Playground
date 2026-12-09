@@ -1261,6 +1261,11 @@ James : Just get out of here. #emotion:scorn
 <<wait_for_click>>
 <<show_panel "cutscene_badend1_3">>
 <<wait_for_click>>
+<<fade_out_panels>>
+<<show_panel "cutscene_badend2_0">>
+<<wait_for_click>>
+<<show_panel "cutscene_badend2_1">>
+<<wait_for_click>>
 // straight from the comic to black, so James never shows again
 <<fade_out>>
 <<back_to_title>>
@@ -1330,6 +1335,7 @@ Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go
     Lola : Thank you. #emotion:happy
     James : Don't thank me. That's weird. Just go. #emotion:frown
 <<endif>>
+Thank you for playing the King of the Playground
 <<back_to_title>>
 ===
 

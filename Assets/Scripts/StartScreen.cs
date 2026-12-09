@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// On the start menu. Each button's On Click () in the Inspector calls one of these.
+// Start menu: each button's On Click () calls one of these.
 public class StartScreen : MonoBehaviour
 {
     [SerializeField] private string firstScene = "(Tutorial) PixieDust Sandbox";
@@ -30,7 +30,7 @@ public class StartScreen : MonoBehaviour
 
     public void PlayClickSound()
     {
-        // on its own object so the sound doesn't get cut off when the scene changes
+        // own object, so the scene change doesn't cut the sound off
         GameObject sound = new GameObject("Click Sound");
         DontDestroyOnLoad(sound);
         sound.AddComponent<AudioSource>().PlayOneShot(clickSound);

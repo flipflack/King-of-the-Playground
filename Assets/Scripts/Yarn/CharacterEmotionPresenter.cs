@@ -10,9 +10,7 @@ using Yarn.Unity;
 //   Lola: What?! #emotion:upset            -> Lola shows "upset"
 //   *She looks up at you* #npc:sad         -> narration: set the NPC's face
 //   *You sigh* #lola:upset                 -> narration: set Lola's face
-// A face stays until a later line changes it.
-// Each emotion has a mouth-closed sprite and an optional mouth-open one:
-// the mouth-open one is used while that character is the one talking.
+// A face stays until a later line changes it. The mouth-open sprite shows while that character talks.
 public class CharacterEmotionPresenter : DialoguePresenterBase
 {
     [Header("Characters on screen")]
@@ -130,7 +128,7 @@ public class CharacterEmotionPresenter : DialoguePresenterBase
     public override YarnTask<DialogueOption> RunOptionsAsync(DialogueOption[] dialogueOptions, CancellationToken cancellationToken)
     {
         StopFlap();
-        Refresh(lolaRenderer, mouthOpen: false);   // Lola is choosing what to say
+        Refresh(lolaRenderer, mouthOpen: false);
         return YarnTask<DialogueOption>.FromResult(null);
     }
 
@@ -168,7 +166,7 @@ public class CharacterEmotionPresenter : DialoguePresenterBase
         foreach (SpriteRenderer r in extraRenderers) r.color = lit == null || lit == r ? Color.white : listenerColor;
     }
 
-    // the extra spot this speaker stands in (puts them in a free spot the first time), or -1
+    // this speaker's extra spot (a free one the first time), or -1
     private int ExtraSpot(string speaker)
     {
         for (int i = 0; i < extras.Count; i++)
@@ -181,7 +179,7 @@ public class CharacterEmotionPresenter : DialoguePresenterBase
     private int ShowExtra(NPC_Data extra)
     {
         int i = extras.Count;
-        if (i >= extraRenderers.Length) return -1;   // no free spot
+        if (i >= extraRenderers.Length) return -1;
         extras.Add(extra);
         extraEmotions.Add(extra.startingEmotion);
 

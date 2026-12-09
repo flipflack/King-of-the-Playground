@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// Put on a sprite Lola can walk "into" (like the sandbox's front edge), with a trigger
-// collider over the inside area. While Lola stands inside, this sprite draws in front of her.
+// Sprite Lola walks "into" (trigger over the inside): drawn in front of her while she's inside.
 public class CoverWhenInside : MonoBehaviour
 {
     public int insideOrder = 60;    // in front of Lola (she's 55)

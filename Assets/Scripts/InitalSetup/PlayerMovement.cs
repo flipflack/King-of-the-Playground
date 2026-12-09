@@ -33,7 +33,7 @@ public class PlayerMovement : MonoBehaviour
         if (animator == null) animator = GetComponent<Animator>();
         if (animator != null) animator.SetBool("isWalking", walking);
 
-        footsteps.mute = !walking;
+        footsteps.mute = !walking || Time.timeScale == 0;   // no footsteps while paused
     }
 
     public void Move(InputAction.CallbackContext context)

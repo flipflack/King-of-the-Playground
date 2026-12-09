@@ -1,14 +1,12 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-// Put on any UI button: it grows a little while the mouse is over it,
-// squishes when you press it and bounces back when you let go.
-// (QuitButton builds on this, so it does it too.)
+// UI button: grows on hover, squishes on press, bounces on release.
 public class HoverGrow : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
 {
-    public float hoverScale = 1.15f;   // how much bigger it gets on hover
-    public float pressScale = 0.8f;    // squished size while pressed
-    public float bounceScale = 1.3f;   // pops this big when you let go, then settles
+    public float hoverScale = 1.15f;
+    public float pressScale = 0.8f;
+    public float bounceScale = 1.3f;   // size right after release
 
     private Vector3 normalScale;
     private Vector3 targetScale;

@@ -4,14 +4,13 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Yarn.Unity;
 
-// Fades the screen and the sound to black and back (fadeTime seconds each way).
-// Yarn: <<fade_out>> and <<fade_in>>. When a new scene loads, it fades back in by itself.
-// It makes itself when the game starts, so it doesn't go in any scene.
+// Fades picture and sound to black and back. Yarn: <<fade_out>>, <<fade_in>>.
+// Fades back in by itself after a scene loads. Makes itself at game start.
 public class ScreenFade : MonoBehaviour
 {
     private static Image black;
     private static ScreenFade instance;
-    private const float fadeTime = 0.6f;   // seconds, same for fading out and in
+    private const float fadeTime = 0.6f;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Create()
@@ -21,10 +20,10 @@ public class ScreenFade : MonoBehaviour
 
         Canvas canvas = fade.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 1000;   // on top of everything
+        canvas.sortingOrder = 1000;
 
-        black = fade.GetComponent<Image>();   // fills the whole screen
-        black.color = Color.clear;            // see-through to start with
+        black = fade.GetComponent<Image>();
+        black.color = Color.clear;
         black.raycastTarget = false;
     }
 
@@ -36,7 +35,7 @@ public class ScreenFade : MonoBehaviour
         StartCoroutine(FadeIn());
     }
 
-    // fades to black, then loads the scene (it fades back in by itself)
+    // fades to black, then loads the scene
     public static void LoadScene(string sceneName)
     {
         instance.StopAllCoroutines();   // a fade-in still running would fight the fade-out forever
@@ -62,7 +61,7 @@ public class ScreenFade : MonoBehaviour
             // capped so the long frame while a scene loads doesn't skip most of the fade
             float step = Mathf.Min(Time.unscaledDeltaTime, 0.05f) / fadeTime;
             black.color = new Color(0f, 0f, 0f, Mathf.MoveTowards(black.color.a, darkness, step));
-            AudioListener.volume = 1f - black.color.a;   // sound fades with the picture
+            AudioListener.volume = 1f - black.color.a;
             yield return null;
         }
     }

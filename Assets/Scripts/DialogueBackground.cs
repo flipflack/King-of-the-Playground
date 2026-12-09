@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// Shows the current NPC's blurred background behind the characters.
-// GameManager finds this in the scene (or creates one) and calls SetBackground.
+// The NPC's blurred background behind the characters (GameManager calls SetBackground).
 [RequireComponent(typeof(SpriteRenderer))]
 public class DialogueBackground : MonoBehaviour
 {

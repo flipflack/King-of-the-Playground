@@ -16,6 +16,13 @@ public class PauseMenu : MonoBehaviour
     private bool isPaused = false;
     private MusicManager musicManager;
 
+    // makes the pause menu (Resources/UI/PauseMenu prefab) in whatever scene the game starts in
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Create()
+    {
+        if (Instance == null) Instantiate(Resources.Load<GameObject>("UI/PauseMenu"));
+    }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -59,6 +66,10 @@ public class PauseMenu : MonoBehaviour
 
     public void PauseGame()
     {
+        // one menu at a time: close the map first
+        MapController map = FindAnyObjectByType<MapController>();
+        if (map != null && map.open) map.ToggleMap();
+
         pauseMenu.SetActive(true);
         Time.timeScale = 0f;
         isPaused = true;

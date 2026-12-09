@@ -1,16 +1,13 @@
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using Yarn.Unity;
 
-// Plays background music and changes the song when the scene changes.
-// It makes itself when the game starts, so it doesn't go in any scene.
-// Songs are in Assets/Resources/Music/.
+// Picks the music for each scene. Makes itself at game start. Songs: Resources/Music, sounds: Resources/Sounds.
 public class MusicManager : MonoBehaviour
 {
     private AudioSource music;
     private AudioSource sounds;
-    private AudioSource ambience;   // looping background noise, like the canteen chatter
+    private AudioSource ambience;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Create()
@@ -25,7 +22,6 @@ public class MusicManager : MonoBehaviour
         sounds = gameObject.AddComponent<AudioSource>();
         ambience = gameObject.AddComponent<AudioSource>();
         ambience.loop = true;
-        ambience.volume = 0.5f;
         music.volume = PlayerPrefs.GetFloat("MusicVolume", 0.7f);
         sounds.volume = PlayerPrefs.GetFloat("SFXVolume", 0.75f);
         ambience.volume = PlayerPrefs.GetFloat("SFXVolume", 0.75f) * 0.5f;
@@ -33,7 +29,6 @@ public class MusicManager : MonoBehaviour
         SceneManager.sceneUnloaded += OnSceneUnloaded;
     }
 
-    // stop listening when this goes away (an old one from a previous Play session can still get events)
     private void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
@@ -50,35 +45,33 @@ public class MusicManager : MonoBehaviour
         else PlaySong("Walking Around the Field");
     }
 
-    // minigame finished, back to the conversation
     private void OnSceneUnloaded(Scene scene)
     {
         if (scene.name == "Minigame") PlaySong(James() ? "James Encounter" : "Regular Quest");
     }
 
-    // are we talking to James? (he gets his own songs)
+    // James gets his own songs
     private bool James()
     {
         GameManager gm = GameManager.Instance;
         return gm != null && gm.CurrentNPC != null && gm.CurrentNPC.npcName == "James";
     }
 
-    // Yarn: <<play_music "Cutscene 1">>  (any song in Resources/Music, used by the comics)
+    // Yarn: <<play_music "Cutscene 1">>
     [YarnCommand("play_music")]
     public static void PlayMusic(string songName)
     {
         FindAnyObjectByType<MusicManager>().PlaySong(songName);
     }
 
-    // Yarn: <<play_sound "Plushie Ripping">>  (any sound in Resources/Sounds, plays once over the music)
+    // Yarn: <<play_sound "Plushie Ripping">>
     [YarnCommand("play_sound")]
     public static void PlaySound(string soundName)
     {
-        MusicManager manager = FindAnyObjectByType<MusicManager>();
-        manager.sounds.PlayOneShot(Resources.Load<AudioClip>("Sounds/" + soundName));
+        FindAnyObjectByType<MusicManager>().sounds.PlayOneShot(Resources.Load<AudioClip>("Sounds/" + soundName));
     }
 
-    // Yarn: <<play_ambience "Canteen">>  (any sound in Resources/Sounds, loops under the music until the scene changes)
+    // Yarn: <<play_ambience "Canteen">>  (loops until the scene changes)
     [YarnCommand("play_ambience")]
     public static void PlayAmbience(string soundName)
     {
@@ -86,30 +79,37 @@ public class MusicManager : MonoBehaviour
         manager.ambience.clip = Resources.Load<AudioClip>("Sounds/" + soundName);
         manager.ambience.Play();
     }
-    //Volume controls for the pause menu
+
     public void SetMusicVolume(float volume)
     {
-        music.volume = volume;
         PlayerPrefs.SetFloat("MusicVolume", volume);
+        if (music.clip != null) music.volume = volume * Mix(music.clip.name);
     }
 
     public void SetSFXVolume(float volume)
     {
         sounds.volume = volume;
         ambience.volume = volume * 0.5f;
-
         PlayerPrefs.SetFloat("SFXVolume", volume);
     }
 
     private void PlaySong(string songName)
     {
-        if (music == null) return;   // AudioSource is gone (e.g. while Play mode is stopping)
+        if (music == null) return;   // gone while Play mode stops
 
         AudioClip song = Resources.Load<AudioClip>("Music/" + songName);
-        if (music.clip == song && music.isPlaying) return;   // already playing it
+        if (music.clip == song && music.isPlaying) return;
 
         music.clip = song;
-       
+        music.volume = PlayerPrefs.GetFloat("MusicVolume", 0.7f) * Mix(songName);
         music.Play();
+    }
+
+    // songs mixed louder play quieter (1 = the slider's volume)
+    private float Mix(string songName)
+    {
+        if (songName == "Title Music") return 0.2f;
+        if (songName.StartsWith("James") || songName.StartsWith("Cutscene")) return 0.5f;
+        return 1f;
     }
 }

@@ -3,14 +3,12 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-// Walk off the left/right edge to change areas. The map can jump to any unlocked place
-// (locked ones are greyed out).
-// The MAP button stays hidden until Grace gives Lola the map (<<unlock_map>> in Yarn).
+// The map: travel to any unlocked place (locked ones greyed out). Hidden until <<unlock_map>>.
 public class MapController : MonoBehaviour
 {
     public GameObject MapCanvasMini;
     public bool open = false;
-    public AudioClip openMapSound;   // plays every time the map opens (Assets/Foley/Opening Map.mp3)
+    public AudioClip openMapSound;   // Assets/Foley/Opening Map.mp3
 
     [Tooltip("The MAP button. If left empty, it looks for a child named \"MapToggle\".")]
     public GameObject mapToggleButton;
@@ -18,7 +16,7 @@ public class MapController : MonoBehaviour
     [Header("Unexplored places are greyed out")]
     public Color unexploredColor = new Color(0.35f, 0.35f, 0.35f, 1f);
 
-    private readonly Dictionary<TMP_Text, Color> labelColors = new Dictionary<TMP_Text, Color>();   // each label's normal color
+    private readonly Dictionary<TMP_Text, Color> labelColors = new Dictionary<TMP_Text, Color>();
 
     // map icon name (child of MapImage) -> scene it stands for
     private static readonly string[,] Places =
@@ -54,17 +52,22 @@ public class MapController : MonoBehaviour
 
     public void ToggleMap()
     {
+        if (Time.timeScale == 0) return;   // no map while the game is paused (one menu at a time)
         open = !open;
         MapCanvasMini.SetActive(open);
 
-        // Lola can't walk while the map is open
         PlayerMovement player = FindAnyObjectByType<PlayerMovement>();
         if (player != null) player.canMove = !open;
         if (open) RefreshExplored();
         if (open && openMapSound != null) AudioSource.PlayClipAtPoint(openMapSound, Camera.main.transform.position);
     }
 
-    // grey out the icons of places that aren't unlocked yet
+    // the gear button next to MAP
+    public void OpenPauseMenu()
+    {
+        if (PauseMenu.Instance != null && Time.timeScale > 0) PauseMenu.Instance.PauseGame();
+    }
+
     public void RefreshExplored()
     {
         if (MapCanvasMini == null) return;
@@ -84,7 +87,7 @@ public class MapController : MonoBehaviour
         }
     }
 
-    // Map icons: travel to an unlocked place. Greyed out ones do nothing.
+    // Map icon buttons
     public void Slide() { TravelTo("Numbers Slide"); }
     public void MonkeyBar() { TravelTo("Wrestling Monkeybars"); }
     public void Swings() { TravelTo("Words Swings"); }
@@ -94,6 +97,6 @@ public class MapController : MonoBehaviour
 
     private void TravelTo(string sceneName)
     {
-        if (GameManager.Instance != null) GameManager.Instance.TravelTo(sceneName);   // it checks the area is open
+        if (GameManager.Instance != null) GameManager.Instance.TravelTo(sceneName);
     }
 }

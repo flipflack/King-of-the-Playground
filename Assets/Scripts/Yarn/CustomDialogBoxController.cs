@@ -11,10 +11,10 @@ public class CharacterBoxThemePresenter : DialoguePresenterBase
     [Serializable]
     public class CharacterBoxStyle
     {
-        public string characterName;      // Must match the name in your .yarn file (e.g. "Viviana")
-        public Sprite crayon;             // Crayon nameplate for this character
-        public Sprite boxBackground;      // Optional: wavy box sprite for this character
-        public Sprite continueStar;       // Optional: star button sprite for this character
+        public string characterName;      // name in the .yarn file
+        public Sprite crayon;
+        public Sprite boxBackground;      // optional
+        public Sprite continueStar;
         public Color textColor = new Color(0.24f, 0.16f, 0.12f, 1f);
         public Color nameColor = new Color(0.15f, 0.15f, 0.15f, 1f);
     }
@@ -66,7 +66,7 @@ public class CharacterBoxThemePresenter : DialoguePresenterBase
 
     public override YarnTask<DialogueOption> RunOptionsAsync(DialogueOption[] dialogueOptions, CancellationToken cancellationToken)
     {
-        // the player is choosing what Lola says, so show Lola's crayon
+        // choosing what Lola says = Lola's crayon
         if (!string.IsNullOrWhiteSpace(playerName))
         {
             ShowSpeaker(playerName);

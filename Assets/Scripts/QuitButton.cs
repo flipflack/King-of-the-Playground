@@ -2,16 +2,14 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
-// "Leave Playground" button on the map. Grows on hover (from HoverGrow),
-// and goes back to the home screen when clicked.
+// "Leave Playground" button on the map: back to the start menu.
 public class QuitButton : HoverGrow, IPointerClickHandler
 {
     public string homeScene = "StartingScreen";
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        // Leaving the playground ends this playthrough, so forget the progress.
-        // The next area scene brings its own fresh GameManager.
+        // ends this playthrough, so forget the progress
         if (GameManager.Instance != null) Destroy(GameManager.Instance.gameObject);
         SceneManager.LoadScene(homeScene);
     }

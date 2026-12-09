@@ -1,13 +1,12 @@
+using System.Collections.Generic;
 using UnityEngine;
-using Yarn.Unity;
 using UnityEngine.SceneManagement;
 
 public class NPC : MonoBehaviour, IInteractable
 {
-    public NPC_Data npcData; // attach to canvas or manager
-
-
+    public NPC_Data npcData;
     [SerializeField] private string sceneToLoad;
+
     private SpeechBubble bubble;
     private SpriteRenderer sr;
     private int normalOrder;
@@ -43,80 +42,50 @@ public class NPC : MonoBehaviour, IInteractable
         Gizmos.DrawLine(new Vector3(transform.position.x - 2, y), new Vector3(transform.position.x + 2, y));
     }
 
-    // swaps to the "after" sprite, or hides them, once their story is done
     private void UpdateOverworldLook()
     {
         GameManager gm = GameManager.Instance;
-        if (npcData == null || gm == null || gm.CurrentNPC != null) return;   // CurrentNPC is set while in the Confrontation scene
-        // Viviana, Daniel and Diana move to The Tower once you meet them there ($met_tower_guards in Dialog.yarn)
+        if (npcData == null || gm == null || gm.CurrentNPC != null) return;
+
+        // Viviana, Daniel and Diana move to The Tower once you meet them there
         bool isTowerGuard = npcData.npcName == "Viviana" || npcData.npcName == "Daniel" || npcData.npcName == "Diana";
-        if (isTowerGuard && gm.YarnBool("$met_tower_guards") && SceneManager.GetActiveScene().name != "The Tower")
-        {
-            gameObject.SetActive(false);
-            return;
-        }
+        bool movedToTower = isTowerGuard && gm.YarnBool("$met_tower_guards") && SceneManager.GetActiveScene().name != "The Tower";
 
         bool condition = gm.YarnBool(npcData.afterOnlyIf);
-
-        if (condition && npcData.hideWhenDone != null && gm.IsDoneTalking(npcData.hideWhenDone))
-        {
-            gameObject.SetActive(false);
-            return;
-        }
+        bool hidden = condition && npcData.hideWhenDone != null && gm.IsDoneTalking(npcData.hideWhenDone);
+        if (movedToTower || hidden) { gameObject.SetActive(false); return; }
 
         Sprite newSprite = null;
         if (npcData.talkedSprite != null && gm.HasTalkedTo(npcData)) newSprite = npcData.talkedSprite;
         if (condition && npcData.afterSprite != null && gm.IsDoneTalking(npcData)) newSprite = npcData.afterSprite;
-
         if (newSprite != null)
         {
-            SpriteRenderer sr = GetComponent<SpriteRenderer>();
             sr.sprite = newSprite;
-            sr.flipX = false;   // show it the way it is in the png
+            sr.flipX = false;
         }
     }
 
     public void Interact()
     {
-        // bully you haven't earned yet -> brush-off bubble, go talk to the kid first
-        if (npcData != null && npcData.mustTalkToFirst != null && npcData.notYetLines.Count > 0 &&
-            GameManager.Instance != null && !GameManager.Instance.HasTalkedTo(npcData.mustTalkToFirst))
-        {
+        GameManager gm = GameManager.Instance;
+        if (npcData == null || gm == null) return;
+
+        // bully you haven't earned yet
+        if (npcData.mustTalkToFirst != null && npcData.notYetLines.Count > 0 && !gm.HasTalkedTo(npcData.mustTalkToFirst))
             ShowBubble(npcData.notYetLines);
-            return;
-        }
-
-        // already heard their intro, bully not beaten yet -> little bubble instead of the whole intro again
-        if (npcData != null && npcData.waitingLines.Count > 0 && GameManager.Instance != null &&
-            GameManager.Instance.HasTalkedTo(npcData) && GameManager.Instance.GetPhase(npcData) == NPC_Data.dialogPhase.start)
-        {
+        // heard their intro, bully not beaten yet
+        else if (npcData.waitingLines.Count > 0 && gm.HasTalkedTo(npcData) && gm.GetPhase(npcData) == NPC_Data.dialogPhase.start)
             ShowBubble(npcData.waitingLines);
-            return;
-        }
-
-        // story's finished -> just a little speech bubble, no conversation
-        if (npcData != null && npcData.doneLines.Count > 0 &&
-            GameManager.Instance != null && GameManager.Instance.IsDoneTalking(npcData))
-        {
+        // story's finished
+        else if (npcData.doneLines.Count > 0 && gm.IsDoneTalking(npcData))
             ShowBubble(npcData.doneLines);
-            return;
-        }
-
-        if (npcData != null && !string.IsNullOrEmpty(sceneToLoad))
-        {
-            Debug.Log($"interacted with {npcData.npcName}"); //specifies NPC to make ur life easier
-
-            // loads scene
-            GameManager.Instance.BeginConversation(npcData,sceneToLoad);
-            Debug.Log("entered new scene");
-        }
+        else if (!string.IsNullOrEmpty(sceneToLoad))
+            gm.BeginConversation(npcData, sceneToLoad);
         else
-        {
-            Debug.LogWarning("enter a name in the inspector what are you doing");
-        }
+            Debug.LogWarning("NPC '" + name + "' needs a Scene To Load in the Inspector.");
     }
 
-    private void ShowBubble(System.Collections.Generic.List<string> lines)
+    private void ShowBubble(List<string> lines)
     {
         if (bubble == null) bubble = GetComponent<SpeechBubble>();
         if (bubble == null) bubble = gameObject.AddComponent<SpeechBubble>();
@@ -128,8 +97,5 @@ public class NPC : MonoBehaviour, IInteractable
         if (bubble != null) bubble.Hide();
     }
 
-    public void OnTouchingPlayer()
-    {
-      
-    }
+    public void OnTouchingPlayer() { }
 }

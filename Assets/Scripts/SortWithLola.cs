@@ -1,10 +1,9 @@
 using UnityEngine;
 
-// For props (tea set, soccer ball): Lola walks behind this while her feet are above the line, and in front when below.
-// Select the object in the Scene view to see the line in yellow.
+// Props: Lola walks behind this while her feet are above the line (yellow in the Scene view).
 public class SortWithLola : MonoBehaviour
 {
-    public float behindLineY = -0.3f;   // height of the line, measured from this object's position
+    public float behindLineY = -0.3f;   // measured from this object's position
 
     private SpriteRenderer sr;
     private int normalOrder;

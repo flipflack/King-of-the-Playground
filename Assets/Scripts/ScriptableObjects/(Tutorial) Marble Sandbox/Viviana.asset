@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Viviana
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Data
   npcName: Viviana
+  yarnName: 
+  alsoInScene: []
   startingNode: Viviana_Bully_Start
   endingNode: Viviana_Bully_End
   npcSprite: {fileID: 8349810824885765125, guid: 9b7751b822d230442b62c36758eca575, type: 3}
@@ -21,10 +23,12 @@ MonoBehaviour:
   confrontationScale: 1.06
   facesRight: 0
   extraFacesLola: 1
+  talkedSprite: {fileID: 0}
   afterSprite: {fileID: 3334686158371029689, guid: a2c067c2796816e4baa84ecb6f4196c7, type: 3}
   hideWhenDone: {fileID: 0}
   afterOnlyIf: 
   startingEmotion: neutral
+  endingEmotion: 
   emotionSprites:
   - emotion: neutral
     sprite: {fileID: 8349810824885765125, guid: 9b7751b822d230442b62c36758eca575, type: 3}
@@ -45,6 +49,7 @@ MonoBehaviour:
   - Go away
   - Uhh.. what are you looking at??
   - Weird..
+  waitingLines: []
   lolaCanGoBehind: 1
-  behindLineY: -1.36
+  behindLineY: -1.03
   currentPhase: 0
