@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// Put on the left/right edge colliders (Grass_Collider_L / Grass_Collider_R).
-// Walking into it loads the previous/next area in GameManager.SceneOrder.
+// On the left/right edge colliders: walking into one loads the previous/next area.
 public class SceneExit : MonoBehaviour
 {
     public enum Side { Left, Right }

@@ -3,13 +3,11 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-// Little speech bubble that pops up above a character's head.
-// The bubble itself is a prefab: Assets/Resources/SpeechBubble.prefab
-// (edit the look there). NPC.cs adds this script to characters by itself.
+// Speech bubble above a character's head (look: Resources/SpeechBubble.prefab). NPC.cs adds it.
 public class SpeechBubble : MonoBehaviour
 {
-    public float showTime = 3.5f;      // how long the bubble stays up
-    public float popTime = 0.12f;      // how long the pop takes
+    public float showTime = 3.5f;
+    public float popTime = 0.12f;
     public float maxWidth = 700f;      // text wraps after this width
 
     private GameObject bubble;
@@ -20,7 +18,7 @@ public class SpeechBubble : MonoBehaviour
     private int lineNumber;
     private SpriteRenderer body;
 
-    // shows the next line from the list (goes back to the first one at the end)
+    // shows the next line (loops back to the first)
     public void ShowNext(List<string> lines)
     {
         if (lines != currentLines)
@@ -42,7 +40,6 @@ public class SpeechBubble : MonoBehaviour
             fullSize = bubble.transform.localScale;
         }
 
-        // make the box fit the text
         text.text = message;
         Vector2 textSize = text.GetPreferredValues(message, maxWidth, 0);
         box.sizeDelta = new Vector2(Mathf.Min(textSize.x, maxWidth) + 100, textSize.y + 56);
@@ -60,7 +57,6 @@ public class SpeechBubble : MonoBehaviour
 
     private IEnumerator Pop()
     {
-        // grow from 60% to full size
         for (float t = 0; t < popTime; t += Time.deltaTime)
         {
             bubble.transform.localScale = fullSize * Mathf.Lerp(0.6f, 1f, t / popTime);
@@ -74,7 +70,6 @@ public class SpeechBubble : MonoBehaviour
 
     private void LateUpdate()
     {
-        // stay just above the character's head
         if (bubble == null || !bubble.activeSelf) return;
         if (body == null) body = GetComponent<SpriteRenderer>();
         bubble.transform.position = new Vector3(body.bounds.center.x, body.bounds.max.y + 0.05f, 0);

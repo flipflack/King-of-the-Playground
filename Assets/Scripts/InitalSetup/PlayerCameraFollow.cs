@@ -1,31 +1,25 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 
+// Follows Lola sideways, but never shows past the left or right edge of the background.
 public class PlayerCameraFollow : MonoBehaviour
 {
     [SerializeField] private Transform target;
     [SerializeField] private float dampTime = 0f;
     [SerializeField] private Vector3 followOffset = Vector3.zero;
 
-    private Vector3 velocity = Vector3.zero;
-    private Vector3 cameraOffset = new Vector3(0,0,-10f);
-
-    private float fixedY;
-
-    //Variables to have Camera be locked (X min and max bound) Not b
+    [Tooltip("The camera stays inside this sprite. Leave empty to use Manual Min X / Max X.")]
     [SerializeField] private SpriteRenderer background;
     [SerializeField] private float manualMinX = -10f;
     [SerializeField] private float manualMaxX = 10f;
-    private float minBoundX;
-    private float maxBoundX;
 
-    // Turn on for scenes you can climb in (like The Tower): the camera also follows up and down,
-    // but never shows past the top or bottom of the background.
+    // The Tower only: also follow up and down, inside the background
     [SerializeField] private bool followY = false;
-    private float minBoundY;
-    private float maxBoundY;
 
     private Camera cam;
+    private Vector3 velocity;
+    private float fixedY;
+    private Bounds bounds;
+
     private void Awake()
     {
         cam = GetComponent<Camera>();
@@ -34,54 +28,26 @@ public class PlayerCameraFollow : MonoBehaviour
     private void Start()
     {
         fixedY = transform.position.y;
-        if (background != null)
-        {
-            Bounds b = background.bounds;
-            minBoundX = b.min.x;
-            maxBoundX = b.max.x;
-            minBoundY = b.min.y;
-            maxBoundY = b.max.y;
-        }
-        else
-        {
-            minBoundX = manualMinX;
-            maxBoundX = manualMaxX;
-        }
+        if (background != null) bounds = background.bounds;
+        else bounds.SetMinMax(new Vector3(manualMinX, 0, 0), new Vector3(manualMaxX, 0, 0));
     }
 
     private void LateUpdate()
     {
         if (!target) return;
 
-        Vector3 targetDest = target.position + followOffset + cameraOffset;
-
+        Vector3 dest = target.position + followOffset + new Vector3(0, 0, -10f);
         float halfHeight = cam.orthographicSize;
         float halfWidth = halfHeight * cam.aspect;
 
-        if (followY && background != null)
-        {
-            targetDest.y = Mathf.Clamp(targetDest.y, minBoundY + halfHeight, maxBoundY - halfHeight);
-        }
-        else
-        {
-            targetDest.y = fixedY;
-        }
+        dest.y = followY && background != null
+            ? Mathf.Clamp(dest.y, bounds.min.y + halfHeight, bounds.max.y - halfHeight)
+            : fixedY;
 
-        float minX = minBoundX + halfWidth;
-        float maxX = maxBoundX - halfWidth;
+        float minX = bounds.min.x + halfWidth;
+        float maxX = bounds.max.x - halfWidth;
+        dest.x = minX <= maxX ? Mathf.Clamp(dest.x, minX, maxX) : bounds.center.x;   // narrow background = stay centered
 
-        if (minX <= maxX)
-        {
-            targetDest.x = Mathf.Clamp(targetDest.x, minX, maxX);
-        }
-        else
-        {
-            // Background is narrower than the screen, so center the camera
-            targetDest.x = (minBoundX + maxBoundX) * 0.5f;
-        }
-
-        transform.position = Vector3.SmoothDamp(transform.position, targetDest, ref velocity, dampTime);
-
-}
-
+        transform.position = Vector3.SmoothDamp(transform.position, dest, ref velocity, dampTime);
+    }
 }

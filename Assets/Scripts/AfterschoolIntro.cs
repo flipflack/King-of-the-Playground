@@ -1,21 +1,19 @@
 using System.Collections;
 using UnityEngine;
 
-// Put this on the "Afterschool" text. The first time the Sandbox loads (right after the comic),
-// the playground fades in blurred, the text fades in on top, then it fades to black and
-// Lola says her lines (Lola Intro) in the Confrontation scene. After that it never shows again.
+// On the "Afterschool" text. First Sandbox visit only: blurred playground, the word fades in, then Lola talks.
 public class AfterschoolIntro : MonoBehaviour
 {
-    [SerializeField] private NPC_Data lolaTalk;              // Lola Intro (her lines after the intro)
-    [SerializeField] private SpriteRenderer background;      // the Sandbox background (Main_Sandbox_BG)
+    [SerializeField] private NPC_Data lolaTalk;              // Lola Intro
+    [SerializeField] private SpriteRenderer background;      // Main_Sandbox_BG
     [SerializeField] private Sprite blurredBackground;       // bg_sandbox_b
-    [SerializeField] private float holdTime = 1.5f;          // seconds before the fade starts
+    [SerializeField] private float holdTime = 1.5f;
     [SerializeField] private float fadeTime = 1.5f;
 
     private IEnumerator Start()
     {
         GameManager gm = GameManager.Instance;
-        if (gm == null || gm.HasTalkedTo(lolaTalk))   // already seen it
+        if (gm == null || gm.HasTalkedTo(lolaTalk))
         {
             gameObject.SetActive(false);
             yield break;
@@ -24,7 +22,7 @@ public class AfterschoolIntro : MonoBehaviour
         PlayerMovement player = FindAnyObjectByType<PlayerMovement>();
         if (player != null) player.canMove = false;   // no walking or E bubble during the intro
 
-        // the blurred picture, lined up exactly over the real background and drawn on top of everything
+        // the blurred picture, lined up over the real background, on top of everything
         SpriteRenderer blur = new GameObject("Afterschool Blur").AddComponent<SpriteRenderer>();
         blur.sprite = blurredBackground;
         blur.sortingOrder = 100;
@@ -36,9 +34,8 @@ public class AfterschoolIntro : MonoBehaviour
         CanvasGroup text = GetComponent<CanvasGroup>();
         if (text == null) text = gameObject.AddComponent<CanvasGroup>();
 
-        MusicManager.PlaySound("School Bell");   // the bell rings as "Afterschool" shows up
+        MusicManager.PlaySound("School Bell");
 
-        // the screen fades in from the comic onto the blur, then the word fades in on top
         for (float t = 0; t < fadeTime; t += Time.deltaTime)
         {
             text.alpha = t / fadeTime;
@@ -48,13 +45,13 @@ public class AfterschoolIntro : MonoBehaviour
 
         yield return new WaitForSeconds(holdTime);
 
-        // the word fades a little, then we go straight to Lola talking (the blur stays, so the NPCs never show)
+        // the word fades a little, then straight to Lola (the blur stays, so the NPCs never show)
         for (float t = 0; t < fadeTime / 2; t += Time.deltaTime)
         {
             text.alpha = 1f - t / fadeTime;
             yield return null;
         }
 
-        gm.BeginConversation(lolaTalk, "Confrontation");   // fades to black from the blur
+        gm.BeginConversation(lolaTalk, "Confrontation");
     }
 }

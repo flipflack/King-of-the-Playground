@@ -2,11 +2,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Shows the hand cursor (and the "click" hand while the mouse is held) everywhere in the game.
-// The Windows cursor is hidden (not locked), except in the test scenes in Assets/Scenes/Minigames/.
-// While dragging a thread in the sewing minigame, the cursor is a needle instead.
-// It makes itself when the game starts.
-// Try sizes while playing: Hierarchy > DontDestroyOnLoad > CursorManager > "Size".
+// Hand cursor everywhere (needle while sewing). Makes itself at game start; Windows cursor only in test scenes.
+// Try sizes while playing: Hierarchy > DontDestroyOnLoad > CursorManager.
 public class CursorManager : MonoBehaviour
 {
     [Range(20, 200)]
@@ -16,7 +13,7 @@ public class CursorManager : MonoBehaviour
     [Range(-90, 90)]
     public float needleAngle = 45;   // how far the needle leans left (degrees)
 
-    private Sprite normalHand, clickHand, needle;   // in Assets/Resources/Cursor/
+    private Sprite normalHand, clickHand, needle;
     private Image hand;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -31,7 +28,6 @@ public class CursorManager : MonoBehaviour
         clickHand = Resources.Load<Sprite>("Cursor/Hand Cursor Click");
         needle = Resources.Load<Sprite>("Cursor/Needle");
 
-        // a canvas on top of everything, holding one image that follows the mouse
         Canvas canvas = gameObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 32767;
@@ -41,15 +37,15 @@ public class CursorManager : MonoBehaviour
 
         hand = new GameObject("Hand").AddComponent<Image>();
         hand.transform.SetParent(transform, false);
-        hand.raycastTarget = false;   // so the hand never blocks clicks
+        hand.raycastTarget = false;
     }
 
     private void Update()
     {
         bool testScene = SceneManager.GetActiveScene().path.Contains("/Scenes/Minigames/");
-        bool showHand = !testScene;   // the hand shows everywhere in the game
+        bool showHand = !testScene;
 
-        // dragging a thread in the sewing minigame shows the needle (in test scenes too)
+        // the needle shows in test scenes too
         SewingMinigame sewing = FindAnyObjectByType<SewingMinigame>();
         bool sewingNow = sewing != null && sewing.IsSewing;
 

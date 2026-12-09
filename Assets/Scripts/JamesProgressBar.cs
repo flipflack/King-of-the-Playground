@@ -4,9 +4,8 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Yarn.Unity;
 
-// James's 8-pill bar. Layout lives in Resources/ProgressBar/JamesProgressBar.prefab.
-// Shows while Lola talks to James, from his first minigame on (where the instructions banner usually is).
-// Pills come from $james_results in Dialog.yarn: "W" = won, "L" = lost, one letter per minigame.
+// James's 8-pill bar (layout: Resources/ProgressBar/JamesProgressBar.prefab).
+// Pills come from $james_results in Dialog.yarn: one W or L per minigame.
 public class JamesProgressBar : MonoBehaviour
 {
     public Image[] pills;
@@ -42,8 +41,8 @@ public class JamesProgressBar : MonoBehaviour
 
         for (int i = 0; i < pills.Length; i++)
         {
-            if (i >= results.Length) { pills[i].enabled = false; continue; }   // no result yet
-            if (pills[i].enabled) continue;                                     // already shown
+            if (i >= results.Length) { pills[i].enabled = false; continue; }
+            if (pills[i].enabled) continue;
             pills[i].sprite = results[i] == 'W' ? winSprite : loseSprite;
             pills[i].enabled = true;
             StartCoroutine(Pop(pills[i].transform));

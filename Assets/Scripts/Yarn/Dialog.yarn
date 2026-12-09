@@ -1232,6 +1232,7 @@ Lola : I know Ellie already has her royal tea party. Evan could be the royal che
 Lola: Oh and I know Daisy would make a good wizard! Maybe she’s the one who turns Andy into a real frog. #emotion:happy
 Lola : And you could still be king with your guards! Just a nice one this time. #emotion:happy
 James : Yeah maybe we could. That sounds really fun. #emotion:thinking
+Thank you for playing the King of the Playground
 <<back_to_title>>
 ===
 
@@ -1270,6 +1271,11 @@ James : Just get out of here. #emotion:scorn
 <<show_panel "cutscene_badend1_2">>
 <<wait_for_click>>
 <<show_panel "cutscene_badend1_3">>
+<<wait_for_click>>
+<<fade_out_panels>>
+<<show_panel "cutscene_badend2_0">>
+<<wait_for_click>>
+<<show_panel "cutscene_badend2_1">>
 <<wait_for_click>>
 // straight from the comic to black, so James never shows again
 <<fade_out>>
@@ -1339,6 +1345,7 @@ Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go
     Lola : Thank you. #emotion:happy
     James : Don't thank me. That's weird. Just go. #emotion:frown
 <<endif>>
+Thank you for playing the King of the Playground
 <<back_to_title>>
 ===
 
