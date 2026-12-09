@@ -32,8 +32,10 @@ public class WordScramble : MonoBehaviour
         gameActive = false;
 
         //pick rando word
-        correctWord = potentialWords[Random.Range(0,potentialWords.Count)].ToUpper();
-        
+        correctWord = potentialWords[Random.Range(0, potentialWords.Count)];
+
+        correctWord = char.ToUpper(correctWord[0]) + correctWord.Substring(1).ToLower();
+
         //make sure number of cards and slots is samesies 
         if (letterCards.Count != correctWord.Length || answerSlots.Count != correctWord.Length)
         {
@@ -57,23 +59,44 @@ public class WordScramble : MonoBehaviour
         scrambledLetters = scrambledLetters.OrderBy(x => Random.value).ToList();
 
         //assign letters to cards
+        bool firstLetterUnderlined = false;
+
         for (int i = 0; i < letterCards.Count; i++)
         {
             DragDrop card = letterCards[i];
+
             card.currentSlot = null;
             card.gameObject.SetActive(true);
             card.wordScramble = this;
 
-            card.LetterSetter(scrambledLetters[i]);
+            char letter = char.ToUpper(scrambledLetters[i]);
+
+            card.LetterSetter(letter);
+
+            TextMeshProUGUI letterText =
+                card.GetComponentInChildren<TextMeshProUGUI>();
+
+            if (letterText != null)
+            {
+                if (!firstLetterUnderlined && scrambledLetters[i] == correctWord[0])
+                {
+                    letterText.text = "<u>" + letter + "</u>";
+                    firstLetterUnderlined = true;
+                }
+                else
+                {
+                    letterText.text = letter.ToString();
+                }
+            }
+
             CanvasGroup group = card.GetComponent<CanvasGroup>();
-            
-            if(group!=null)
+
+            if (group != null)
             {
                 group.alpha = 1f;
                 group.interactable = true;
                 group.blocksRaycasts = true;
             }
-          
         }
         //randomize card pos
         List<DragDrop> shuffledCards = letterCards.OrderBy(x => Random.value).ToList(); 
@@ -123,13 +146,13 @@ public class WordScramble : MonoBehaviour
         string playerAnswer = "";
         foreach (ItemSlot slot in answerSlots)
         {
-            playerAnswer += slot.occupiedCard.letter;
+            playerAnswer += char.ToLower(slot.occupiedCard.letter);
         }
         Debug.Log(playerAnswer);
 
         //check player answer
-        if (playerAnswer == correctWord)
-        {
+        if (playerAnswer == correctWord.ToLower())
+            {
             WinWordGame();
         }
         else

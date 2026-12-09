@@ -334,7 +334,7 @@ title: Kevin_Bully_Questions
     Lola: You know, I’m sure Daisy could help you too.
     Kevin: No way! That’s too embarrassing. You help me. #emotion:embarrassed
     <<set $minigame_won to false>>
-    <<start_minigame MinigameManager "word">>
+    <<start_minigame MinigameManager "word1">>
 -> Lola : Do you know James?
     Kevin : Yeah we’re friends. He helps me all the time. #emotion:happy
     Lola : Really? How?
@@ -346,7 +346,7 @@ title: Kevin_Bully_Questions
     Lola: She was talking to me about her book. Maybe you can ask her about it too.
     Kevin: No way! That’s too embarrassing. You help me. Then maybe I’ll ask her. #emotion:embarrassed
     <<set $minigame_won to false>>
-    <<start_minigame MinigameManager "word">>
+    <<start_minigame MinigameManager "word1">>
 -> Lola : Why are you mean to Daisy?
     Kevin: Cause being mean gets attention? Duh? #emotion:annoyed
     Lola: Huh? Who told you that?
@@ -358,7 +358,7 @@ title: Kevin_Bully_Questions
     Lola: Sure you don't. You know she loves reading. Maybe you could write her something to get her attention?
     Kevin: Fine… but you have to help me write it. #emotion:annoyed
     <<set $minigame_won to false>>
-    <<start_minigame MinigameManager "word">>
+    <<start_minigame MinigameManager "word1">>
 <<jump Kevin_Bully_Midpoint>>
 ===
 
