@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using Yarn.Unity;
 
@@ -25,6 +26,9 @@ public class MusicManager : MonoBehaviour
         ambience = gameObject.AddComponent<AudioSource>();
         ambience.loop = true;
         ambience.volume = 0.5f;
+        music.volume = PlayerPrefs.GetFloat("MusicVolume", 0.7f);
+        sounds.volume = PlayerPrefs.GetFloat("SFXVolume", 0.75f);
+        ambience.volume = PlayerPrefs.GetFloat("SFXVolume", 0.75f) * 0.5f;
         SceneManager.sceneLoaded += OnSceneLoaded;
         SceneManager.sceneUnloaded += OnSceneUnloaded;
     }
@@ -82,6 +86,20 @@ public class MusicManager : MonoBehaviour
         manager.ambience.clip = Resources.Load<AudioClip>("Sounds/" + soundName);
         manager.ambience.Play();
     }
+    //Volume controls for the pause menu
+    public void SetMusicVolume(float volume)
+    {
+        music.volume = volume;
+        PlayerPrefs.SetFloat("MusicVolume", volume);
+    }
+
+    public void SetSFXVolume(float volume)
+    {
+        sounds.volume = volume;
+        ambience.volume = volume * 0.5f;
+
+        PlayerPrefs.SetFloat("SFXVolume", volume);
+    }
 
     private void PlaySong(string songName)
     {
@@ -91,8 +109,7 @@ public class MusicManager : MonoBehaviour
         if (music.clip == song && music.isPlaying) return;   // already playing it
 
         music.clip = song;
-        music.volume = songName.StartsWith("James") || songName.StartsWith("Cutscene") ? 0.35f : 0.7f;   // these are mixed louder
-        if (songName == "Title Music") music.volume = 0.15f;   // mixed a lot louder than the rest
+       
         music.Play();
     }
 }

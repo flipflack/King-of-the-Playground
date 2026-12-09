@@ -1,48 +1,59 @@
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.Audio;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 
 public class PauseMenu : MonoBehaviour
 {
+    public static PauseMenu Instance;
+    
     public GameObject pauseMenu;
-    public AudioMixer audioMixer;
 
-    public Slider sfxSlider;
     public Slider musicSlider;
+    public Slider sfxSlider;
 
     private bool isPaused = false;
+    private MusicManager musicManager;
 
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+
+        DontDestroyOnLoad(gameObject);
+    }
     void Start()
     {
-        Time.timeScale = 1f;
+        musicManager = FindAnyObjectByType<MusicManager>();
 
+        Time.timeScale = 1f;
         pauseMenu.SetActive(false);
 
-        float sfxVolume = PlayerPrefs.GetFloat("SFXVolume", 0.75f);
-        float musicVolume = PlayerPrefs.GetFloat("MusicVolume", 0.75f);
+        musicSlider.value = PlayerPrefs.GetFloat("MusicVolume", 0.7f);
+        sfxSlider.value = PlayerPrefs.GetFloat("SFXVolume", 0.75f);
 
-        sfxSlider.value = sfxVolume;
-        musicSlider.value = musicVolume;
+        musicManager.SetMusicVolume(musicSlider.value);
+        musicManager.SetSFXVolume(sfxSlider.value);
 
-        SetSFXVolume(sfxVolume);
-        SetMusicVolume(musicVolume);
-
-        sfxSlider.onValueChanged.AddListener(SetSFXVolume);
         musicSlider.onValueChanged.AddListener(SetMusicVolume);
+        sfxSlider.onValueChanged.AddListener(SetSFXVolume);
     }
+
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Keyboard.current != null &&
+            Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             if (isPaused)
-            {
                 ResumeGame();
-            }
             else
-            {
                 PauseGame();
-            }
         }
     }
 
@@ -60,22 +71,29 @@ public class PauseMenu : MonoBehaviour
         isPaused = false;
     }
 
-    public void SetSFXVolume(float volume)
-    {
-        audioMixer.SetFloat("SFXVolume", Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20);
-        PlayerPrefs.SetFloat("SFXVolume", volume);
-    }
-
     public void SetMusicVolume(float volume)
     {
-        audioMixer.SetFloat("MusicVolume", Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20);
-        PlayerPrefs.SetFloat("MusicVolume", volume);
+        musicManager.SetMusicVolume(volume);
+    }
+
+    public void SetSFXVolume(float volume)
+    {
+        musicManager.SetSFXVolume(volume);
     }
 
     public void QuitGame()
     {
         Time.timeScale = 1f;
-        Application.Quit();
 
+        Application.Quit();
+        #if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+        #endif
+
+    }
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 }
