@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Grace
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Data
   npcName: Grace
+  yarnName: 
+  alsoInScene: []
   startingNode: Grace_Victim_Start
   endingNode: Grace_Victim_End
   npcSprite: {fileID: 6555942321497500437, guid: 093e2fbc8a84b81449b3255503bde886, type: 3}
@@ -20,6 +22,8 @@ MonoBehaviour:
   confrontationOffset: {x: 0, y: 0}
   confrontationScale: 0.288
   facesRight: 1
+  extraFacesLola: 0
+  talkedSprite: {fileID: 0}
   afterSprite: {fileID: -7047090927816210942, guid: 166b2693f170cc141b76590184f56663, type: 3}
   hideWhenDone: {fileID: 0}
   afterOnlyIf: 
@@ -49,8 +53,8 @@ MonoBehaviour:
   mustTalkToFirst: {fileID: 0}
   notYetLines: []
   waitingLines:
-  - "I think Viviana's in the sandbox."
-  - "My pixie dust... sniffle"
+  - I think Viviana's in the sandbox.
+  - My pixie dust... sniffle
   lolaCanGoBehind: 1
-  behindLineY: -1.5
+  behindLineY: -0.96
   currentPhase: 0

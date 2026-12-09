@@ -52,6 +52,7 @@ public class MapController : MonoBehaviour
 
     public void ToggleMap()
     {
+        if (Time.timeScale == 0) return;   // no map while the game is paused (one menu at a time)
         open = !open;
         MapCanvasMini.SetActive(open);
 
@@ -59,6 +60,12 @@ public class MapController : MonoBehaviour
         if (player != null) player.canMove = !open;
         if (open) RefreshExplored();
         if (open && openMapSound != null) AudioSource.PlayClipAtPoint(openMapSound, Camera.main.transform.position);
+    }
+
+    // the gear button next to MAP
+    public void OpenPauseMenu()
+    {
+        if (PauseMenu.Instance != null && Time.timeScale > 0) PauseMenu.Instance.PauseGame();
     }
 
     public void RefreshExplored()

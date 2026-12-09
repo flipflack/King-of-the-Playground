@@ -930,9 +930,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2001009}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d30d97b65d541e3a1e352f383d336db, type: 3}
+  m_Script: {fileID: 11500000, guid: 16beee79c5ef4622a53ff7f41bfc50b0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JamesProgressBar
+  m_EditorClassIdentifier: Assembly-CSharp::ProgressBarHUD
+  jamesBar: 1
   pills:
   - {fileID: 2021009}
   - {fileID: 2025009}
