@@ -75,10 +75,10 @@ Lola : I said give it back!
 title: Lola_Afterschool_Intro
 ---
 // Lola on her own in the Sandbox, right after the comic (AfterschoolIntro.cs, Lola Intro.asset)
-Lola : Finally.. school ended #emotion:neutral
-Lola : I think he ran here.. #emotion:neutral
+Lola : Finally... school ended #emotion:neutral
+Lola : I think he ran here... #emotion:neutral
 Lola : I need to get my plushie back! #emotion:angry
-Lola : Hm.. lets go talk to that girl with the butterfly wings first! #emotion:happy
+Lola : Hm... lets go talk to that girl with the butterfly wings first! #emotion:happy
 ===
 
 title: Viviana_Bully_Start
@@ -1202,7 +1202,6 @@ James: I don’t care! You can’t have it!! #emotion:yelling
 Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go? #emotion:crying
 <<set $minigame_won to false>>
 <<start_minigame MinigameManager "sewing3">>
-<<play_music "Title Music">>
 Lola : There, all fixed. #emotion:neutral
 James : Why do you even care so much? #emotion:frown
 Lola : My mom gave it to me. It’s all I have left of her. Don’t you have anything like that? #emotion:upset
@@ -1263,6 +1262,7 @@ James : I don’t want it anymore, it’s broken. #emotion:frown
 James : Just get out of here. #emotion:scorn
 // Bad end comic (pictures in Assets/Images/comic/bad end), no dialog: each click fades in the next panel
 <<hide_dialog_box>>
+<<play_music "Bad End">>
 <<show_panel "cutscene_badend1_0">>
 <<wait_for_click>>
 <<show_panel "cutscene_badend1_1">>
