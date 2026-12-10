@@ -242,7 +242,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartScreen
   firstScene: (Tutorial) PixieDust Sandbox
-  introCutsceneNode: Prologue_Cutscene
+  introCutsceneNode: James_BullyKing_Final_Midpoint_Win
   credits: {fileID: 282198827}
   clickSound: {fileID: 8300000, guid: 8e43a114933d769439238542db60b453, type: 3}
 --- !u!1 &110
