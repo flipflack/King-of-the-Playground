@@ -98,7 +98,7 @@ public class MinigameLoader : MonoBehaviour
     private string GetActualMinigameName(string gameName)
     {
         //Only reroute requests for the regular Word Scramble
-        if (gameName.ToLower() != "wordB")
+        if (gameName.ToLower() != "wordb")
             return gameName;
 
         //Pick the next unused version

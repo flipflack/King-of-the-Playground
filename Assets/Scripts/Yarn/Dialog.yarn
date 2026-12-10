@@ -32,7 +32,7 @@ title: Prologue_Cutscene
 // Comic cutscene 1 (pictures in Assets/Images/comic/cutscene 1). Plays in Confrontation through ComicCutscene.cs.
 <<play_music "Cutscene 1">>
 <<show_panel "cutscene_prologue1_0">>
-Dad: LoLo! It’s time for school, we’ve got to go.
+Dad: Lola! It’s time for school, we’ve got to go.
 Dad: Oh honey, what’s wrong? Are you scared for your first day?
 Lola: …what if I don’t like it here. Why did we have to move.
 Dad: I know, honey. I’m sorry. But you’ll make new memories.
