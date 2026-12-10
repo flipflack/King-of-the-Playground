@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,6 +14,7 @@ public class Interactor : MonoBehaviour
 {
     [SerializeField] private GameObject interactPrompt;
     private IInteractable currentInteractable;
+    private readonly List<IInteractable> touching = new List<IInteractable>();   // two kids close together: the E goes back to the other one
     private PlayerMovement player;
 
     private void Start()
@@ -34,6 +36,7 @@ public class Interactor : MonoBehaviour
     {
         IInteractable interactable = collision.GetComponent<IInteractable>();
         if (interactable == null) return;
+        touching.Add(interactable);
         currentInteractable = interactable;
         currentInteractable.OnTouchingPlayer();
     }
@@ -41,8 +44,9 @@ public class Interactor : MonoBehaviour
     private void OnTriggerExit2D(Collider2D collision)
     {
         IInteractable interactable = collision.GetComponent<IInteractable>();
-        if (interactable == null || interactable != currentInteractable) return;
-        currentInteractable.OnNotTouchingPlayer();
-        currentInteractable = null;
+        if (interactable == null) return;
+        touching.Remove(interactable);
+        interactable.OnNotTouchingPlayer();
+        if (interactable == currentInteractable) currentInteractable = touching.Count > 0 ? touching[touching.Count - 1] : null;
     }
 }

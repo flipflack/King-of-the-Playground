@@ -124,7 +124,8 @@ public class ComicCutscene : MonoBehaviour
     public static IEnumerator WaitForClick()
     {
         yield return null;   // skip the click that got us here
-        while (!Input.GetMouseButtonDown(0) && !Input.GetKeyDown(KeyCode.Space)) yield return null;
+        // (not while the settings menu is open)
+        while (Time.timeScale == 0 || (!Input.GetMouseButtonDown(0) && !Input.GetKeyDown(KeyCode.Space))) yield return null;
     }
 
     [YarnCommand("hide_comic")]

@@ -43,6 +43,8 @@ public class NPC_Data : ScriptableObject
         return EmotionSprite.Find(emotionSprites, emotion, talking, npcSprite);
     }
 
+    // bubble lines: end a line with a voice sound, like "Go away. #hmph"
+    // sounds: hm, hmph, sigh, gasp, sniffle, sniffle 2, giggle, evil giggle (no tag = silent)
     [TextArea] public List<string> doneLines = new List<string>();
 
     public NPC_Data mustTalkToFirst;
@@ -51,6 +53,10 @@ public class NPC_Data : ScriptableObject
 
     // bubble when talked to again before their bully is beaten (empty = replay the start node)
     [TextArea] public List<string> waitingLines = new List<string>();
+
+    // bubble after their story if you LOST it: wonIf = the Yarn win variable (e.g. $sammy_won)
+    public string wonIf;
+    [TextArea] public List<string> lostLines = new List<string>();
 
     // Lola walks behind them while her feet are above this line (yellow line in the Scene view)
     public bool lolaCanGoBehind;

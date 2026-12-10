@@ -132,6 +132,7 @@ public class MinigameManager : MonoBehaviour
             dialogueRunner.VariableStorage.SetValue("$minigame_won", currentMinigame.DidPlayerWin);
         }
         Debug.Log("Minigame result: " + currentMinigame.DidPlayerWin);
+        MusicManager.PlayResult(currentMinigame.DidPlayerWin);
 
         yield return new WaitForSeconds(1f);
 

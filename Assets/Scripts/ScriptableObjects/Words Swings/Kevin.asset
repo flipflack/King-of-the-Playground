@@ -58,12 +58,16 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: d2592ac117e74c10b2032e275a039486, type: 3}
     talkingSprite: {fileID: 21300000, guid: d2592ac117e74c10b2032e275a039486, type: 3}
   doneLines:
-  - Uhhhhhhhhh... I'm still a good writer.
-  - Don't tell Daisy I said hi.
+  - "Uhhhhhhhhh... I'm still a good writer. #hmph"
+  - "Don't tell Daisy I said hi. #hm"
   mustTalkToFirst: {fileID: 11400000, guid: 31bc5d994f704b04db5b083d23568a23, type: 2}
   notYetLines:
-  - Uhhhhhhhhh... I'm writing. Go away.
+  - "Uhhhhhhhhh... I'm writing. Go away. #hmph"
   waitingLines: []
+  wonIf: $kevin_won
+  lostLines:
+  - "This is stupid. What's the point? #hmph"
+  - "Being nice gets you nowhere. #hmph"
   lolaCanGoBehind: 1
-  behindLineY: -1.79
+  behindLineY: -1.47
   currentPhase: 0

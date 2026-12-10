@@ -64,7 +64,7 @@ public class CharacterBoxThemePresenter : DialoguePresenterBase
         return YarnTask.CompletedTask;
     }
 
-    public override YarnTask<DialogueOption> RunOptionsAsync(DialogueOption[] dialogueOptions, CancellationToken cancellationToken)
+    public override async YarnTask<DialogueOption> RunOptionsAsync(DialogueOption[] dialogueOptions, CancellationToken cancellationToken)
     {
         // choosing what Lola says = Lola's crayon
         if (!string.IsNullOrWhiteSpace(playerName))
@@ -72,7 +72,11 @@ public class CharacterBoxThemePresenter : DialoguePresenterBase
             ShowSpeaker(playerName);
             if (characterNameText != null) characterNameText.text = playerName;
         }
-        return YarnTask<DialogueOption>.FromResult(null);
+
+        // Yarn stops this wait as soon as an option is clicked: then pop
+        await YarnTask.WaitUntilCanceled(cancellationToken);
+        MusicManager.PlaySound("Dialog Pop");
+        return null;
     }
 
     public override YarnTask OnDialogueCompleteAsync()

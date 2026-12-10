@@ -76,6 +76,7 @@ public class ProgressBarHUD : MonoBehaviour
         pills[i].sprite = won ? winSprite : loseSprite;
         pills[i].enabled = true;
         StartCoroutine(Pop(pills[i].transform));
+        if (!jamesBar) MusicManager.PlayResult(won);   // James's pills come right after a minigame, which already chimed
     }
 
     // a new pill grows a bit too big, then settles

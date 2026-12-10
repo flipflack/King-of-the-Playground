@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Daisy
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Data
   npcName: Daisy
+  yarnName: 
+  alsoInScene: []
   startingNode: Daisy_Victim_Start
   endingNode: Daisy_Victim_End
   npcSprite: {fileID: 21300000, guid: 74ba247bb05a4a5f86f9eecb319a1dcf, type: 3}
@@ -20,10 +22,13 @@ MonoBehaviour:
   confrontationOffset: {x: 0, y: -0.6}
   confrontationScale: 0.27
   facesRight: 1
+  extraFacesLola: 0
+  talkedSprite: {fileID: 0}
   afterSprite: {fileID: 8237061486873902280, guid: a1e9faa074c45d24192278ef5da5fe32, type: 3}
   hideWhenDone: {fileID: 0}
   afterOnlyIf: $kevin_won
   startingEmotion: smiling
+  endingEmotion: 
   emotionSprites:
   - emotion: neutral
     sprite: {fileID: 21300000, guid: 74ba247bb05a4a5f86f9eecb319a1dcf, type: 3}
@@ -44,11 +49,17 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 90a1493e9469467dbf85c87843a1afd9, type: 3}
     talkingSprite: {fileID: 21300000, guid: 90a1493e9469467dbf85c87843a1afd9, type: 3}
   doneLines:
-  - "That was splendid!"
-  - "Kevin is being less mean now. It's very distinguished."
+  - "That was splendid! #giggle"
+  - "Kevin is being less mean now. It's very distinguished. #hm"
+  mustTalkToFirst: {fileID: 0}
+  notYetLines: []
   waitingLines:
-  - "Did you talk to Kevin yet?"
-  - "He's still staring at us..."
+  - "Did you talk to Kevin yet? #hm"
+  - "He's still staring at us... #sigh"
+  wonIf: $kevin_won
+  lostLines:
+  - "Isn't he just unbearable? #sigh"
+  - "Kevin? Ew. #hmph"
   lolaCanGoBehind: 1
-  behindLineY: -1.35
+  behindLineY: -1.05
   currentPhase: 0

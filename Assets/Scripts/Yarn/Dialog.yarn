@@ -1011,7 +1011,7 @@ title: James_BullyKing_Final_Start
 title: James_BullyKing_Final_Start_Win
 ---
 Lola : Hello? Hellooo?
-Lola : Woah whose stuff is all this?
+Lola : Woah this place is totally covered. Whose stuff is all this?
 Lola : Wait, that's the tiger plushie Sammy had. And are these Evan’s lunch boxes?
 James : Don’t touch that! It’s mine. #emotion:angry
 Lola : This stuff doesn’t belong to you! You have to give it back! #emotion:angry
@@ -1021,12 +1021,12 @@ James : They loved me and gave me everything. And then you came in and ruined ev
 -> Lola : How did I ruin everything? I just want my bunny back.
     James : I’m the king! They’re supposed to listen to me. But you keep messing with that! It’s not fair! #emotion:yelling
     Lola : They’re not your friends! You’re just a big bully!
-    James : You show up and take them from me, and I'M the bully? You're the real thief here! Just stop!!! #emotion:yelling
+    James : What do you know! You think just because you’re new means you can change everything. Just stop!!! #emotion:yelling
 -> Lola: Again? What do you mean again?
-    James : …Everybody always picks the new thing. #emotion:sad
-    James : Forget it! You think just because you’re new you can change everything. #emotion:scorn
+    James : Ugh what? You know what I meant! #emotion:scorn
+    James : You think just because you’re new means you can change everything. #emotion:scorn
     Lola : That’s not what I think. I want my bunny back. I don’t care about your rules. #emotion:angry
-    James : You don't get to care! You just got here! #emotion:angry
+    James : I told you that’s not how it works! #emotion:angry
     Lola : What do you mean? These don’t belong to you. You can’t just take things.
     James : Shut up! Yes I can! That’s how it’s always been and it’s not going to change. So just stop!!! #emotion:yelling
 <<detour James_Minigames>>
@@ -1037,7 +1037,7 @@ James : They loved me and gave me everything. And then you came in and ruined ev
 title: James_BullyKing_Final_Start_Lose
 ---
 Lola : Hello? Hellooo?
-Lola : Woah whose stuff is all this?
+Lola : Woah this place is totally covered. Whose stuff is all this?
 Lola : Wait, that's the tiger plushie Sammy had. And are these Evan’s lunch boxes?
 James : Don’t touch that! It’s mine. #emotion:angry
 Lola : No this stuff doesn’t belong to you! You have to give it back! #emotion:angry
@@ -1048,13 +1048,12 @@ James : I’m the king. Everything is how it’s supposed to be. So stop trying 
     James : You’re changing them. They’re supposed to listen to me. They’re my friends! #emotion:angry
     Lola : They’re not your friends! You’re just a big bully! You’re mean and a thief.
     Lola : They’ve just gotten used to it. But that’s not fair! I don't understand why you keep doing this.
-    James : You don't even know them! You showed up yesterday and now you think you're their hero. Just stop!!! #emotion:yelling
+    James : What do you know! You think just because you’re new means you can change everything. Just stop!!! #emotion:yelling
 -> Lola: Again? What do you mean again?
     James : Ugh what? Just forget it! #emotion:scorn
-    James : Everything was fine before you came. Now everyone's looking at you instead. #emotion:sad
-    James : You think you're so special just because you’re new. #emotion:scorn
+    James : You think just because you’re new means you can try to change everything. #emotion:scorn
     Lola : That’s not what I think. I want my bunny back. I don’t care about your rules. #emotion:angry
-    James : Nobody asked what you want! Nobody even asked you to come here! #emotion:angry
+    James : I told you that’s not how it works! #emotion:angry
     Lola : What do you mean? These don’t belong to you. You can’t just take things.
     Lola : I don’t understand why everyone is just going along with it. They’ve all just gotten used to it.
     Lola : You’re mean and a thief. You can’t do that, it's not fair.
@@ -1088,7 +1087,7 @@ James : ARGHH! WHAT IS WRONG WITH YOU? #emotion:yelling
     James : Because that’s just how it works! If you had a million siblings you’d get it! #emotion:scorn
     Lola : You have a million siblings? #emotion:neutral
     James : Ugh, not literally! They’re always telling me what to do because they’re older. That’s just how it works!
-    Lola : What? That’s mean! Don’t your parents help?? #emotion:neutral
+    Lola : What? That’s mean! Don’t your parents help? #emotion:neutral
     James : They used to… #emotion:frown
     Lola : What changed?
     James : Why would I tell you! Ugh, just let it go! #emotion:yelling
@@ -1114,8 +1113,8 @@ James : ARGHH! WHAT IS WRONG WITH YOU? #emotion:yelling
         Lola : What do you mean, again? Did someone take your stuff? #emotion:neutral
         James : …that’s not what I meant. Just shut up already! #emotion:angry
         Lola : Then what did you mean?
-        James : Stop looking at me like that! I don't need you feeling sorry for me! #emotion:angry
-        James : You're the one who ruined everything. Just let it go! #emotion:scorn
+        James : UGH just stop! Why would I tell you anything? #emotion:yelling
+        James : You’re new and you’re nobody. Just let it go! #emotion:scorn
 <<endif>>
 <<detour James_Minigames>>
 <<set $james_end_won to $james_wins >= 3>>
@@ -1134,16 +1133,25 @@ James : YES! HA! See, you can’t win. You can’t have anything. #emotion:smug
     -> Lola : Is winning all you care about?
         James : It’s all ANYBODY cares about. #emotion:scorn
         Lola : Says who? What are you even winning here?
-        Lola : Why do you want all of this stuff?
-        James : Because it was supposed to be mine! Sorry you and everyone else is too much of a baby to take it back. #emotion:angry
-        Lola : Their stuff was supposed to be yours? How does that work?
-        James : No ugh! That’s not what I meant! Stop asking me questions! #emotion:angry
-        Lola : Then what did you mean?
-        James : You only came up here to make me look bad in front of everyone! #emotion:angry
-        James : You’re just a dumb baby. Let it go! #emotion:scorn
+        Lola : Why do you want all this stuff?
+        James : Because that's how it works! Everything was supposed to be mine! I’m supposed to get everything, they’re supposed to care about me! #emotion:yelling
+        Lola : Who? Are you talking about the kids in this playground? #emotion:neutral
+        James : … #emotion:contemplating
+        James : Wait… Hah… Obviously.. What else would I mean? #emotion:smug
+        Lola : You said “supposed to”. As if it was supposed to be that way.
+        James : It USED to be that way! Before- wait ugh why am I telling you this– #emotion:frown
+        <<if $sammy_told_james_family>>
+            Lola : Before… The new baby?
+            James : UGH STOP! That's not what I meant! Why do you care so much anyway? #emotion:yelling
+            James : You’re just a dumb baby. Let it go! #emotion:scorn
+        <<else>>
+            Lola : Before what happened? Did something change?
+            James : UGH STOP! Why do you care so much anyway? #emotion:yelling
+            James : You’re just a dumb baby. Let it go! #emotion:scorn
+        <<endif>>
     -> Lola : Why are you doing this? You don’t have to be so mean.
         James : Yes I do. You wouldn’t get it. #emotion:scorn
-        Lola : But why though? No one likes you if you’re mean... #emotion:angry
+        Lola : But why though? No one likes you if you’re mean.. #emotion:angry
         James : You don’t know that. Everyone talks about me. I’m the king! Obviously. #emotion:smug
         Lola : So wait, are you only mean to get attention? That’s stupid.
         James : You’re stupid! Shut up! You’re the baby with the bunny plushie. #emotion:angry
@@ -1220,8 +1228,13 @@ Lola : Then we can all play together tomorrow. #emotion:happy
 Lola : I know Ellie already has her royal tea party. Evan could be the royal chef with all his lunch boxes. And Grace can obviously be a fairy. #emotion:happy
 Lola: Oh, and I know Daisy would make a good wizard! Maybe she’s the one who turns Andy into a real frog. #emotion:happy
 Lola : And you could still be the king! With your knights! Just a nice one this time. #emotion:happy
-James : Yeah... maybe we could. That sounds... #emotion:thinking
+James : Yeah… maybe we could. That sounds... #emotion:thinking
 James : Really fun.
+// Good end comic (picture in Assets/Images/comic/good end), click to finish
+<<hide_dialog_box>>
+<<show_panel "cutscene_goodend">>
+<<wait_for_click>>
+<<fade_out>>
 <<back_to_title>>
 ===
 
@@ -1246,7 +1259,7 @@ Lola : Mr. Moon…. I can’t fix him.
 Lola : I’m sorry, Mama. I can’t fix him. #emotion:crying
 James : Are you crying for your Mom? God you are a baby. #emotion:smug
 James : It’s just a dumb bunny. Why do you care so much? #emotion:scorn
-Lola : My mom gave him to me. He's all I have left of her. #emotion:upset
+Lola : My mom gave him to me. He’s all I have left of her. #emotion:upset
 James : Whatever… Take your stupid ugly plushie back. #emotion:scorn
 James : I don’t want it anymore, it’s broken. #emotion:scorn
 James : Just get out of here. #emotion:scorn
@@ -1275,7 +1288,7 @@ title: James_BullyKing_Final_Ending_Okay
 ---
 <<if $james_end_won>>
     // (L)(L)(W)
-    James : No... No no no no! #emotion:frown
+    James : No.. No no no no! #emotion:frown
     James : That doesn’t count! #emotion:yelling
     Lola : What! Yes it does. #emotion:angry
     Lola : Just give me back the bunny! That’s all I want!
@@ -1302,7 +1315,7 @@ Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go
 <<if $minigame_won>>
     Lola : There, all fixed. #emotion:neutral
     James : Why do you even care so much? #emotion:frown
-    Lola : My mom gave him to me. He's all I have left of her. Don’t you have anything like that? #emotion:upset
+    Lola : My mom gave him to me. He’s all I have left of her. Don’t you have anything like that? #emotion:upset
     James : … #emotion:contemplating
     James : Not anymore. #emotion:sad
     Lola : But every kid has something special. #emotion:neutral
@@ -1311,7 +1324,7 @@ Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go
     James : They only care about her now. It’s like I’m not even here. #emotion:sad
     James : I don’t get anything special. That’s not how it works anymore. #emotion:sad
     James : Nobody looks at me unless I do something bad. #emotion:sad
-    James : BUT HERE... HERE! I am the best! Everyone looks at me. I’m the king. #emotion:yelling
+    James : BUT HERE… HERE! I am the best! Everyone looks at me. I’m the king. #emotion:yelling
     James : You all have to care because I make you. It makes sense. It works. #emotion:thinking
     Lola : I don’t really think that's a good thing. You’re making everyone not like you.
     James : Why does it matter? #emotion:frown
@@ -1323,11 +1336,11 @@ Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go
     James : … #emotion:contemplating
     James : …Maybe after lunch. #emotion:thinking
 <<else>>
-    Lola : Mr. Moon… #emotion:upset
+    Lola : Mr. Moon….. #emotion:upset
     Lola : He’s broken. I can’t fix him…. #emotion:crying
     James : It’s just a dumb bunny. Why do you care so much? #emotion:scorn
     Lola : My mom gave him to me. He's all I have left of her. #emotion:upset
-    James : ... #emotion:frown
+    James : … #emotion:frown
     James : …Take the plushie. #emotion:frown
     Lola : Really? But I didn’t beat you. And I couldn’t fix him.
     James : I don’t want it anymore. It’s whatever. #emotion:frown

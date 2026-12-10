@@ -2140,7 +2140,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: YarnSpinner.Unity::Yarn.Unity.LineAdvancerInput.KeyCodes
   lineAdvancer: {fileID: 3859336322665668546}
   hurryUpLineKeyCode: 32
-  nextLineKeyCode: 27
+  nextLineKeyCode: 0
   hurryUpOptionsKeyCode: 32
   cancelDialogueKeyCode: 0
 --- !u!1 &1698949098
@@ -2462,6 +2462,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 5b7e2fb4e077475ca9055c27f13d4ac0, type: 3}
   - {fileID: 21300000, guid: c68d2a00f3ce4cd082495c61c65fa2c6, type: 3}
   - {fileID: 21300000, guid: ac76816c28574f2c85596ddf1a905640, type: 3}
+  - {fileID: 21300000, guid: 0c5e902af9954022bed651849aeb5ca8, type: 3}
   panelFadeTime: 0.5
   comicDialogBox: {fileID: 21300000, guid: d60b290be9d64480b5516baf05f4938a, type: 3}
   boxY: -390
@@ -3724,7 +3725,7 @@ MonoBehaviour:
   legacyHurryUpOptionsAxis: Jump
   legacyCancelDialogueAxis: 
   legacyHurryUpLineKeyCode: 32
-  legacyNextLineKeyCode: 27
+  legacyNextLineKeyCode: 0
   legacyHurryUpOptionsKeyCode: 32
   legacyCancelDialogueKeyCode: 0
 --- !u!1 &3859336322665668547

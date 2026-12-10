@@ -5520,7 +5520,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 859627815}
         m_TargetAssemblyTypeName: MapController, Assembly-CSharp
-        m_MethodName: ToggleMap
+        m_MethodName: CloseMap
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

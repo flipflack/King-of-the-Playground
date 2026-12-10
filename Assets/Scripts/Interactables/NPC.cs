@@ -76,20 +76,22 @@ public class NPC : MonoBehaviour, IInteractable
         // heard their intro, bully not beaten yet
         else if (npcData.waitingLines.Count > 0 && gm.HasTalkedTo(npcData) && gm.GetPhase(npcData) == NPC_Data.dialogPhase.start)
             ShowBubble(npcData.waitingLines);
-        // story's finished
+        // story's finished (lostLines if you lost it)
         else if (npcData.doneLines.Count > 0 && gm.IsDoneTalking(npcData))
-            ShowBubble(npcData.doneLines);
+            ShowBubble(gm.YarnBool(npcData.wonIf) || npcData.lostLines.Count == 0 ? npcData.doneLines : npcData.lostLines);
         else if (!string.IsNullOrEmpty(sceneToLoad))
             gm.BeginConversation(npcData, sceneToLoad);
         else
             Debug.LogWarning("NPC '" + name + "' needs a Scene To Load in the Inspector.");
     }
 
+    // little speech bubble + the line's voice sound (the #tag at the end of the line)
     private void ShowBubble(List<string> lines)
     {
         if (bubble == null) bubble = GetComponent<SpeechBubble>();
         if (bubble == null) bubble = gameObject.AddComponent<SpeechBubble>();
-        bubble.ShowNext(lines);
+        string sound = bubble.ShowNext(lines);
+        MusicManager.PlayVoice(npcData.npcName, sound);
     }
 
     public void OnNotTouchingPlayer()

@@ -46,15 +46,15 @@ MonoBehaviour:
     sprite: {fileID: 342738346856885730, guid: 7194dc36f8cd843498eaa1e300ed4e35, type: 3}
     talkingSprite: {fileID: 342738346856885730, guid: 7194dc36f8cd843498eaa1e300ed4e35, type: 3}
   doneLines:
-  - Wowowow! My pixie dust is so shiny again!
-  - Good luck finding James!
-  - Thank you for helping me!
-  - Wowowow
+  - "Wowowow! My pixie dust is so shiny again! #giggle"
+  - "Good luck finding James! #giggle"
+  - "Thank you for helping me! #giggle"
+  - "Wowowow #gasp"
   mustTalkToFirst: {fileID: 0}
   notYetLines: []
   waitingLines:
-  - I think Viviana's in the sandbox.
-  - My pixie dust... sniffle
+  - "I think Viviana's in the sandbox. #hm"
+  - "My pixie dust... sniffle #sniffle 2"
   lolaCanGoBehind: 1
   behindLineY: -0.96
   currentPhase: 0

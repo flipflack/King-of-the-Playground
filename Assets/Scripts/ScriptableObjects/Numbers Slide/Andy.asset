@@ -49,13 +49,17 @@ MonoBehaviour:
     sprite: {fileID: -7638896255455866859, guid: 3ec0ab1b3c5baca4d9dbd90bb47b09f0, type: 3}
     talkingSprite: {fileID: 4295835200938345366, guid: 5dc31ccc97c9e5949936ead6c781a46d, type: 3}
   doneLines:
-  - Did you know some frogs can freeze and still be alive?
-  - Diana said hi to me today!
+  - "Did you know some frogs can freeze and still be alive? #hm"
+  - "Diana said hi to me today! #giggle"
   mustTalkToFirst: {fileID: 0}
   notYetLines: []
   waitingLines:
-  - Can you talk to Diana first?
-  - I don't want to hear her say nerd again.
+  - "Can you talk to Diana first? #sigh"
+  - "I don't want to hear her say nerd again. #sniffle"
+  wonIf: $diana_won
+  lostLines:
+  - "Thanks for trying to help... #sigh"
+  - "At least she's not calling me a nerd to be mean. #hm"
   lolaCanGoBehind: 1
   behindLineY: -1.61
   currentPhase: 0

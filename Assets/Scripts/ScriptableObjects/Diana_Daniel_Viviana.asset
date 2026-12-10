@@ -53,7 +53,7 @@ MonoBehaviour:
     sprite: {fileID: 8043306686613839747, guid: 3d6e38b681651d3419d4cb44151187a4, type: 3}
     talkingSprite: {fileID: 3787171127388603495, guid: f996a3e4db63aa54cb8d58ab21567860, type: 3}
   doneLines:
-  - "James is waiting for you."
+  - "James is waiting for you. #evil giggle"
   mustTalkToFirst: {fileID: 0}
   notYetLines: []
   waitingLines: []

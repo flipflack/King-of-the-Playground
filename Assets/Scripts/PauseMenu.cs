@@ -73,6 +73,14 @@ public class PauseMenu : MonoBehaviour
         pauseMenu.SetActive(true);
         Time.timeScale = 0f;
         isPaused = true;
+        SetDialogueKeys(false);
+    }
+
+    // the X on the settings menu
+    public void CloseMenu()
+    {
+        MusicManager.PlaySound("Dialog Pop");
+        ResumeGame();
     }
 
     public void ResumeGame()
@@ -80,6 +88,14 @@ public class PauseMenu : MonoBehaviour
         pauseMenu.SetActive(false);
         Time.timeScale = 1f;
         isPaused = false;
+        SetDialogueKeys(true);
+    }
+
+    // Space doesn't move the dialogue on while paused
+    private void SetDialogueKeys(bool on)
+    {
+        foreach (var keys in FindObjectsByType<Yarn.Unity.LineAdvancerInput.KeyCodes>(FindObjectsSortMode.None))
+            keys.enabled = on;
     }
 
     public void SetMusicVolume(float volume)

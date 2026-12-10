@@ -19,15 +19,26 @@ public class SpeechBubble : MonoBehaviour
     private SpriteRenderer body;
 
     // shows the next line (loops back to the first)
-    public void ShowNext(List<string> lines)
+    // a line can end with a voice sound, like "Go away. #hmph": the #hmph isn't shown, it's handed back
+    public string ShowNext(List<string> lines)
     {
         if (lines != currentLines)
         {
             currentLines = lines;
             lineNumber = 0;
         }
-        Show(lines[lineNumber]);
+        string line = lines[lineNumber];
         lineNumber = (lineNumber + 1) % lines.Count;
+
+        string sound = "";
+        int tag = line.LastIndexOf(" #");
+        if (tag >= 0)
+        {
+            sound = line.Substring(tag + 2).Trim();
+            line = line.Substring(0, tag);
+        }
+        Show(line);
+        return sound;
     }
 
     public void Show(string message)

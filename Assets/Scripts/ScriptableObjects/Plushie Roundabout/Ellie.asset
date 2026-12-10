@@ -52,13 +52,17 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 0de044b9806d4ee99d1049b0c6cab971, type: 3}
     talkingSprite: {fileID: 21300000, guid: 2ffe771c699240a496caa16b3ae289b6, type: 3}
   doneLines:
-  - Me and Sammy are having a plushie tea party!
-  - Thanks for fixing them!
+  - "Me and Sammy are having a plushie tea party! #giggle"
+  - "Thanks for fixing them! #giggle"
   mustTalkToFirst: {fileID: 0}
   notYetLines: []
   waitingLines:
-  - Lady Sprinkles is still mad at Mouse Knight!
-  - '*hums a familiar tune*'
+  - "Lady Sprinkles is still mad at Mouse Knight! #hmph"
+  - "*hums a familiar tune* #hm"
+  wonIf: $sammy_won
+  lostLines:
+  - "Lady Sprinkles is still sad about Sammy's tiger... #sniffle"
+  - "*hums a sad tune* #hm"
   lolaCanGoBehind: 1
   behindLineY: -1.19
   currentPhase: 0

@@ -62,6 +62,13 @@ public class MapController : MonoBehaviour
         if (open && openMapSound != null) AudioSource.PlayClipAtPoint(openMapSound, Camera.main.transform.position);
     }
 
+    // the X on the map
+    public void CloseMap()
+    {
+        MusicManager.PlaySound("Dialog Pop");
+        ToggleMap();
+    }
+
     // the gear button next to MAP
     public void OpenPauseMenu()
     {

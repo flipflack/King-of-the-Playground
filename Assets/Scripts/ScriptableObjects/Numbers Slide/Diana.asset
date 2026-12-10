@@ -49,13 +49,17 @@ MonoBehaviour:
     sprite: {fileID: -7478968818209197784, guid: 1c62223e5770d0644b58011bd56ef072, type: 3}
     talkingSprite: {fileID: 1518020834180998844, guid: 3c9c927e432de1849bc6146f6f1c29b8, type: 3}
   doneLines:
-  - Don't tell anyone you helped me, nerd.
-  - ...Okay, numbers are kinda fun.
+  - "Don't tell anyone you helped me, nerd. #hmph"
+  - "...Okay, numbers are kinda fun. #giggle"
   mustTalkToFirst: {fileID: 11400000, guid: 26a9d1d4a4e3e804687dd9d594f7f49f, type: 2}
   notYetLines:
-  - hum hum hum...
-  - Pretty flower.
+  - "hum hum hum... #hm"
+  - "Pretty flower. #giggle"
   waitingLines: []
+  wonIf: $diana_won
+  lostLines:
+  - "Just leave me alone. #hmph"
+  - "Go away, nerd. #hmph"
   lolaCanGoBehind: 1
   behindLineY: -1.28
   currentPhase: 0

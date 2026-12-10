@@ -71,6 +71,22 @@ public class MusicManager : MonoBehaviour
         FindAnyObjectByType<MusicManager>().sounds.PlayOneShot(Resources.Load<AudioClip>("Sounds/" + soundName));
     }
 
+    // music box chime for a win or a loss (after each minigame, and on the top progress bar)
+    public static void PlayResult(bool won)
+    {
+        PlaySound(won ? "Chime Win" : "Chime Lose");
+    }
+
+    // little kid voice sounds (Resources/Sounds/Voices): boys get the lower-pitched copies
+    private static readonly string[] Boys = { "Kevin", "Andy", "Evan", "Daniel", "James", "Tower Guards" };
+
+    public static void PlayVoice(string character, string sound)
+    {
+        if (string.IsNullOrEmpty(sound) || string.IsNullOrEmpty(character)) return;
+        bool boy = System.Array.Exists(Boys, b => string.Equals(b, character.Trim(), System.StringComparison.OrdinalIgnoreCase));
+        PlaySound("Voices/" + (boy ? "Boy " : "Girl ") + sound);
+    }
+
     // Yarn: <<play_ambience "Canteen">>  (loops until the scene changes)
     [YarnCommand("play_ambience")]
     public static void PlayAmbience(string soundName)

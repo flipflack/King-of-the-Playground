@@ -20,6 +20,12 @@ public class StartScreen : MonoBehaviour
         credits.SetActive(!credits.activeSelf);
     }
 
+    // Options: opens the settings menu (the same one as Esc)
+    public void OpenSettings()
+    {
+        if (PauseMenu.Instance != null) PauseMenu.Instance.PauseGame();
+    }
+
     public void QuitGame()
     {
         Application.Quit();

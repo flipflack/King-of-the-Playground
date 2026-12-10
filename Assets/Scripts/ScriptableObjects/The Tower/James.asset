@@ -16,11 +16,11 @@ MonoBehaviour:
   startingNode: James_BullyKing_Final_Start
   endingNode:
   npcSprite: {fileID: 21300000, guid: 964831aa83434d5b822a48877048c861, type: 3}
-  backgroundSprite: {fileID: 21300000, guid: e84295ad51d74a75b5c14353a1f8f9b2, type: 3}
+  backgroundSprite: {fileID: 21300000, guid: 878ce64f52c74c33bb6a4f1aeab27627, type: 3}
   confrontationOffset: {x: 0, y: -0.5}
   confrontationScale: 0.247
   facesRight: 1
-  startingEmotion: egotistical
+  startingEmotion: blackout
   emotionSprites:
   - emotion: neutral
     sprite: {fileID: 21300000, guid: 964831aa83434d5b822a48877048c861, type: 3}
@@ -55,4 +55,10 @@ MonoBehaviour:
   - emotion: sad
     sprite: {fileID: 21300000, guid: 473b8266f3624f1da5f2e987f8a5a727, type: 3}
     talkingSprite: {fileID: 21300000, guid: 473b8266f3624f1da5f2e987f8a5a727, type: 3}
+  - emotion: blackout
+    sprite: {fileID: 1158565030425739821, guid: 9febd488e91a0574190ca2159fa3f421, type: 3}
+    talkingSprite: {fileID: 1158565030425739821, guid: 9febd488e91a0574190ca2159fa3f421, type: 3}
+  - emotion: blackout plain
+    sprite: {fileID: 2261185718861597181, guid: 1b44f5c23c7121743a078fd5d0a64638, type: 3}
+    talkingSprite: {fileID: 2261185718861597181, guid: 1b44f5c23c7121743a078fd5d0a64638, type: 3}
   currentPhase: 0

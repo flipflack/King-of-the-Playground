@@ -49,12 +49,16 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: fd6620fe05c2445fa6a32774098089e8, type: 3}
     talkingSprite: {fileID: 21300000, guid: f3c20e26d3a349f482a949a0f939199f, type: 3}
   doneLines:
-  - My plushie's all better now.
-  - Sorry I took Ellie's plushie...
+  - "My plushie's all better now. #giggle"
+  - "Sorry I took Ellie's plushie... #sigh"
   mustTalkToFirst: {fileID: 11400000, guid: 0d5ba798478f6a94b9cdb1f258f5edb1, type: 2}
   notYetLines:
-  - ...Leave me alone.
+  - "...Leave me alone. #sniffle 2"
   waitingLines: []
+  wonIf: $sammy_won
+  lostLines:
+  - "Maybe James will be fine with a broken stuffie... #sniffle 2"
+  - "Thanks for the marble, Lola. #sigh"
   lolaCanGoBehind: 1
-  behindLineY: 0.16
+  behindLineY: -1.16
   currentPhase: 0
