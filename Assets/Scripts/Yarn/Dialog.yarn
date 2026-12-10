@@ -1113,6 +1113,19 @@ James : ARGHH! WHAT IS WRONG WITH YOU? #emotion:yelling
         James : UGH just stop! Why would I tell you anything? #emotion:yelling
         James : You’re new and you’re nobody. Just let it go! #emotion:scorn
 <<endif>>
+// Good end comic (picture in Assets/Images/comic/good end), click to finish
+<<hide_dialog_box>>
+// slow fade to black, then the comic fades in
+<<fade_out>>
+<<play_music "Bad End">>
+<<show_panel "cutscene_goodend">>
+<<wait 1>>
+<<fade_in>>
+<<wait_for_click>>
+// short pause between the comic and the credits
+<<fade_out_panels>>
+<<wait 1>>
+<<jump End_Credits>>
 <<detour James_Minigames>>
 <<set $james_end_won to $james_wins >= 3>>
 <<jump James_BullyKing_Final_Ending>>
@@ -1152,6 +1165,30 @@ James : YES! HA! See, you can’t win. You can’t have anything. #emotion:smug
     James : Awww is the little baby going to cry. Maybe you should cry for mommy. #emotion:smug
     James : Wahhhh. Wahhhhh. #emotion:smug
 <<endif>>
+// Bad end comic (pictures in Assets/Images/comic/bad end), no dialog: each click fades in the next panel
+<<hide_dialog_box>>
+// slow fade to black, then the comic fades in
+<<fade_out>>
+<<play_music "Bad End">>
+<<show_panel "cutscene_badend1_0">>
+<<wait 1>>
+<<fade_in>>
+<<wait_for_click>>
+<<show_panel "cutscene_badend1_1">>
+<<wait_for_click>>
+<<show_panel "cutscene_badend1_2">>
+<<wait_for_click>>
+<<show_panel "cutscene_badend1_3">>
+<<wait_for_click>>
+<<fade_out_panels>>
+<<show_panel "cutscene_badend2_0">>
+<<wait_for_click>>
+<<show_panel "cutscene_badend2_1">>
+<<wait_for_click>>
+// short pause between the comic and the credits
+<<fade_out_panels>>
+<<wait 1>>
+<<jump End_Credits>>
 <<detour James_Minigames>>
 <<set $james_end_won to $james_wins >= 3>>
 <<jump James_BullyKing_Final_Ending>>
@@ -1351,7 +1388,6 @@ Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go
     Lola : Thank you. #emotion:happy
     James : Don't thank me. That's weird. Just go. #emotion:frown
 <<endif>>
-Thank you for playing the King of the Playground
 <<jump End_Credits>>
 ===
 
