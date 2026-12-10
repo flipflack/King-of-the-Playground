@@ -75,7 +75,7 @@ Lola : I said give it back!
 title: Lola_Afterschool_Intro
 ---
 // Lola on her own in the Sandbox, right after the comic (AfterschoolIntro.cs, Lola Intro.asset)
-Lola : Finally... school ended #emotion:neutral
+Lola : Finally... school ended. #emotion:neutral
 Lola : I think he ran here... #emotion:neutral
 Lola : I need to get my plushie back! #emotion:angry
 Lola : Hm... lets go talk to that girl with the butterfly wings first! #emotion:happy
@@ -202,7 +202,7 @@ Lola : Wow, it's so cool! Thank you! #emotion:happy
 <<else>>
     Lola: I’m definitely going to need some power if I want to get my bunny back. #emotion:neutral
     Grace: Did you get your bunny stolen too? 
-    Lola: Yeah ,at school. Some stupid boy took him. #emotion:angry
+    Lola: Yeah, at school. Some stupid boy took him. #emotion:angry
     Grace : Who was it? #emotion:neutral
     Lola : I don’t know. He had a red beanie. #emotion:angry
     Grace : I think that’s James. #emotion:neutral
@@ -210,8 +210,7 @@ Lola : Wow, it's so cool! Thank you! #emotion:happy
     Grace : He calls himself <b>King of the Playground</b>. #emotion:neutral
     Lola : Do you know where he is? #emotion:neutral
     Grace : He’s always in that big tower. I can draw a map for you. #emotion:neutral
-    Grace : Here.
-    Grace: I drew the other parts of the park too. #emotion:happy
+    Grace: Here. I drew the other parts of the park too. #emotion:happy
     Grace: Some kids here might help you get to James. #emotion:neutral
     Grace: It’s hard to get to his Tower if you don’t get his attention first.
     Grace: He’s got some dumb guards around. I don’t know why they play with him. They’re mean too. #emotion:upset
