@@ -47,9 +47,9 @@ public class NPC : MonoBehaviour, IInteractable
         GameManager gm = GameManager.Instance;
         if (npcData == null || gm == null || gm.CurrentNPC != null) return;
 
-        // Viviana, Daniel and Diana move to The Tower once you meet them there
+        // Viviana, Daniel and Diana move to The Tower once you've been there (they stand guard from the start)
         bool isTowerGuard = npcData.npcName == "Viviana" || npcData.npcName == "Daniel" || npcData.npcName == "Diana";
-        bool movedToTower = isTowerGuard && gm.YarnBool("$met_tower_guards") && SceneManager.GetActiveScene().name != "The Tower";
+        bool movedToTower = isTowerGuard && gm.HasVisited("The Tower") && SceneManager.GetActiveScene().name != "The Tower";
 
         bool condition = gm.YarnBool(npcData.afterOnlyIf);
         bool hidden = condition && npcData.hideWhenDone != null && gm.IsDoneTalking(npcData.hideWhenDone);

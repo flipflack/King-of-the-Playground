@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ellie
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Data
   npcName: Ellie
-  yarnName: Ellie, Lady Sprinkles, Princess Bear
+  yarnName: Ellie, Lady Sprinkles
   alsoInScene: []
   startingNode: Ellie_Victim_Start
   endingNode: Ellie_Victim_End
@@ -58,11 +58,11 @@ MonoBehaviour:
   notYetLines: []
   waitingLines:
   - "Lady Sprinkles is still mad at Mouse Knight! #hmph"
-  - "*hums a familiar tune* #hm"
+  - "\u266B #humming"
   wonIf: $sammy_won
   lostLines:
   - "Lady Sprinkles is still sad about Sammy's tiger... #sniffle"
-  - "*hums a sad tune* #hm"
+  - "\u266B #humming"
   lolaCanGoBehind: 1
   behindLineY: -1.19
   currentPhase: 0

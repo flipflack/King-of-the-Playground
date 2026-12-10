@@ -2089,7 +2089,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lolaRenderer: {fileID: 1600000003}
   npcRenderer: {fileID: 1068261966}
-  playerName: Lola, Mouse Knight
+  playerName: Lola, Mouse Knight, Princess Bear
   extraRenderers:
   - {fileID: 1700000003}
   - {fileID: 1700000013}
@@ -2463,6 +2463,10 @@ MonoBehaviour:
   - {fileID: 21300000, guid: c68d2a00f3ce4cd082495c61c65fa2c6, type: 3}
   - {fileID: 21300000, guid: ac76816c28574f2c85596ddf1a905640, type: 3}
   - {fileID: 21300000, guid: 0c5e902af9954022bed651849aeb5ca8, type: 3}
+  - {fileID: 21300000, guid: 203749d09d29439b8145f1f30610bd0c, type: 3}
+  - {fileID: 21300000, guid: 18309a3d515841d7bfbe2f772900e5ca, type: 3}
+  - {fileID: 21300000, guid: a09b406018f34e708904231e1806bec0, type: 3}
+  - {fileID: 21300000, guid: 3c96bb5fd4b44ee6baa4865cddd2fb08, type: 3}
   panelFadeTime: 0.5
   comicDialogBox: {fileID: 21300000, guid: d60b290be9d64480b5516baf05f4938a, type: 3}
   boxY: -390

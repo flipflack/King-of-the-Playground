@@ -8,6 +8,7 @@ public class MusicManager : MonoBehaviour
     private AudioSource music;
     private AudioSource sounds;
     private AudioSource ambience;
+    private float jamesMinigameTime;   // James's minigame song goes on where it stopped (his minigames come one after another)
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Create()
@@ -116,9 +117,12 @@ public class MusicManager : MonoBehaviour
         AudioClip song = Resources.Load<AudioClip>("Music/" + songName);
         if (music.clip == song && music.isPlaying) return;
 
+        if (music.clip != null && music.clip.name == "James Minigame") jamesMinigameTime = music.time;
+
         music.clip = song;
         music.volume = PlayerPrefs.GetFloat("MusicVolume", 0.7f) * Mix(songName);
         music.Play();
+        if (songName == "James Minigame") music.time = jamesMinigameTime;
     }
 
     // songs mixed louder play quieter (1 = the slider's volume)

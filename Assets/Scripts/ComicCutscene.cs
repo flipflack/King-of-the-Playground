@@ -111,9 +111,10 @@ public class ComicCutscene : MonoBehaviour
         GameObject box = GameObject.Find("DialogBoxStyle");
         CanvasGroup group = box.GetComponent<CanvasGroup>();
         if (group == null) group = box.AddComponent<CanvasGroup>();
+        float start = group.alpha;   // already hidden = stays hidden (no flash)
         for (float t = 0; t < instance.panelFadeTime; t += Time.deltaTime)
         {
-            group.alpha = 1f - t / instance.panelFadeTime;
+            group.alpha = start * (1f - t / instance.panelFadeTime);
             yield return null;
         }
         group.alpha = 0f;

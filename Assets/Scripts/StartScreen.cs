@@ -34,6 +34,12 @@ public class StartScreen : MonoBehaviour
 #endif
     }
 
+    // the X on the credits page
+    public void PlayPopSound()
+    {
+        MusicManager.PlaySound("Dialog Pop");
+    }
+
     public void PlayClickSound()
     {
         // own object, so the scene change doesn't cut the sound off

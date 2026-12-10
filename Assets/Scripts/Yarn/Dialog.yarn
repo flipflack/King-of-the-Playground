@@ -68,7 +68,7 @@ Lola : I said give it back!
 ??: No it’s mine now little baby.
 <<hide_dialog_box>>
 <<show_panel "cutscene_prologue2_4">>
-<<wait 3>>
+<<wait 2.5>>
 <<fade_out>>
 ===
 
@@ -205,12 +205,12 @@ Lola : Wow, it's so cool! Thank you! #emotion:happy
     Lola: Yeah ,at school. Some stupid boy took him. #emotion:angry
     Grace : Who was it? #emotion:neutral
     Lola : I don’t know. He had a red beanie and a stupid skull hoodie. #emotion:angry
-    Grace : I think that’s James.
+    Grace : I think that’s James. #emotion:neutral
     Grace : He takes stuff all the time!! Everyone knows him. #emotion:upset
     Grace : He calls himself <b>King of the Playground</b>. #emotion:neutral
     Lola : Do you know where he is? #emotion:neutral
     Grace : He’s always in that big tower. I can draw a map for you. #emotion:neutral
-    *hands you map*
+    Grace : Here.
     Grace: I drew the other parts of the park too. #emotion:happy
     Grace: Some kids here might help you get to James. #emotion:neutral
     Grace: It’s hard to get to his Tower if you don’t get his attention first.
@@ -227,7 +227,7 @@ Lola : Oh hello! Is that The Wizard Whiz? #emotion:happy
 Daisy : Yes! I love this book. Erza is my favourite! She’s so smart. #emotion:happy
 Lola : I watched the movie. I liked that they had magic. #emotion:happy
 Lola: Have you read the Upside Down Magic books? Those are my favorite. #emotion:happy
-Daisy : Oh My Gosh, I love that series, it's splendid! #emotion:happy
+Daisy : Oh my gosh, I love that series, it's splendid! #emotion:happy
 Daisy : You would love The Wizard Whiz books then! Trust me they’re so much better than the movies. #emotion:smiling
 Lola : I tried but I don’t think I’m that good at reading yet. #emotion:neutral
 Daisy: Why don’t you sit next to me and we can read it together! #emotion:smiling
@@ -239,7 +239,7 @@ Daisy : That's Kevin, we’re in the same class. #emotion:neutral
 Daisy : He’s always staring at me in class. #emotion:annoyed
 Daisy : I don’t understand him, really, and he never says anything nice to me either! #emotion:annoyed
 Lola : Oh… What does he say to you?
-Daisy : He says I'm terrible at writing! Mrs. Hampton literally tells me I’m the best writer in the class, like is he making stuff up? I don’t get it! #emotion:annoyed
+Daisy : He says I'm terrible at writing! Mrs. Hampton literally tells me I’m the best writer in the class. Why is he making stuff up? I don’t get it! #emotion:annoyed
 Lola : He's just mean, don’t listen to him. #emotion:angry
 Daisy : Ugh, it annoys me so much… #emotion:disgust
 <<jump Daisy_Victim_Questions>>
@@ -259,7 +259,7 @@ title: Daisy_Victim_Questions
     Daisy : I want to know why he's treating me this way… #emotion:annoyed
     Daisy : But I don’t know if I could ask. #emotion:neutral
     Lola : Okay. I'll ask. #emotion:neutral
-    Daisy : Thanks, Lola! #emotion:happy
+    Daisy : Thanks! #emotion:happy
 ===
 
 title: Daisy_Victim_End
@@ -321,7 +321,7 @@ Kevin : Yup. I am just reading. Reading so much… not doing anything else. #emo
 
 title: Kevin_Bully_Questions
 ---
--> Lola : So what were you reading? <<if not $asked_kevin_writing>>
+-> Lola : So what are you reading? <<if not $asked_kevin_writing>>
     <<set $asked_kevin_writing to true>>
     Kevin : A story… #emotion:avoidant
     Kevin : Pete the Cat. #emotion:neutral
@@ -438,7 +438,7 @@ Lola : I'll walk with you.
 title: Kevin_Bully_End_Lost
 ---
 Kevin: This is stupid. What’s the point? #emotion:annoyed
-Kevin: James was right, be nice gets you nowhere. #emotion:annoyed
+Kevin: James was right, being nice gets you nowhere. #emotion:annoyed
 ===
 
 title: Andy_Victim_Start
@@ -447,7 +447,7 @@ Lola : Hi, what are you reading?
 Andy : I’m reading about frogs! They’re so cool! Did you know there’s poisonous ones? I wish I was poisonous! #emotion:excited
 Lola: Why do you want to be poisonous?
 Andy: So I could make Diana finally shut up. #emotion:annoyed
-Andy : She's really loud. I don’t like it. Her screams hurt my ears and I’m not even near her.
+Andy : She's really loud. I don’t like it. Her screams hurt my ears.
 Andy : She’s always playing with the other kids. It’s not fair.
 Lola: Why’s that not fair? Don’t you play with other kids?
 Andy: I tried playing with her. But she just screams “Nerrrrrrrrd!”
@@ -1190,6 +1190,7 @@ Lola : Just give me back the bunny! That’s all I want!
 James : You can’t have it! I’m not letting go. #emotion:angry
 Lola : Let go of him!! Give it to me! You lost!
 James: I don’t care! You can’t have it!! #emotion:yelling
+<<hide_dialog_box>>
 <<show_panel "bunny_rip_0">>
 <<wait 1>>
 <<play_sound "Plushie Ripping">>
@@ -1232,10 +1233,17 @@ James : Yeah… maybe we could. That sounds... #emotion:thinking
 James : Really fun.
 // Good end comic (picture in Assets/Images/comic/good end), click to finish
 <<hide_dialog_box>>
-<<show_panel "cutscene_goodend">>
-<<wait_for_click>>
+// slow fade to black, then the comic fades in
 <<fade_out>>
-<<back_to_title>>
+<<play_music "Bad End">>
+<<show_panel "cutscene_goodend">>
+<<wait 1>>
+<<fade_in>>
+<<wait_for_click>>
+// short pause between the comic and the credits
+<<fade_out_panels>>
+<<wait 1>>
+<<jump End_Credits>>
 ===
 
 title: James_BullyKing_Final_Ending_Lose
@@ -1246,6 +1254,7 @@ Lola : Hey, that’s not fair! Give him back!! #emotion:angry
 James : You can’t have it! I’m not letting go. #emotion:angry
 Lola : Let go of him!! Give him to me! I don’t care about your stupid games!
 James: That’s not how it works! You can’t have it!! You lost!! #emotion:yelling
+<<hide_dialog_box>>
 <<show_panel "bunny_rip_0">>
 <<wait 1>>
 <<play_sound "Plushie Ripping">>
@@ -1265,8 +1274,12 @@ James : I don’t want it anymore, it’s broken. #emotion:scorn
 James : Just get out of here. #emotion:scorn
 // Bad end comic (pictures in Assets/Images/comic/bad end), no dialog: each click fades in the next panel
 <<hide_dialog_box>>
+// slow fade to black, then the comic fades in
+<<fade_out>>
 <<play_music "Bad End">>
 <<show_panel "cutscene_badend1_0">>
+<<wait 1>>
+<<fade_in>>
 <<wait_for_click>>
 <<show_panel "cutscene_badend1_1">>
 <<wait_for_click>>
@@ -1279,9 +1292,10 @@ James : Just get out of here. #emotion:scorn
 <<wait_for_click>>
 <<show_panel "cutscene_badend2_1">>
 <<wait_for_click>>
-// straight from the comic to black, so James never shows again
-<<fade_out>>
-<<back_to_title>>
+// short pause between the comic and the credits
+<<fade_out_panels>>
+<<wait 1>>
+<<jump End_Credits>>
 ===
 
 title: James_BullyKing_Final_Ending_Okay
@@ -1303,6 +1317,7 @@ title: James_BullyKing_Final_Ending_Okay
     Lola : Let go of him!! Give it to me!
     James: That’s not how it works! You can’t have it!! #emotion:yelling
 <<endif>>
+<<hide_dialog_box>>
 <<show_panel "bunny_rip_0">>
 <<wait 1>>
 <<play_sound "Plushie Ripping">>
@@ -1349,6 +1364,19 @@ Lola : Mr. Moon!!! What did you do! You ripped him! Why didn’t you just let go
     James : Don't thank me. That's weird. Just go. #emotion:frown
 <<endif>>
 Thank you for playing the King of the Playground
+<<jump End_Credits>>
+===
+
+title: End_Credits
+---
+// End credits after every ending (pictures in Assets/Images/comic/credits): click to go on
+<<hide_dialog_box>>
+<<play_music "Bad End">>
+<<show_panel "credits_team">>
+<<wait_for_click>>
+<<show_panel "credits_thanks">>
+<<wait_for_click>>
+<<fade_out>>
 <<back_to_title>>
 ===
 
