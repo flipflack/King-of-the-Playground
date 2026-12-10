@@ -1145,11 +1145,20 @@ James : YES! HA! See, you can’t win. You can’t have anything. #emotion:smug
         Lola : Says who? What are you even winning here?
         Lola : Why do you want all this stuff?
         James : Because that's how it works! Everything was supposed to be mine! I’m supposed to get everything, they’re supposed to care about me! #emotion:yelling
-        Lola : Who? Are you talking about the kids in the playground? #emotion:neutral
-        James : No my family… Before that new baby came and ruined everything... #emotion:contemplating
-        Lola : Before… the new baby?
-        James : UGH STOP! That's not what I meant! Why do you care so much anyway? #emotion:yelling
-        James : You’re just a dumb baby. Let it go! #emotion:scorn
+        Lola : Who? Are you talking about the kids in this playground? #emotion:neutral
+        James : … #emotion:contemplating
+        James : Wait… Hah… Obviously.. What else would I mean? #emotion:smug
+        Lola : You said “supposed to”. As if it was supposed to be that way.
+        James : It USED to be that way! Before- wait ugh why am I telling you this– #emotion:frown
+        <<if $sammy_told_james_family>>
+            Lola : Before… The new baby?
+            James : UGH STOP! That's not what I meant! Why do you care so much anyway? #emotion:yelling
+            James : You’re just a dumb baby. Let it go! #emotion:scorn
+        <<else>>
+            Lola : Before what happened? Did something change?
+            James : UGH STOP! Why do you care so much anyway? #emotion:yelling
+            James : You’re just a dumb baby. Let it go! #emotion:scorn
+        <<endif>>
     -> Lola : Why are you doing this? You don’t have to be so mean.
         James : Yes I do. You wouldn’t get it. #emotion:scorn
         Lola : But why though? No one likes you if you’re mean.. #emotion:angry
