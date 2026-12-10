@@ -164,7 +164,7 @@ title: Grace_Victim_Questions
 ---
 -> Lola : A boy took my bunny today too...
     Grace : Who was it? #emotion:neutral
-    Lola : I don’t know him. He had a red beanie and a stupid skull hoodie. #emotion:angry
+    Lola : I don’t know him. He had a red beanie. #emotion:angry
     Grace : Oh hmm… I think that’s James. #emotion:neutral
     Grace : He takes stuff all the time!! Everyone knows him. #emotion:upset
     Grace : He calls himself <b>King of the playground</b>. #emotion:neutral
@@ -204,7 +204,7 @@ Lola : Wow, it's so cool! Thank you! #emotion:happy
     Grace: Did you get your bunny stolen too? 
     Lola: Yeah ,at school. Some stupid boy took him. #emotion:angry
     Grace : Who was it? #emotion:neutral
-    Lola : I don’t know. He had a red beanie and a stupid skull hoodie. #emotion:angry
+    Lola : I don’t know. He had a red beanie. #emotion:angry
     Grace : I think that’s James. #emotion:neutral
     Grace : He takes stuff all the time!! Everyone knows him. #emotion:upset
     Grace : He calls himself <b>King of the Playground</b>. #emotion:neutral
@@ -285,7 +285,7 @@ Kevin : It's okay. #emotion:embarrassed
 Daisy : Do you want to read The Wizard Whiz with me? #emotion:happy
 Kevin : Oh... I think it's okay, too many big words. #emotion:avoidant
 Daisy : That's ok! I can read it to you. #emotion:smiling
-Kevin : Okay... #emotion:embarrassed
+Kevin : Okay... #emotion:avoidant
 ===
 
 title: Daisy_Victim_End_Lost
@@ -341,7 +341,7 @@ title: Kevin_Bully_Questions
     Kevin : He said if you’re mean you get attention. #emotion:neutral
     Kevin : He does it all the time so his parents have to pay attention to him. #emotion:neutral
     Lola: Oh. Um, does that work?
-    Kevin: Yeah! If I’m mean enough Daisy talks to me. #emotion:happy
+    Kevin: Yeah! If I’m mean enough Daisy talks to me. #emotion:neutral
     Lola: You know she would talk to you more if you’re nice.
     Lola: She was talking to me about her book. Maybe you can ask her about it too.
     Kevin: No way! That’s too embarrassing. You help me. Then maybe I’ll ask her. #emotion:embarrassed
@@ -424,12 +424,11 @@ Lola : What do you like about her?
 Kevin : She has a big book. #emotion:embarrassed
 Kevin : She says "splendid." #emotion:embarrassed
 Lola : Write that.
-*Kevin writes slowly. He holds up the paper.*
 Kevin : "You are splindit." #emotion:happy
 Lola : Almost. It's "You are s p l e n d i d “
 Kevin : Oh. #emotion:neutral
 Lola : It’s okay almost there.
-Kevin : Will you give it to her? #emotion:embarrassed
+Kevin : Will you give it to her? #emotion:avoidant
 Lola: You should give it to her.
 Kevin : Ummm. I'm nervous. #emotion:embarrassed
 Lola : I'll walk with you.
@@ -606,7 +605,7 @@ Evan: owwwwwwww
 Evan: He pushed me! #emotion:sad
 Lola: HUH? Why would he do that?
 Evan: He took my lunch box and I tried to get it back owwwww… #emotion:hurt
-Evan: Daniel still has my lunch box. He's wont give it back.
+Evan: Daniel still has my lunch box. He wont give it back.
 Lola: Um, what’s your name?
 Evan: I’m Evan. Or Wheezie. But please don’t call me that. #emotion:neutral
 Lola: Who calls you Wheezie?
@@ -630,7 +629,7 @@ title: Evan_Victim_Questions
 -> Ask about lunch box <<if not $asked_evan_lunchbox>>
     <<set $asked_evan_lunchbox to true>>
     Evan: It’s my limited edition Ninja Turtles lunch box. Dad said it was the last one left and I couldn’t lose it this time. #emotion:happy
-    Lola: This time? How many times have you lost your lunch box?
+    Lola: This time? How many times have you lost your lunch box? #emotion:neutral
     Evan: Well I had Spiderman, then Transformers, then Scooby Doo... #emotion:sad
     Lola: What happened to them?
     Evan: Daniel, Kevin, and Viviana. I guess Daniel wanted an extra point…. #emotion:mad
@@ -642,7 +641,7 @@ title: Evan_Victim_Questions
     <<set $asked_evan_james to true>>
     Lola: Is James mean to everyone? He stole my bunny in school today.
     Evan: Yeah he’s the biggest jerk. Was your bunny a limited edition item too? My lunch box was. #emotion:mad
-    Lola: It was from my mom. From before she was gone.
+    Lola: It was from my mom. From before she was gone. #emotion:upset
     Evan: Oh… sorry. Then you have to get it back! Talk to Daniel, he’s mean but he will get you closer to James. #emotion:sad
     <<if $asked_evan_daniel and $asked_evan_lunchbox and $asked_evan_james>>
         <<stop>>
@@ -766,7 +765,7 @@ title: Daniel_Bully_End_Won
 ---
 Daniel : Huh... #npc:annoyed
 Daniel : I lost? To a girl?
-Lola : Yeah you did, now give me the lunch box. #emotion:neutral
+Lola : Yeah you did, now give me the lunch box. #emotion:happy
 Daniel: Ugh. Whatever. Take it. I’m telling James. New girl’s another lamer.
 Lola: Yeah, tell him you lost to me too! At that he should watch out. #emotion:happy
 Daniel: SHUT UP! You couldn’t beat him if you tried. You barely beat me. #emotion:angry
@@ -783,11 +782,10 @@ Lola : Is that a tea party?
 Ellie : Oh my gosh, hello! Wanna join my tea party? #emotion:happy
 Ellie : Do you have a plushie with you? #emotion:happy
 Ellie : Wanna be friends?? #emotion:happy
-Lola : Yeah… I had a plushie, but James stole him from me…
+Lola : Yeah… I had a plushie, but James stole him from me… #emotion:upset
 Ellie : Oh no… Do you still want to join my tea party? #emotion:happy
-Lola : Sure. What part are you on?
+Lola : Sure. What part are you on? #emotion:neutral
 Ellie: Lady Sprinkles is having her royal tea party with all of the other princesses but now her knight is here! Here, that’s you! #emotion:happy
-*Lola picks up the mouse plushie that Ellie hands her*
 Mouse Knight: Hello my queen! I have returned. #emotion:happy
 Lady Sprinkles: Ah my knight! Have you brought back the pastries I requested?
 Mouse Knight: Yes I have here you go! #emotion:happy
@@ -795,7 +793,7 @@ Lady Sprinkles: Mmm yummy. How tasty! Princesses, you must try these cupcakes.
 Lady Sprinkles: Princess Bear stop looking at my knight! He’s cute but he’s mine!
 Princess Bear: That’s too bad! Because me and the knight are in love!
 Mouse Knight: It’s true! I’m sorry my queen! #emotion:neutral
-Lady Sprinkles: How dare you betray me! You are not my loyal knight anymore! Leave, both of you!
+Lady Sprinkles: How dare you betray me! You are not my loyal knight anymore! Leave, both of you! #emotion:upset
 Ellie: Hahaha! That was so silly. You’re more fun to play with than Sammy. #emotion:happy
 Lola: Who’s Sammy?
 Ellie: I don’t know, some girl. I gave her my tiger plushie. That one was old and didn’t fit my tea party anyways. #emotion:neutral

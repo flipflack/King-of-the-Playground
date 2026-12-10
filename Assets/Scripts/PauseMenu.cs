@@ -9,6 +9,7 @@ public class PauseMenu : MonoBehaviour
     public static PauseMenu Instance;
     
     public GameObject pauseMenu;
+    public GameObject closeGear;   // gear drawn on top of the menu: click it again to close
 
     public Slider musicSlider;
     public Slider sfxSlider;
@@ -71,6 +72,7 @@ public class PauseMenu : MonoBehaviour
         if (map != null && map.open) map.ToggleMap();
 
         pauseMenu.SetActive(true);
+        closeGear.SetActive(FindAnyObjectByType<MapController>() != null);   // only where the gear button is (area scenes)
         Time.timeScale = 0f;
         isPaused = true;
         SetDialogueKeys(false);

@@ -32,13 +32,13 @@ MonoBehaviour:
   emotionSprites:
   - emotion: sad
     sprite: {fileID: 6555942321497500437, guid: 093e2fbc8a84b81449b3255503bde886, type: 3}
-    talkingSprite: {fileID: -7886778535554818358, guid: 5b3a0628e3b93274c8590a0fa56927b1, type: 3}
+    talkingSprite: {fileID: 6555942321497500437, guid: 093e2fbc8a84b81449b3255503bde886, type: 3}
   - emotion: upset
     sprite: {fileID: 6280471841943857875, guid: 4201a2c048bde704f8b3b0097f54fde1, type: 3}
     talkingSprite: {fileID: -7886778535554818358, guid: 5b3a0628e3b93274c8590a0fa56927b1, type: 3}
   - emotion: neutral
     sprite: {fileID: 5121883058642045190, guid: 238803371d894c34a4f6ab8159af533d, type: 3}
-    talkingSprite: {fileID: 5121883058642045190, guid: 238803371d894c34a4f6ab8159af533d, type: 3}
+    talkingSprite: {fileID: 5121883058642045190, guid: 30e9dd7d8d644c67a951baf7a2ac8ce2, type: 3}
   - emotion: happy
     sprite: {fileID: 342738346856885730, guid: 7194dc36f8cd843498eaa1e300ed4e35, type: 3}
     talkingSprite: {fileID: 342738346856885730, guid: 7194dc36f8cd843498eaa1e300ed4e35, type: 3}
